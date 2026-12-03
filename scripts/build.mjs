@@ -52,7 +52,7 @@ const navHtml = cur => pick(/<nav>[\s\S]*?<\/nav>/)
 const footer = `<footer><div class="wrap"><div class="fnav"><a href="index.html">Home</a>${PAGES.map(p => `<a href="${p.f}">${p.nav}</a>`).join("")}<a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a></div><p>The Server Almanac. Facts come from Microsoft Learn, Tech Community and Support (see <a href="api.html#sources">sources</a>). Windows Server 2028 is in preview and details can change.</p><p class="fver"><a href="${REPO}/blob/main/CHANGELOG.md" title="Changelog">v${VERSION}</a> · <a href="${REPO}">GitHub</a> · <a href="#" onclick="openKeys();return false">⌨️ Shortcuts</a></p></div></footer>`;
 const tail = P1.slice(P1.indexOf('<div class="modal"'));
 const doc = (f, title, desc, main) => headTop.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>
-<meta name="description" content="${esc(desc).replace(/"/g, "&quot;")}">${FAV}
+<meta name="description" content="${esc(desc).replace(/"/g, "&quot;")}">${FAV}${ogMeta(f, title, desc)}
 <link rel="stylesheet" href="assets/almanac.css">
 <link rel="alternate" type="application/rss+xml" title="The Server Almanac (RSS)" href="feed.xml">
 <link rel="alternate" type="application/feed+json" title="The Server Almanac (JSON Feed)" href="feed.json">
@@ -66,6 +66,26 @@ const SITE = [["index.html", "The Server Almanac · Windows Server 2019 → 2028
   ...PAGES.map((p, i) => [p.f, `${p.t} · The Server Almanac`, p.d,
     `<main class="page">\n${p.body()}\n<div class="wrap pager">${i ? `<a href="${PAGES[i - 1].f}"><small>← Previous</small>${PAGES[i - 1].nav}</a>` : `<a href="index.html"><small>← Previous</small>Home</a>`}${i < PAGES.length - 1 ? `<a class="nx" href="${PAGES[i + 1].f}"><small>Next →</small>${PAGES[i + 1].nav}</a>` : ""}</div>\n</main>`])];
 const FAV = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect x=%271%27 y=%271%27 width=%2710%27 height=%2710%27 rx=%272%27 fill=%27%234cc9f0%27/%3E%3Crect x=%2713%27 y=%271%27 width=%2710%27 height=%2710%27 rx=%272%27 fill=%27%233fd68b%27/%3E%3Crect x=%271%27 y=%2713%27 width=%2710%27 height=%2710%27 rx=%272%27 fill=%27%23ffb547%27/%3E%3Crect x=%2713%27 y=%2713%27 width=%2710%27 height=%2710%27 rx=%272%27 fill=%27%23a48bff%27/%3E%3C/svg%3E">`;
+
+const attr = s => esc(s).replace(/"/g, "&quot;");
+const ogMeta = (f, title, desc) => {
+  const img = `${BASE}og/${f.replace(/\.html$/, "")}.png`, url = BASE + (f === "index.html" ? "" : f);
+  return `
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Server Almanac">
+<meta property="og:title" content="${attr(title)}">
+<meta property="og:description" content="${attr(desc)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="${attr(title)}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="${attr(title)}">
+<meta name="twitter:description" content="${attr(desc)}">
+<meta name="twitter:image" content="${img}">`;
+};
 
 /* ---------- data ---------- */
 const D = vm.runInNewContext(dataCode + "\n;({S,STATUS,F28,REL,FX,LIN,GY,GYV,QUIZ2,DYK2,DYKC,PV,LC,LCLOG,supState,latestSupported,lcEvents,timelineEvents,lcId,LCN,TLK})");
@@ -239,6 +259,7 @@ fs.rmSync(OUT, { recursive: true, force: true });
 const w = (p, s) => { const f = path.join(OUT, p); fs.mkdirSync(path.dirname(f), { recursive: true }); fs.writeFileSync(f, s); };
 const wj = (p, o) => w(p, JSON.stringify(o, null, 2) + "\n");
 for (const [f, t, d, m] of SITE) w(f, doc(f, t, d, m));
+fs.cpSync(path.join(SRC, "og"), path.join(OUT, "og"), { recursive: true });
 w("assets/almanac.css", CSS);
 const host = new URL(BASE).hostname;
 if (!/github\.io$|^localhost$|^127\./.test(host) && process.env.ALMANAC_CNAME !== "0") w("CNAME", host + "\n");

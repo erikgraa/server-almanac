@@ -83,6 +83,7 @@ npm run build          # → dist/
 npm run build:local    # URLs for http://localhost:8080/
 npm run serve          # preview dist/
 npm run update:dry     # check sources without writing
+npm run og             # re-render link preview images in src/og/ (needs Chrome or Edge)
 ```
 
 Content lives in `src/data/`. `scripts/build.mjs` generates the pages, API and feeds, and `scripts/update.mjs` is the watcher.

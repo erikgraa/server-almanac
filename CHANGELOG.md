@@ -4,6 +4,10 @@ All notable changes to The Server Almanac. The format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+### Added
+
+- 🖼️ Link previews: every page has its own 1200×630 Open Graph and Twitter card image (`src/og/`, rendered with `npm run og`), plus canonical URLs.
+
 ## [0.7.0] - 2026-12-03
 
 ### Added

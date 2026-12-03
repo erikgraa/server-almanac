@@ -11,6 +11,7 @@
     "build:local": "node scripts/build.mjs http://localhost:8080/",
     "serve": "npx --yes serve -l 8080 dist",
     "update": "node scripts/update.mjs",
+    "og": "node scripts/og.mjs",
     "update:dry": "node scripts/update.mjs --dry-run"
   }
 }
