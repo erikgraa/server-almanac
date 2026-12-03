@@ -18,6 +18,8 @@
 | 🎲 **Trivia** | A quiz and fun facts |
 | 🔌 **API** | Static JSON, RSS and JSON Feed |
 
+🌗 Light and dark themes follow your system setting. Use the nav toggle or <kbd>t</kbd> to switch. Every page also has its own link preview image.
+
 ## ⌨️ Keyboard shortcuts
 
 | Key | Action |
@@ -26,6 +28,7 @@
 | <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd> <kbd>Esc</kbd> | Move through results, open one, close |
 | <kbd>g</kbd> then <kbd>h</kbd> <kbd>f</kbd> <kbd>v</kbd> <kbd>m</kbd> <kbd>s</kbd> <kbd>g</kbd> <kbd>l</kbd> <kbd>t</kbd> <kbd>a</kbd> | Go to Home, Features, vNext, Timeline, Support, Graveyard, Lineage, Trivia, API |
 | <kbd>s</kbd> | ▶️ Slideshow |
+| <kbd>t</kbd> | 🌗 Light or dark theme |
 | <kbd>?</kbd> | Show all shortcuts |
 
 ## 🔌 API and feeds
@@ -52,7 +55,7 @@ docker run -d -p 8080:8080 ghcr.io/erikgraa/server-almanac:stable
 | Tag | Meaning |
 |---|---|
 | `stable` | Latest tagged release (no pre-releases) |
-| `0.7.0`, `0.7` | A specific release |
+| `0.8.0`, `0.8` | A specific release |
 | `latest` | Latest commit on `main`, including new data |
 | `sha-abc1234` | An exact commit |
 
@@ -88,7 +91,7 @@ npm run og             # re-render link preview images in src/og/ (needs Chrome 
 
 Content lives in `src/data/`. `scripts/build.mjs` generates the pages, API and feeds, and `scripts/update.mjs` is the watcher.
 
-To release, bump `version` in `package.json`, move `[Unreleased]` in the changelog to the new version, then tag it with `git tag v0.8.0 && git push --tags`.
+To release, bump `version` in `package.json`, move `[Unreleased]` in the changelog to the new version, then tag it with `git tag v0.9.0 && git push --tags`.
 
 ## ⚠️ Disclaimer
 

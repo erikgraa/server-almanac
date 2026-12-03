@@ -1,0 +1,36 @@
+
+/* ---------- light theme (html[data-theme=light]) ---------- */
+.tbtn .t-lt{display:none}
+:root[data-theme=light] .tbtn .t-lt{display:inline}
+:root[data-theme=light] .tbtn .t-dk{display:none}
+:root{color-scheme:dark}
+:root[data-theme=light]{color-scheme:light;
+  --bg:#f5f7fb;--bg2:#ffffff;--card:#ffffff;--card2:#f3f6fb;--line:#d6deea;
+  --tx:#111b2e;--mut:#55637c;--acc:#1f6fd1;--acc2:#6a46e8;--ok:#12844c;--warn:#a86200;--bad:#cc3333;
+  --inset:#edf1f7;--glass:rgba(255,255,255,.85);--navbg:rgba(245,247,251,.82);--codebg:#f7f9fc}
+/* the slideshow is a dark stage in both themes */
+:root[data-theme=light] :is(#show,.code){color-scheme:dark;
+  --bg:#070b14;--bg2:#0d1424;--card:#111a2e;--card2:#16213a;--line:#24314f;
+  --tx:#e6ecf7;--mut:#94a3c0;--acc:#3b9eff;--acc2:#7c5cff;--ok:#3fd68b;--warn:#ffb547;--bad:#ff6b6b;
+  --inset:#0a1020;--glass:rgba(17,26,46,.8);--codebg:#05080f;color:var(--tx)}
+:root[data-theme=light] .code{box-shadow:0 1px 3px rgba(16,24,40,.12)}
+:root[data-theme=light] :not(#show *,.code *):is(.vtag,.rel .yr,.grow b,.vgroup h3,.lin th:nth-child(n+2),.gyb b,.gyh>div,.dykhero .dt b,.dyk b,.lsb b,.supban b,.supc h3){color:color-mix(in srgb,var(--vc,var(--mut)) 62%,#000)}
+:root[data-theme=light] .vtag{border-color:color-mix(in srgb,var(--vc) 70%,#000)}
+:root[data-theme=light] .card,:root[data-theme=light] .rel>div,:root[data-theme=light] .quiz{box-shadow:0 1px 2px rgba(16,24,40,.05)}
+:root[data-theme=light] .grad{background:linear-gradient(120deg,#0b5cad,var(--acc) 40%,var(--acc2));-webkit-background-clip:text;background-clip:text}
+:root[data-theme=light] .hero:before{opacity:.45}
+:root[data-theme=light] .note{color:#6b4300;background:rgba(255,181,71,.14)}
+:root[data-theme=light] .chip.on{color:var(--acc);background:rgba(31,111,209,.1)}
+:root[data-theme=light] .st-roadmap{color:#5a37d6}
+:root[data-theme=light] :not(#show *,.code *).tbl td:nth-child(3){color:#0b4a8c}
+:root[data-theme=light] .ev.r{background:#fdecec;color:#a32626}
+:root[data-theme=light] .ev.o{background:#e6f1fd;color:#0b5cad;border-color:#1f6fd1}
+:root[data-theme=light] .ev.f{background:#efeafd;color:#5a37d6}
+:root[data-theme=light] .spill.sp-esu,:root[data-theme=light] .spill.sp-esu-azure{color:#b84a17;border-color:#d9632f66}
+:root[data-theme=light] .modal,:root[data-theme=light] .smodal{background:rgba(30,40,60,.35)}
+:root[data-theme=light] .sbox{box-shadow:0 30px 80px rgba(16,24,40,.25)}
+:root[data-theme=light] kbd{background:#fff}
+:root[data-theme=light] .gyb .col.d{background:linear-gradient(180deg,#ffb547,#c98318)}
+:root[data-theme=light] .gyb .col.r{background:linear-gradient(180deg,#ff6b6b,#c23b3b)}
+:root[data-theme=light] .ln.fade{background:linear-gradient(90deg,#d9c49a,transparent)}
+:root[data-theme=light] .ev.d{background:#fdf1dc;color:#8a5200}

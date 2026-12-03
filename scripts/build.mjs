@@ -30,7 +30,7 @@ const dataCode = `const PV=${JSON.stringify(PVJ)};\nconst LC=${JSON.stringify(LC
 const P1 = rd("layout.html");
 const pick = re => { const m = P1.match(re); if (!m) throw new Error("layout.html: missing " + re); return m[0]; };
 const sec = id => pick(new RegExp(`<section id="${id}">[\\s\\S]*?</div></section>`));
-const CSS = rd("base.css") + P1.slice(0, P1.indexOf("</style>")) +
+const CSS = rd("base.css") + P1.slice(0, P1.indexOf("</style>")) + rd("theme.css") +
   `\n.srcl{padding-left:18px;columns:2;column-gap:30px;color:var(--mut);font-size:13.5px}.srcl li{margin:3px 0;break-inside:avoid;word-break:break-all}.srcl a{color:var(--mut)}\n@media(max-width:700px){.srcl{columns:1}}\n`;
 const p4 = rd("app.js");
 const JS = `const BASE=${JSON.stringify(BASE)},VERSION=${JSON.stringify(VERSION)};\n` + dataCode + "\n" + p4.slice(0, p4.lastIndexOf("</script>"));
@@ -48,10 +48,12 @@ const PAGES = [
 ];
 const navHtml = cur => pick(/<nav>[\s\S]*?<\/nav>/)
   .replace(/<div class="logo">([\s\S]*?)<\/div>/, `<a class="logo" href="index.html">$1</a>`)
-  .replace(/<div class="links">[\s\S]*?<\/div>/, `<div class="links">${PAGES.map(p => `<a href="${p.f}"${p.f === cur ? ` class="on" aria-current="page"` : ""}>${p.nav}</a>`).join("")}</div><button class="sbtn" onclick="openSearch()" title="Search (/ or Ctrl+K)" aria-label="Search">🔍<kbd>/</kbd></button>`);
-const footer = `<footer><div class="wrap"><div class="fnav"><a href="index.html">Home</a>${PAGES.map(p => `<a href="${p.f}">${p.nav}</a>`).join("")}<a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a></div><p>The Server Almanac. Facts come from Microsoft Learn, Tech Community and Support (see <a href="api.html#sources">sources</a>). Windows Server 2028 is in preview and details can change.</p><p class="fver"><a href="${REPO}/blob/main/CHANGELOG.md" title="Changelog">v${VERSION}</a> · <a href="${REPO}">GitHub</a> · <a href="#" onclick="openKeys();return false">⌨️ Shortcuts</a></p></div></footer>`;
+  .replace(/<div class="links">[\s\S]*?<\/div>/, `<div class="links">${PAGES.map(p => `<a href="${p.f}"${p.f === cur ? ` class="on" aria-current="page"` : ""}>${p.nav}</a>`).join("")}</div><button class="sbtn" onclick="openSearch()" title="Search (/ or Ctrl+K)" aria-label="Search">🔍<kbd>/</kbd></button><button class="sbtn tbtn" onclick="toggleTheme()" title="Light or dark theme (t)" aria-label="Toggle light or dark theme"><span class="t-dk">🌙</span><span class="t-lt">☀️</span></button>`);
+const footer = `<footer><div class="wrap"><div class="fnav"><a href="index.html">Home</a>${PAGES.map(p => `<a href="${p.f}">${p.nav}</a>`).join("")}<a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a></div><p>The Server Almanac is an independent community project. It is not affiliated with or endorsed by Microsoft. Facts come from Microsoft Learn, Tech Community and Support (see <a href="api.html#sources">sources</a>). Windows Server 2028 is in preview and details can change.</p><p class="fver"><a href="${REPO}/blob/main/CHANGELOG.md" title="Changelog">v${VERSION}</a> · <a href="${REPO}">GitHub</a> · <a href="#" onclick="openKeys();return false">⌨️ Shortcuts</a></p></div></footer>`;
 const tail = P1.slice(P1.indexOf('<div class="modal"'));
 const doc = (f, title, desc, main) => headTop.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("almanac-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
+<meta name="color-scheme" content="dark light">
 <meta name="description" content="${esc(desc).replace(/"/g, "&quot;")}">${FAV}${ogMeta(f, title, desc)}
 <link rel="stylesheet" href="assets/almanac.css">
 <link rel="alternate" type="application/rss+xml" title="The Server Almanac (RSS)" href="feed.xml">

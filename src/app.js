@@ -342,7 +342,10 @@ function sRender(){
 function sGo(e){if(!e)return;closeSearch();const [p,h]=e.u.split("#"),here=location.pathname.split("/").pop()||"index.html";if(p===here&&h){location.hash="";location.hash=h}else location.href=e.u}
 function openSearch(q){closeKeys();$("#search").classList.add("open");document.body.style.overflow="hidden";const i=$("#sq");if(q!=null)i.value=q;i.focus();i.select();sSel=0;sRender()}
 function closeSearch(){$("#search").classList.remove("open");if(!document.querySelector(".modal.open,#show.open"))document.body.style.overflow=""}
-const KEYS=[["/ or Ctrl+K","Search"],["↑ ↓","Move through results"],["Enter","Open result"],["Esc","Close search, dialog or slideshow"],["s","Start the slideshow"],["g then h / f / v / m / s / g / l / t / a","Go to Home, Features, vNext log, Timeline, Support, Graveyard, Lineage, Trivia, API"],["← → or Space","Previous or next slide"],["f","Fullscreen (in the slideshow)"],["?","Show these shortcuts"]];
+const KEYS=[["/ or Ctrl+K","Search"],["↑ ↓","Move through results"],["Enter","Open result"],["Esc","Close search, dialog or slideshow"],["s","Start the slideshow"],["g then h / f / v / m / s / g / l / t / a","Go to Home, Features, vNext log, Timeline, Support, Graveyard, Lineage, Trivia, API"],["← → or Space","Previous or next slide"],["f","Fullscreen (in the slideshow)"],["t","Switch light or dark theme"],["?","Show these shortcuts"]];
+function setTheme(t,save){document.documentElement.dataset.theme=t;if(save)try{localStorage.setItem("almanac-theme",t)}catch(e){}}
+function toggleTheme(){setTheme(document.documentElement.dataset.theme==="light"?"dark":"light",1)}
+try{matchMedia("(prefers-color-scheme: light)").addEventListener("change",e=>{if(!localStorage.getItem("almanac-theme"))setTheme(e.matches?"light":"dark")})}catch(e){}
 function openKeys(){$("#keys").classList.add("open")}
 function closeKeys(){$("#keys").classList.remove("open")}
 document.body.insertAdjacentHTML("beforeend",`<div class="smodal" id="search" onclick="if(event.target===this)closeSearch()"><div class="sbox" role="dialog" aria-label="Search the Almanac"><div class="sin"><span>🔍</span><input id="sq" type="search" placeholder="Search features, graveyard, builds, PowerShell…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div><div class="sres" id="sres"></div><div class="sft"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>?</kbd> shortcuts</span><span style="margin-left:auto">${SIDX.length} entries</span></div></div></div>
@@ -364,6 +367,7 @@ document.addEventListener("keydown",e=>{
   if(gPend){gPend=0;const u={h:"index.html",f:"features.html",v:"vnext.html",m:"timeline.html",s:"support.html",g:"graveyard.html",l:"lineage.html",t:"trivia.html",a:"api.html"}[e.key.toLowerCase()];if(u){e.preventDefault();location.href=u}return}
   if(e.key==="/"){e.preventDefault();openSearch()}
   else if(e.key==="?"){e.preventDefault();openKeys()}
+  else if(e.key==="t"){e.preventDefault();toggleTheme()}
   else if(e.key==="g"){gPend=1;setTimeout(()=>gPend=0,1200)}
   else if(e.key==="s"&&!document.querySelector(".modal.open")){e.preventDefault();openShow(0)}
 },true);

@@ -4,9 +4,20 @@ All notable changes to The Server Almanac. The format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-03
+
 ### Added
 
+- 🌗 Light mode. It follows the system setting by default, and the nav toggle or `t` switches and remembers it. Code blocks and the slideshow stay dark.
 - 🖼️ Link previews: every page has its own 1200×630 Open Graph and Twitter card image (`src/og/`, rendered with `npm run og`), plus canonical URLs.
+
+### Changed
+
+- 🤝 The footer says the Almanac is an independent community project, not affiliated with or endorsed by Microsoft.
+
+### Fixed
+
+- The Support page no longer scrolls sideways on mid-width screens.
 
 ## [0.7.0] - 2026-12-03
 
@@ -49,6 +60,7 @@ First public release.
 - 🔌 Static JSON API, RSS and JSON Feed.
 - 🧪 vNext build log with snapshots for each build and tracked changes between preview builds.
 
-[Unreleased]: https://github.com/erikgraa/server-almanac/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/erikgraa/server-almanac/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/erikgraa/server-almanac/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/erikgraa/server-almanac/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/erikgraa/server-almanac/releases/tag/v0.6.0
