@@ -55,7 +55,7 @@ docker run -d -p 8080:8080 ghcr.io/erikgraa/server-almanac:stable
 | Tag | Meaning |
 |---|---|
 | `stable` | Latest tagged release (no pre-releases) |
-| `0.8.0`, `0.8` | A specific release |
+| `0.9.0`, `0.9` | A specific release |
 | `latest` | Latest commit on `main`, including new data |
 | `sha-abc1234` | An exact commit |
 
@@ -91,7 +91,7 @@ npm run og             # re-render link preview images in src/og/ (needs Chrome 
 
 Content lives in `src/data/`. `scripts/build.mjs` generates the pages, API and feeds, and `scripts/update.mjs` is the watcher.
 
-To release, bump `version` in `package.json`, move `[Unreleased]` in the changelog to the new version, then tag it with `git tag v0.9.0 && git push --tags`.
+To release, bump `version` in `package.json`, move `[Unreleased]` in the changelog to the new version, then tag it with `git tag v0.10.0 && git push --tags`.
 
 ## ⚠️ Disclaimer
 

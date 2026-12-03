@@ -102,7 +102,6 @@
 .apiex{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin-top:18px}
 .apiex .code{margin:0}
 nav .logo{color:var(--tx);text-decoration:none}
-nav .links a.on{color:var(--tx);background:var(--card);box-shadow:inset 0 -2px 0 var(--acc)}
 .page>section:first-child{border-top:0;padding-top:46px}
 .page>section:first-child h2{font-size:clamp(32px,4.4vw,50px);letter-spacing:-.02em}
 .crumb{font-size:13px;color:var(--mut);margin-bottom:10px}.crumb a{color:var(--mut)}
@@ -113,10 +112,10 @@ nav .links a.on{color:var(--tx);background:var(--card);box-shadow:inset 0 -2px 0
 .pager{display:flex;justify-content:space-between;gap:14px;padding:30px 0 0}
 .pager a{flex:1;max-width:48%;padding:16px 20px;border:1px solid var(--line);border-radius:14px;color:var(--tx);text-decoration:none;background:var(--card)}
 .pager a:hover{border-color:var(--acc)}.pager a small{display:block;color:var(--mut);font-size:12px;margin-bottom:2px}.pager a.nx{text-align:right;margin-left:auto}
-@media(max-width:1100px){nav .bt{display:none}nav .links a{padding:7px 8px}}
-@media(max-width:1020px){nav .links{overflow-x:auto;scrollbar-width:none;min-width:0}nav .links a{font-size:14px;padding:6px 6px;white-space:nowrap}nav .logo{white-space:nowrap}}
+@media(max-width:1100px){nav .bt{display:none}}
+@media(max-width:1020px){nav .logo{white-space:nowrap}}
 .fnav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}.fnav a{color:var(--mut)}
-@media(max-width:700px){nav .links{display:flex}nav .logo{font-size:0}nav .wrap{gap:8px}nav .btn{padding:8px 12px;font-size:13px}}
+@media(max-width:700px){nav .logo{font-size:0}nav .wrap{gap:8px}nav .btn{padding:8px 12px;font-size:13px}}
 .dykhero{position:relative;background:linear-gradient(135deg,color-mix(in srgb,var(--vc) 16%,var(--card)),var(--card) 60%);border:1px solid color-mix(in srgb,var(--vc) 45%,var(--line));border-radius:18px;padding:30px 34px 22px;margin:8px 0 26px;min-height:190px;display:flex;flex-direction:column;overflow:hidden}
 .dykhero .bulb{position:absolute;right:-14px;top:-26px;font-size:150px;opacity:.08;pointer-events:none}
 .dykhero .dm{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut)}

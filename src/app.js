@@ -60,9 +60,9 @@ $("#rel").innerHTML=REL.filter(r=>!r.hidden).map(r=>`<div class="vc-${r.v}" oncl
 })();
 
 /* features */
-let curV="all",cur="All",q="";
+let curV=LS?String(LS.v):"all",cur="All",q="";
 if(LS)$("#lsb").innerHTML=`<span>✅</span><span style="color:var(--tx)">Latest supported release: <b>${LS.name}</b></span><span>Mainstream support until ${fmtD(LS.mainstream_end)}, security updates until ${fmtD(LS.extended_end)}</span><a href="support.html">Support for every release →</a>`;
-$("#vtabs").innerHTML=`<button class="vtab on" data-v="all">All releases</button>`+VERS.map(v=>`<button class="vtab vc-${v}" data-v="${v}">${VL(v)}<small>${ALL.filter(f=>f.ver===v).length}</small>${LS&&LS.v===v?`<em class="lsbadge" title="Latest supported release">LATEST</em>`:""}</button>`).join("");
+$("#vtabs").innerHTML=`<button class="vtab${curV==="all"?" on":""}" data-v="all">All releases</button>`+VERS.map(v=>`<button class="vtab vc-${v}${curV===String(v)?" on":""}" data-v="${v}">${VL(v)}<small>${ALL.filter(f=>f.ver===v).length}</small>${LS&&LS.v===v?`<em class="lsbadge" title="Latest supported release">LATEST</em>`:""}</button>`).join("");
 const supLine=v=>{const l=lcOf(v);if(!l)return "";const s=supState(l);return `<span class="sup"><a href="support.html#${lcId(l)}" onclick="event.stopPropagation()" title="${s.label}">${spill(s)} ${s.k==="preview"?"not for production":s.k==="eos"?"ended "+fmtD(s.until):"until "+fmtD(s.until)}</a></span>`};
 $("#vtabs").addEventListener("click",e=>{const b=e.target.closest(".vtab");if(b)pickVer(b.dataset.v)});
 function pickVer(v){curV=String(v);cur="All";document.querySelectorAll(".vtab").forEach(b=>b.classList.toggle("on",b.dataset.v===curV));renderFilters();renderGrid()}
@@ -375,9 +375,9 @@ document.addEventListener("keydown",e=>{
 /* deep links: #f-<feature id> opens a feature, #gy-<slug> opens a graveyard row */
 function deep(){
   const h=decodeURIComponent(location.hash.slice(1));
-  if(VERS.includes(+h)&&document.getElementById("vtabs"))pickVer(h);
+  if((VERS.includes(+h)||h==="all")&&document.getElementById("vtabs"))pickVer(h);
   else if(h.startsWith("f-")&&ALL.some(f=>f.id===h.slice(2)))openModal(h.slice(2));
-  else if(h.startsWith("ws-")){document.getElementById(h)?.scrollIntoView({block:"center"})}
+  else if(h.startsWith("ws-")){if(!document.getElementById(h)&&document.getElementById("vtabs"))pickVer("all");document.getElementById(h)?.scrollIntoView({block:"center"})}
   else if(h.startsWith("gy-")){const r=document.getElementById(h);if(r){r.classList.add("open");r.scrollIntoView({block:"center"})}}
 }
 addEventListener("hashchange",deep);deep();

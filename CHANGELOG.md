@@ -4,6 +4,13 @@ All notable changes to The Server Almanac. The format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+## [0.9.0] - 2026-12-03
+
+### Changed
+
+- 🧭 Page navigation is now its own tab bar under the header, with an icon for every page, a Home tab and a highlighted current page.
+- 🧩 Features opens on the latest supported release (2025). Use **All releases** or `features.html#all` to see everything.
+
 ## [0.8.0] - 2026-12-03
 
 ### Added
@@ -60,7 +67,8 @@ First public release.
 - 🔌 Static JSON API, RSS and JSON Feed.
 - 🧪 vNext build log with snapshots for each build and tracked changes between preview builds.
 
-[Unreleased]: https://github.com/erikgraa/server-almanac/compare/v0.8.0...HEAD
+[Unreleased]: https://github.com/erikgraa/server-almanac/compare/v0.9.0...HEAD
+[0.9.0]: https://github.com/erikgraa/server-almanac/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/erikgraa/server-almanac/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/erikgraa/server-almanac/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/erikgraa/server-almanac/releases/tag/v0.6.0

@@ -19,10 +19,15 @@ nav .wrap{display:flex;align-items:center;gap:18px;height:58px}
 .win{display:grid;grid-template-columns:9px 9px;gap:2px}
 .win i{width:9px;height:9px;background:var(--acc)}
 .win i:nth-child(2){background:#5fb4ff}.win i:nth-child(3){background:#2b7fe0}.win i:nth-child(4){background:#4aa6ff}
-nav .links{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
-nav .links::-webkit-scrollbar{display:none}
-nav .links a{color:var(--mut);text-decoration:none;padding:7px 11px;border-radius:8px;font-size:14px;white-space:nowrap}
-nav .links a:hover{color:var(--tx);background:var(--card)}
+.nsp{flex:1}
+.pnav{border-top:1px solid var(--line)}
+.pnav .wrap{height:auto;gap:6px;padding-top:8px;padding-bottom:8px;overflow-x:auto;scrollbar-width:none}
+.pnav .wrap::-webkit-scrollbar{display:none}
+.pnav a{display:inline-flex;align-items:center;gap:8px;flex:none;padding:8px 14px;border:1px solid transparent;border-radius:10px;color:var(--tx);opacity:.78;text-decoration:none;font-size:14.5px;font-weight:600;white-space:nowrap;transition:.15s}
+.pnav a .pi{font-size:17px;line-height:1}
+.pnav a:hover{opacity:1;background:var(--card);border-color:var(--line)}
+.pnav a.on{opacity:1;background:color-mix(in srgb,var(--acc) 16%,var(--card));border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:0 2px 12px color-mix(in srgb,var(--acc) 22%,transparent)}
+@media(max-width:700px){.pnav a{padding:7px 11px;font-size:13.5px}}
 .btn{border:0;cursor:pointer;font:inherit;font-weight:600;color:#fff;background:linear-gradient(135deg,var(--acc),var(--acc2));padding:9px 16px;border-radius:10px;white-space:nowrap}
 .btn.ghost{background:var(--card);border:1px solid var(--line);color:var(--tx)}
 .btn:hover{filter:brightness(1.12)}
@@ -159,5 +164,5 @@ ul.clean{margin:0;padding-left:18px}ul.clean li{margin:4px 0}
 
 footer{padding:40px 0 60px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px}
 footer ol{padding-left:18px;columns:2;column-gap:30px}footer li{margin:3px 0;break-inside:avoid;word-break:break-all}
-@media(max-width:700px){.kv{grid-template-columns:1fr}nav .links{display:none}footer ol{columns:1}}
+@media(max-width:700px){.kv{grid-template-columns:1fr}footer ol{columns:1}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
