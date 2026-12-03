@@ -1,0 +1,160 @@
+
+const LIN=[
+ ["SMB over QUIC","–","Azure Edition only","All editions + client access control","–"],
+ ["Hotpatch","–","Azure Edition only","Standard/Datacenter via Azure Arc","–"],
+ ["OpenSSH","Feature on Demand","Feature on Demand","Installed, not enabled","–"],
+ ["PowerShell","5.1 in-box · 2.0 deprecated","5.1 in-box","5.1 · 2.0 removed (Sep 2025 update)","PowerShell 7 in-box · 5.1 deprecated"],
+ ["VM protection","Shielded VMs for Linux","Guarded Fabric no longer developed","Supported, frozen","Shielded VMs removed → Trusted Launch VMs"],
+ ["SMBv1","Not installed by default","–","–","Removed"],
+ ["SMB security","–","AES-256 · encrypted SMB Direct","Signing required · NTLM blocking · rate limiter","SMB Policy Controller"],
+ ["NTLM","Clusters without NTLM","–","NTLMv1 removed · NTLM deprecated","–"],
+ ["TLS","–","TLS 1.3 on by default","TLS 1.0/1.1 disabled · TLS 1.3 for LDAP","Hybrid post-quantum key exchange"],
+ ["Cluster sets","Introduced","–","Deprecated","–"],
+ ["Storage Migration Service","Introduced","Linux/Samba, NetApp, clusters","–","–"],
+ ["Server Core App Compat FOD","Introduced (9 tools)","+ Task Scheduler, Hyper-V Manager","–","Hardened Server Core by default"],
+ ["WINS","–","Deprecated","–","Removed"],
+ ["VBScript & WMIC","–","–","Deprecated · moved to FOD","Removed"],
+ ["WSUS","–","–","Deprecated","Role removed"],
+ ["Boot & firmware","NTFS boot","NTFS boot","NTFS boot","ReFS boot option · legacy BIOS removed"],
+ ["Recovery","–","–","Quick Machine Recovery (Oct 2026 update, off by default)","Quick Machine Recovery built in"],
+ ["Identity","AD","AD + Azure Arc","AD level 10 · dMSA · LAPS upgrades","Entra ID join + Intune"]
+];
+
+/* Graveyard: e = {year: "d" deprecated | "r" removed | "o" off/not installed by default | "f" moved to FOD} */
+const GY=[
+ // 2016
+ {n:"scregedit.exe",c:"Management",e:{2016:"d"},x:"Configuration tool deprecated.",rep:"reg.exe or PowerShell"},
+ {n:"NetCfg custom APIs",c:"Networking",e:{2016:"d"},x:"Installing PrintProvider, NetClient and ISDN with NetCfg custom APIs is deprecated.",rep:"–"},
+ {n:"WinRM.vbs",c:"Management",e:{2016:"d"},x:"The VBScript WinRM helper is deprecated.",rep:"The WinRM provider in PowerShell"},
+ {n:"Sconfig.exe",c:"Management",e:{2016:"d"},x:"Replaced by Sconfig.cmd.",rep:"Sconfig.cmd"},
+ {n:"SMB 2+ over NetBT",c:"Storage",e:{2016:"d"},x:"SMB 2 and later over NetBIOS over TCP/IP is deprecated.",rep:"SMB over TCP or RDMA"},
+ {n:"Journal.dll",c:"Other",e:{2016:"r"},x:"Removed with no replacement.",rep:"None"},
+ {n:"Security Configuration Wizard",c:"Security",e:{2016:"r"},x:"Removed; features are secured by default instead.",rep:"Group Policy or Security Compliance Manager"},
+ {n:"Share and Storage Management snap-in",c:"Storage",e:{2016:"r"},x:"The MMC snap-in was removed.",rep:"Server Manager or RSAT on older systems"},
+ {n:"SQM (CEIP opt-in components)",c:"Other",e:{2016:"r"},x:"Customer Experience Improvement Program components removed.",rep:"None"},
+ {n:"wuauclt.exe /detectnow",c:"Management",e:{2016:"r"},x:"The command was removed.",rep:"The Microsoft.Update.AutoUpdate COM object's DetectNow()"},
+ // 2019 deprecated
+ {n:"HGS Active Directory attestation",c:"Security",e:{2019:"d"},x:"No longer developed.",rep:"Host key attestation"},
+ {n:"IIS Digest Authentication",c:"Web",e:{2019:"d"},x:"Will be replaced.",rep:"Client certificate mapping"},
+ {n:"IIS 6 Management compatibility",c:"Web",e:{2019:"d",2025:"r"},x:"Metabase compatibility, IIS 6 console, scripting tools and WMI compatibility were deprecated in 2019. The IIS 6 Management Console was removed in 2025.",rep:"Microsoft.Web.Administration and current IIS"},
+ {n:"iSNS (Internet Storage Name Service)",c:"Storage",e:{2019:"d",2022:"r"},x:"Deprecated in 2019 and removed in 2022. You can still connect to iSNS servers or add iSCSI targets individually.",rep:"SMB, or add iSCSI targets directly"},
+ {n:"6to4, ISATAP & Direct Tunnels",c:"Networking",e:{2019:"d,o"},x:"IPv4/IPv6 transition technologies are disabled by default.",rep:"Native IPv6"},
+ {n:"Key Storage Drive (Hyper-V)",c:"Hyper-V",e:{2019:"d"},x:"No longer developed.",rep:"Generation 2 VMs with a vTPM"},
+ {n:"OneSync service",c:"Other",e:{2019:"d"},x:"Sync for Mail, Calendar and People apps.",rep:"Outlook's sync engine"},
+ {n:"Remote Differential Compression API",c:"Networking",e:{2019:"d"},x:"No longer developed.",rep:"–"},
+ {n:"RSA/AES encryption for IIS",c:"Web",e:{2019:"d"},x:"Being considered for replacement.",rep:"CNG (Cryptography API: Next Generation)"},
+ {n:"Storage Spaces on shared SAS",c:"Storage",e:{2019:"d"},x:"Shared SAS fabric configurations are no longer developed.",rep:"Storage Spaces Direct"},
+ {n:"TPM management console",c:"Security",e:{2019:"d"},x:"The information moved to Windows Security.",rep:"Windows Security → Device security"},
+ {n:"WFP lightweight filter switch extension",c:"Hyper-V",e:{2019:"d"},x:"To be removed in the future.",rep:"A full Hyper-V switch filtering extension"},
+ {n:"Windows PowerShell 2.0",c:"Management",e:{2019:"d",2025:"r"},x:"Deprecated in 2019. Removed from Windows Server 2025 with the September 2025 update.",rep:"PowerShell 5.1 or PowerShell 7"},
+ {n:"Essentials Experience role",c:"Other",e:{2019:"d"},x:"No longer developed for Standard and Datacenter.",rep:"Microsoft 365 for business"},
+ {n:"MultiPoint Services",c:"Remote Desktop",e:{2019:"d",2028:"r"},x:"No longer developed since 2019 and removed in 2028.",rep:"Remote Desktop Session Host"},
+ {n:"Offline symbol packages",c:"Other",e:{2019:"d"},x:"Symbol MSIs are no longer published.",rep:"The Microsoft symbol server"},
+ {n:"Software Restriction Policies",c:"Security",e:{2019:"d"},x:"No longer developed.",rep:"AppLocker or App Control for Business"},
+ // 2019 removed
+ {n:"Business Scanning (DSM)",c:"Other",e:{2019:"r"},x:"No devices supported the feature.",rep:"None"},
+ {n:"File Replication Service (FRS)",c:"Storage",e:{2019:"r"},x:"Removed.",rep:"DFS Replication (migrate SYSVOL first)"},
+ {n:"Hyper-V Network Virtualization (standalone)",c:"Networking",e:{2019:"r"},x:"Now part of SDN.",rep:"Software Defined Networking"},
+ {n:"Nano Server (host install)",c:"Other",e:{2019:"r"},x:"Nano Server is only available as a container base image.",rep:"Nano Server container image or Server Core"},
+ {n:"Print components on Server Core",c:"Other",e:{2019:"o"},x:"Disabled by default again on Server Core.",rep:"Install-WindowsFeature Print-Server"},
+ {n:"RD Connection Broker & RDVH on Server Core",c:"Remote Desktop",e:{2019:"r"},x:"These roles now require Desktop Experience.",rep:"Install them on Server with Desktop Experience"},
+ {n:"RemoteFX 3D video adapter (vGPU)",c:"Hyper-V",e:{2019:"r"},x:"Removed.",rep:"Discrete Device Assignment, and GPU-P in 2025"},
+ {n:"SMBv1",c:"Storage",e:{2019:"o",2028:"r"},x:"Not installed by default since 2019 (version 1709). Windows Server 2028 no longer includes it at all.",rep:"SMB 2 or SMB 3"},
+ // 2022
+ {n:"Guarded Fabric & Shielded VMs",c:"Hyper-V",e:{2022:"d",2028:"r"},x:"No further development from 2022. Shielded VMs are removed in 2028.",rep:"Trusted Launch VMs (2028 preview)"},
+ {n:"Hyper-V vSwitch on LBFO",c:"Hyper-V",e:{2022:"d"},x:"The Hyper-V switch can't bind to an LBFO team. LBFO is still supported for other scenarios.",rep:"Switch Embedded Teaming (SET)"},
+ {n:"Launching SConfig from a command prompt",c:"Management",e:{2022:"d"},x:"SConfig launches automatically on Server Core, and PowerShell is the default shell.",rep:"Run SConfig from PowerShell"},
+ {n:"Old EKU for VBS enclaves",c:"Security",e:{2019:"d",2022:"d"},x:"Existing enclaves signed with the old EKU keep working on 2019/2022 if unchanged. VBS enclaves are supported on 2025 and later.",rep:"Re-sign enclaves with the new EKU"},
+ {n:"WDS boot.wim deployment",c:"Deployment",e:{2022:"d"},x:"Partially deprecated. Boot.wim from new install media is blocked; PXE boot is not affected.",rep:"Configuration Manager or MDT"},
+ {n:"WINS",c:"Networking",e:{2022:"d",2028:"r"},x:"Deprecated in 2022 and removed in 2028.",rep:"DNS"},
+ {n:"XDDM remote display drivers",c:"Remote Desktop",e:{2022:"d"},x:"RDS now uses a WDDM-based indirect display driver.",rep:"WDDM IddCx drivers"},
+ // 2025
+ {n:"Computer Browser service",c:"Networking",e:{2025:"d"},x:"A dated and insecure discovery protocol.",rep:"–"},
+ {n:"Failover Cluster Sets",c:"Clustering",e:{2025:"d"},x:"Introduced in 2019; no longer developed.",rep:"–"},
+ {n:"Network Load Balancing (NLB)",c:"Networking",e:{2025:"d"},x:"No longer developed.",rep:"SDN Software Load Balancer"},
+ {n:"NTLM (LANMAN, NTLMv2)",c:"Security",e:{2025:"d"},x:"Deprecated. NTLMv2 still works but will be removed later.",rep:"Negotiate / Kerberos"},
+ {n:"NTLMv1",c:"Security",e:{2025:"r"},x:"Removed in 2025.",rep:"Negotiate / Kerberos"},
+ {n:"Remote Mailslots",c:"Networking",e:{2025:"d"},x:"An unreliable and insecure IPC method from the MS-DOS era.",rep:"Modern IPC"},
+ {n:"TLS 1.0 and 1.1",c:"Security",e:{2025:"d,o"},x:"Deprecated and disabled by default (RFC 8996).",rep:"TLS 1.2 or 1.3"},
+ {n:"WebDAV Redirector service",c:"Networking",e:{2025:"d"},x:"Not installed by default.",rep:"–"},
+ {n:"Windows Internal Database (WID)",c:"Other",e:{2025:"d"},x:"Used by AD FS, IPAM, RD Connection Broker and WSUS. Will be removed later.",rep:"SQL Server (Express or full)"},
+ {n:"WMIC",c:"Management",e:{2025:"d,f",2028:"r"},x:"A Feature on Demand in 2025 and removed in 2028. WMI itself stays.",rep:"PowerShell CIM cmdlets"},
+ {n:"VBScript",c:"Management",e:{2025:"d,f",2028:"r"},x:"A preinstalled Feature on Demand in 2025, removed in 2028.",rep:"PowerShell, or JavaScript for web pages"},
+ {n:"WSUS",c:"Management",e:{2025:"d",2028:"r"},x:"No longer developed in 2025. The role is removed from 2028, but WSUS on earlier releases can still patch 2028.",rep:"Azure Update Manager, Intune or Autopatch"},
+ {n:"RC4 in Kerberos",c:"Security",e:{2025:"d"},x:"A weak cipher that can be abused to steal credentials.",rep:"AES-SHA1"},
+ {n:"DES",c:"Security",e:{2025:"r"},x:"Disabled since 2008 R2 and removed from 2025.",rep:"AES"},
+ {n:"Internet Explorer 11",c:"Web",e:{2025:"r"},x:"Retired in June 2022 and removed from 2025.",rep:"IE mode in Microsoft Edge"},
+ {n:"SMTP Server",c:"Web",e:{2025:"r"},x:"Removed with no in-box replacement.",rep:"Exchange Server or a third-party SMTP server"},
+ {n:"WordPad",c:"Other",e:{2025:"r"},x:"Removed.",rep:"Word or Notepad"},
+ // 2028
+ {n:"BranchCache",c:"Networking",e:{2028:"d"},x:"Deprecated beginning with 2028.",rep:"Plan a transition"},
+ {n:"Windows Deployment Services role",c:"Deployment",e:{2028:"d"},x:"The whole WDS role, including PXE, is deprecated.",rep:"Configuration Manager PXE responder without WDS"},
+ {n:"Windows PowerShell 5.1",c:"Management",e:{2028:"d"},x:"Deprecated now that PowerShell 7 ships in-box.",rep:"PowerShell 7"},
+ {n:"Windows Sockets Direct",c:"Networking",e:{2028:"d,o"},x:"SAN endpoint creation is disabled by default. NetworkDirect and SMB Direct are not affected.",rep:"NetworkDirect / RDMA"},
+ {n:"DirectAccess",c:"Networking",e:{2028:"r"},x:"Removed in 2028.",rep:"Always On VPN"},
+ {n:"PPTP and L2TP remote access",c:"Networking",e:{2028:"r"},x:"Removed in 2028.",rep:"IKEv2 or SSTP"},
+ {n:"Legacy BIOS boot",c:"Other",e:{2028:"r"},x:"UEFI is required, and 2028 guests need Generation 2 VMs.",rep:"UEFI / Gen 2 VMs"},
+ {n:"AT service & at.exe",c:"Management",e:{2028:"r"},x:"Already disabled by default and superseded by Task Scheduler.",rep:"schtasks / Task Scheduler"},
+ {n:".NET Framework 3.5 component",c:"Other",e:{2028:"r"},x:"No longer an in-box optional component or FOD.",rep:"The standalone .NET 3.5 installer"}
+];
+const GYV=[2016,2019,2022,2025,2028];
+
+const QUIZ2=[
+ ["Which build number is Windows Server 2019?",["14393","17763","20348","26100"],1,"Windows Server 2019 is version 1809, build 17763."],
+ ["SMB over QUIC first shipped in which edition?",["Essentials","Standard 2019","Datacenter: Azure Edition 2022","All editions of 2025"],2,"It debuted in Datacenter: Azure Edition in 2022 and reached every edition in 2025."],
+ ["Which release made TLS 1.3 the default?",["2019","2022","2025","2028"],1,"Windows Server 2022 enabled TLS 1.3 by default."],
+ ["How much smaller is the 2022 Server Core container image than 2019's?",["About 10%","About 33%","About 50%","About 75%"],1,"It went from 3.47 GB to 2.76 GB."],
+ ["What new Active Directory functional level arrived with Windows Server 2025?",["7","8","10","16"],2,"Domain and forest functional level 10."],
+ ["With the 2025 SMB authentication rate limiter, how long do 90,000 password guesses take?",["5 minutes","5 hours","Over 50 hours","Over 5 years"],2,"A 2,000 ms delay after each failure turns 5 minutes into 50+ hours."],
+ ["Cluster sets were introduced in 2019. What happened to them in 2025?",["Became the default","Deprecated","Moved to Azure","Renamed"],1,"Failover Cluster Sets are deprecated in Windows Server 2025."],
+ ["WINS was deprecated in 2022. When is it removed?",["2022","2025","2028","Never"],2,"WINS is removed in Windows Server 2028."],
+ ["Which of these is NOT removed in Windows Server 2028?",["SMBv1","DirectAccess","BranchCache","VBScript"],2,"BranchCache is only deprecated in 2028. The others are removed."],
+ ["What replaces Shielded VMs in Windows Server 2028?",["Confidential containers","Trusted Launch VMs","Nano Server","Guarded Fabric 2"],1,"Microsoft points to Trusted Launch for Generation 2 VMs."],
+ ["Which version of Windows PowerShell does 2028 deprecate?",["2.0","3.0","5.1","7.4"],2,"Windows PowerShell 5.1 is deprecated now that PowerShell 7 ships in-box."],
+ ["What file system can the 2028 boot volume use for the first time?",["exFAT","ReFS","FAT32","XFS"],1,"ReFS boot is chosen during Setup."],
+ ["What is the WMIC replacement Microsoft recommends?",["wmic2.exe","PowerShell / CIM","VBScript","netsh"],1,"Use PowerShell or programmatic WMI queries. WMI itself stays."],
+ ["Before 2028, how long had SMBv1 been not installed by default?",["Since 2012","Since 2016 (1709-era)","Since 2019 (version 1709 and later)","Since 2025"],2,"SMBv1 has not been installed by default since version 1709 and Windows Server 2019."]
+];
+/* Windows Server vNext (2028) Insider preview builds, oldest first. m=1 marks milestone builds.
+   Features are matched to builds automatically from each 2028 feature's "build" field. */
+/* Did you know? [version (0 = general), html] */
+const DYK2=[
+ [0,"<b>Every LTSC release</b> gets five years of mainstream support followed by five years of extended support."],
+ [2019,"<b>Windows Server 2019</b> was re-released on 13 November 2018 after its first release was pulled."],
+ [2019,"<b>Windows Server 2019</b> is version 1809 and shares build 17763 with the Windows 10 October 2018 Update."],
+ [2019,"<b>System Insights</b>, on-box predictive analytics that forecast CPU, network and storage use, first appeared in Windows Server 2019."],
+ [2019,"<b>Storage Migration Service</b> debuted in 2019. It moves file servers, shares and data, and can even take over the old server's name and IP addresses."],
+ [2019,"<b>OpenSSH</b> client and server became built-in optional features in Windows Server 2019."],
+ [2022,"<b>The 2022 Server Core image</b> shrank by about 33%, from 3.47 GB to 2.76 GB."],
+ [2022,"<b>Secured-core server</b> arrived in 2022, combining TPM 2.0, Secure Boot, DRTM and virtualization-based security on certified hardware."],
+ [2022,"<b>DNS over HTTPS</b>: from 2022, the Windows Server DNS client can encrypt its queries."],
+ [2022,"<b>Nested virtualization on AMD</b> processors was first supported in Windows Server 2022."],
+ [2022,"<b>SMB compression</b> arrived in 2022 and compresses files in flight, with no need to zip them first."],
+ [2025,"<b>Hotpatch</b> went from Azure Edition only (2022) to every edition through Azure Arc (2025), and from $1.50 per core per month to no extra cost in May 2026."],
+ [2025,"<b>The 2025 AD database</b> can use 32k pages, so multi-valued attributes hold about 3,200 values instead of about 1,200."],
+ [2025,"<b>Hyper-V in 2025</b> supports Generation 2 VMs with up to 2,048 virtual processors and 240 TB of memory."],
+ [2025,"<b>In-place upgrade</b> to 2025 works from as far back as Windows Server 2012 R2, four versions in a single jump."],
+ [2025,"<b>Windows Server 2025</b> shares build 26100 with Windows 11 version 24H2."],
+ [2028,"<b>ReFS can boot</b>: Windows Server 2028 lets you choose ReFS for the system volume during Setup."],
+ [2028,"<b>Windows PowerShell 5.1</b> is deprecated in 2028, now that PowerShell 7 ships in the box."],
+ [2028,"<b>SMBv1</b> is finally gone in 2028, after nearly a decade of not being installed by default."]
+];
+/* facts computed from the data, so they stay true when the data changes */
+function DYKC(){
+  const out=[],ix=v=>GYV.indexOf(+v),list=a=>a.length>3?a.slice(0,3).join(", ")+` and ${a.length-3} more`:a.length>1?a.slice(0,-1).join(", ")+" and "+a.at(-1):a[0];
+  const ev=(g,c)=>Object.keys(g.e).find(k=>g.e[k].includes(c));
+  const waits=GY.map(g=>{const d=ev(g,"d"),r=ev(g,"r");return d&&r?{n:g.n,d,r,k:ix(r)-ix(d)}:null}).filter(Boolean);
+  const top=Math.max(...waits.map(w=>w.k)),longest=waits.filter(w=>w.k===top);
+  if(longest.length)out.push([0,`<b>Longest goodbye:</b> ${list(longest.map(w=>`${w.n} (deprecated ${w.d})`))} ${longest.length>1?"were":"was"} removed ${["","one","two","three","four"][top]||top} releases later, in ${longest[0].r}.`]);
+  const per=GYV.map(v=>[v,GY.filter(g=>(g.e[v]||"").includes("r")).map(g=>g.n)]).sort((a,b)=>b[1].length-a[1].length)[0];
+  out.push([+per[0],`<b>Biggest funeral:</b> Windows Server ${per[0]} removes ${per[1].length} roles and features, more than any other release: ${list(per[1])}.`]);
+  const sudden=GY.filter(g=>ev(g,"r")&&!ev(g,"d"));
+  if(sudden.length)out.push([0,`<b>No warning:</b> ${sudden.length} of the ${GY.length} Graveyard entries went straight to removal, with no earlier deprecation notice in Microsoft's list.`]);
+  const alive=GY.filter(g=>ev(g,"d")&&!ev(g,"r"));
+  out.push([0,`<b>Still sunsetting:</b> ${alive.length} roles and features are deprecated but not yet removed. Deprecated means "no new work", not "gone".`]);
+  const early=REL.filter(r=>/^\d{4}/.test(r.ga)&&+r.ga.slice(0,4)<r.v);
+  if(early.length)out.push([0,`<b>Ahead of schedule:</b> ${list(early.map(r=>`${r.v} shipped in ${r.ga.slice(0,4)}`))}. Each release reached general availability before its name year.`]);
+  const b=REL.map(r=>[r.v,+r.build]),j=b.slice(1).map((x,i)=>[b[i][0],x[0],x[1]-b[i][1]]).sort((p,q)=>q[2]-p[2])[0];
+  out.push([j[1],`<b>Build leap:</b> the jump from ${j[0]} to ${j[1]} is the biggest between releases: ${j[2].toLocaleString("en-US")} build numbers.`]);
+  return out.map(x=>[...x,1]);
+}

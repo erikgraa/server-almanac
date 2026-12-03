@@ -1,0 +1,96 @@
+[
+  {
+    "b": "29531",
+    "d": "2026-02-12",
+    "m": true,
+    "h": [
+      "New clean-install baseline. Microsoft didn't push it to existing preview machines.",
+      "Upgrades from older vNext previews (26525 and earlier) aren't supported."
+    ],
+    "src": [
+      "refs"
+    ]
+  },
+  {
+    "b": "29550",
+    "d": "2026-03-12",
+    "h": [
+      "NVMe-over-Fabrics initiator preview arrives."
+    ],
+    "src": [
+      "nvmeof"
+    ]
+  },
+  {
+    "b": "29574",
+    "d": "2026-04-27",
+    "h": [
+      "Quick Machine Recovery is built in."
+    ],
+    "src": [
+      "qmrgp"
+    ]
+  },
+  {
+    "b": "29602",
+    "d": "2026-06-08",
+    "h": [],
+    "src": [
+      "b29602"
+    ]
+  },
+  {
+    "b": "29621",
+    "d": "2026-07-13",
+    "m": true,
+    "h": [
+      "Trusted Launch for Hyper-V VMs."
+    ],
+    "src": [
+      "b29621"
+    ]
+  },
+  {
+    "b": "29641",
+    "d": "2026-08-10",
+    "h": [
+      "Preview expiry date moved into 2027."
+    ],
+    "src": []
+  },
+  {
+    "b": "29667",
+    "d": "2026-09-22",
+    "h": [],
+    "src": [
+      "b29667"
+    ]
+  },
+  {
+    "b": "29683",
+    "d": "2026-10-12",
+    "h": [
+      "MSHardenedPolicyEval arrives for checking hardened settings.",
+      "Last build branded \"Windows Server 2025\"."
+    ],
+    "src": [
+      "b29683"
+    ]
+  },
+  {
+    "b": "29706",
+    "d": "2026-11-17",
+    "m": true,
+    "br": "Windows Server 2028",
+    "h": [
+      "First build branded Windows Server 2028, announced at Microsoft Ignite the same day.",
+      "Hardened Server Core, PowerShell 7 in the box, Entra ID join and Intune, SMB Policy Controller.",
+      "Expires 2027-10-15."
+    ],
+    "src": [
+      "b29706",
+      "ignite",
+      "hardened"
+    ]
+  }
+]

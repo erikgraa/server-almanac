@@ -1,0 +1,20 @@
+name: CI
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node --check scripts/build.mjs && node --check scripts/update.mjs
+      - run: node scripts/build.mjs
+      - name: Validate output
+        run: |
+          node --check dist/assets/almanac.js
+          node -e 'const fs=require("fs"),p=require("path");let n=0;const w=d=>fs.readdirSync(d,{withFileTypes:true}).forEach(e=>{const f=p.join(d,e.name);if(e.isDirectory())w(f);else if(f.endsWith(".json")){JSON.parse(fs.readFileSync(f,"utf8"));n++}});w("dist");console.log(n+" JSON files OK")'
+          for p in index features vnext graveyard lineage trivia api; do test -s dist/$p.html || { echo "missing $p.html"; exit 1; }; done

@@ -1,0 +1,295 @@
+const su=k=>/^https?:/.test(k)?k:S[k];
+
+F28.forEach(f=>{f.ver=2028;f.prev=f.v25;f.now=f.v28});
+const ALL=[...FX,...F28];
+const VERS=[2019,2022,2025,2028];
+const R=v=>REL.find(r=>r.v===v);
+/* 2028 is both "vNext" and "preview" until GA */
+const VL=v=>+v===2028?`2028 vNext <i class="pvb">preview</i>`:String(v);
+// Shared across pages: renderers whose target is absent write into a detached element.
+const $=s=>document.querySelector(s)||document.createElement("div");
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const RIP=(s=16)=>`<svg class="ico" width="${s}" height="${s}" viewBox="0 0 96 96"><path d="M22 90V40a26 26 0 0 1 52 0v50z" fill="#2a3550" stroke="#94a3c0" stroke-width="5"/><text x="48" y="64" text-anchor="middle" font-family="Segoe UI,system-ui" font-weight="900" font-size="24" fill="#e6ecf7">RIP</text><path d="M8 90h80" stroke="#3fd68b" stroke-width="8" stroke-linecap="round"/></svg>`;
+const SUN=(s=16)=>`<svg class="ico" width="${s}" height="${s}" viewBox="0 0 96 96"><path d="M18 66a30 30 0 0 1 60 0z" fill="#ffb547"/><g stroke="#ffb547" stroke-width="6" stroke-linecap="round"><path d="M48 18v12M18 36l8 8M78 36l-8 8M6 56h10M80 56h10"/></g><path d="M6 70h84M20 80h56" stroke="#ff8a5c" stroke-width="6" stroke-linecap="round"/></svg>`;
+const EV={d:()=>`<span class="ev d">${SUN(14)}Sunsetting</span>`,r:()=>`<span class="ev r">${RIP(14)}R.I.P.</span>`,o:()=>`<span class="ev o">⏻ Off by default</span>`,f:()=>`<span class="ev f">🧩 Moved to FOD</span>`};
+
+function hl(code){
+  return esc(code).split("\n").map(l=>{
+    const i=l.indexOf("#");
+    let body=i>=0?l.slice(0,i):l, com=i>=0?l.slice(i):"";
+    body=body.replace(/("[^"]*"|'[^']*')/g,'<span class="c-str">$1</span>')
+      .replace(/(\$[\w:]+)/g,'<span class="c-var">$1</span>')
+      .replace(/(^|\s|\()([A-Z][a-z]+-[A-Za-z]+)/g,'$1<span class="c-cmd">$2</span>')
+      .replace(/(\s)(-[A-Za-z]+)/g,'$1<span class="c-par">$2</span>');
+    return body+(com?'<span class="c-com">'+com+'</span>':"");
+  }).join("\n");
+}
+let CODES=[];
+function codeBlock(p){const id=CODES.push(p.c)-1;return `<div class="code"><div class="hd"><span>${p.t} &nbsp;<span class="ver ${p.v?"y":"n"}">${p.v?"VERIFIED":"UNVERIFIED"}</span></span><button class="copy" onclick="cp(this,${id})">Copy</button></div><pre>${hl(p.c)}</pre></div>`}
+function cp(b,i){navigator.clipboard.writeText(CODES[i]).then(()=>{b.textContent="Copied ✓";b.classList.add("done");setTimeout(()=>{b.textContent="Copy";b.classList.remove("done")},1500)})}
+const tag=f=>`<span class="vtag vc-${f.ver}">${VL(f.ver)}</span><span class="tag ${STATUS[f.status][1]}">${STATUS[f.status][0]}</span><span class="tag">${f.cat}</span>${f.build&&f.build!=="n/a"?(f.ver===2028&&/\d{5}/.test(f.build)?`<a class="tag" href="vnext.html#b${f.build.match(/\d{5}/)[0]}" onclick="event.stopPropagation()" title="Open in the vNext build log">Build ${f.build}</a>`:`<span class="tag">Build ${f.build}</span>`):""}`;
+const prevName=v=>({2019:"Windows Server 2016",2022:"Windows Server 2019",2025:"Windows Server 2022",2028:"Windows Server 2025"})[v];
+
+/* stats */
+const nD=GY.filter(g=>Object.values(g.e).some(t=>t.includes("d"))).length, nR=GY.filter(g=>Object.values(g.e).some(t=>t.includes("r"))).length;
+$("#stats").innerHTML=[[4,"releases covered"],[ALL.length,"features explained"],[nD,"🌅 sunsetting (deprecated)"],[nR,"🪦 removed"],[GY.filter(g=>g.e[2028]&&g.e[2028].includes("r")).length,"removals in 2028"]]
+ .map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+
+/* releases + gantt */
+$("#rel").innerHTML=REL.filter(r=>!r.hidden).map(r=>`<div class="vc-${r.v}" onclick="location.href='features.html#${r.v}'"><div class="yr">${r.v}</div><b>${r.tag}</b><dl><dt>GA</dt><dd>${r.ga}</dd><dt>Build</dt><dd>${r.build}${r.ver?` (${r.ver})`:""}</dd>${r.ms?`<dt>Mainstream</dt><dd>until ${r.ms}</dd><dt>Extended</dt><dd>until ${r.es}</dd>`:`<dt>Preview</dt><dd>expires ${r.pv}</dd>`}</dl><p>${r.blurb}</p>${r.v===2028?`<a class="tag" href="vnext.html" onclick="event.stopPropagation()" style="margin-top:8px;display:inline-block">🧪 ${PV.length} preview builds · build log →</a>`:""}</div>`).join("");
+(function(){
+  const y0=2016,y1=2036,P=d=>((new Date(d)-new Date(y0+"-01-01"))/(new Date(y1+"-01-01")-new Date(y0+"-01-01"))*100).toFixed(2)+"%";
+  const now=P(new Date().toISOString().slice(0,10));
+  let h=REL.map(r=>{
+    let bars;
+    if(r.ms)bars=`<div class="gbar ms" style="left:${P(r.ga)};width:calc(${P(r.ms)} - ${P(r.ga)})">Mainstream</div><div class="gbar es" style="left:${P(r.ms)};width:calc(${P(r.es)} - ${P(r.ms)})">Extended → ${r.es.slice(0,4)}</div>`;
+    else bars=`<div class="gbar pv" style="left:${P("2026-01-15")};width:calc(${P(r.pv)} - ${P("2026-01-15")})">Preview</div><div class="gbar es" style="left:${P(r.pv)};width:calc(${P("2035-12-31")} - ${P(r.pv)});opacity:.35">GA TBA…</div>`;
+    return `<div class="grow vc-${r.v}"><b>${r.v===2028?`2028<small style="display:block;font-weight:500;font-size:11px;color:var(--mut)">vNext · preview</small>`:r.v}</b><div class="gtrack">${bars}<div class="gnow" style="left:${now}"></div></div></div>`;
+  }).join("");
+  h+=`<div class="gaxis">${Array.from({length:(y1-y0)/2+1},(_,i)=>y0+i*2).map(y=>`<span style="left:${P(y+"-01-01")}">${y}</span>`).join("")}</div>`;
+  $("#gantt").innerHTML=h;
+})();
+
+/* features */
+let curV="all",cur="All",q="";
+$("#vtabs").innerHTML=`<button class="vtab on" data-v="all">All releases</button>`+VERS.map(v=>`<button class="vtab vc-${v}" data-v="${v}">${VL(v)}<small>${ALL.filter(f=>f.ver===v).length}</small></button>`).join("");
+$("#vtabs").addEventListener("click",e=>{const b=e.target.closest(".vtab");if(b)pickVer(b.dataset.v)});
+function pickVer(v){curV=String(v);cur="All";document.querySelectorAll(".vtab").forEach(b=>b.classList.toggle("on",b.dataset.v===curV));renderFilters();renderGrid()}
+function renderFilters(){
+  const pool=ALL.filter(f=>curV==="all"||f.ver==curV);
+  $("#filters").innerHTML=["All",...new Set(pool.map(f=>f.cat))].map(c=>`<button class="chip ${c===cur?"on":""}" data-c="${c}">${c}</button>`).join("")+`<input class="search" placeholder="Search features…" value="${q}" oninput="q=this.value.toLowerCase();renderGrid()">`;
+}
+$("#filters").addEventListener("click",e=>{if(!e.target.dataset.c)return;cur=e.target.dataset.c;document.querySelectorAll("#filters .chip").forEach(c=>c.classList.toggle("on",c.dataset.c===cur));renderGrid()});
+function renderGrid(){
+  const vs=curV==="all"?[...VERS].reverse():[+curV];
+  const out=vs.map(v=>{
+    const list=ALL.filter(f=>f.ver===v&&(cur==="All"||f.cat===cur)&&(!q||(f.name+f.sum+f.cat).toLowerCase().includes(q)));
+    if(!list.length)return "";
+    const r=R(v);
+    return `<div class="vgroup vc-${v}"><h3>Windows Server ${VL(v)}</h3><span>${r.tag} · ${list.length} feature${list.length>1?"s":""}</span></div><div class="grid">`+
+      list.map(f=>`<div class="card vc-${v}" onclick="openModal('${f.id}')"><div class="ic">${f.ic}</div><h3>${f.name}</h3><p>${f.sum}</p><div class="tags">${tag(f)}</div></div>`).join("")+`</div>`;
+  }).join("");
+  $("#grid").innerHTML=out||`<p class="sub">No matches.</p>`;
+}
+renderFilters();renderGrid();
+
+function detail(f,inSlide){
+  return `<div class="tags">${tag(f)}</div>
+  ${inSlide?`<div class="ic">${f.ic}</div><h2>${f.name}</h2>`:`<h3>${f.ic} ${f.name}</h3>`}
+  <p class="${inSlide?"big":""}">${f.sum}</p>
+  <h5>Why it matters</h5><p>${f.why}</p>
+  <div class="kv"><div class="v25"><h4>Before · ${prevName(f.ver)}</h4>${f.prev}</div><div class="v28"><h4 style="color:var(--v${f.ver})">Now · Windows Server ${f.ver}</h4>${f.now}</div></div>
+  ${f.notes.length&&!inSlide?`<h5>Caveats &amp; notes</h5><ul class="clean">${f.notes.map(n=>`<li>${n}</li>`).join("")}</ul>`:""}
+  ${f.ps.length?`<h5>PowerShell</h5>${(inSlide?f.ps.slice(0,1):f.ps).map(codeBlock).join("")}`:(inSlide?"":`<h5>PowerShell</h5><p class="sub" style="margin:0">No feature-specific commands are documented.</p>`)}
+  ${inSlide?"":`<h5>Sources</h5><ul class="clean">${f.src.map(s=>`<li><a href="${su(s)}" target="_blank" rel="noopener">${su(s).replace(/^https:\/\//,"").slice(0,90)}…</a></li>`).join("")}</ul>`}`;
+}
+function openModal(id){const f=ALL.find(x=>x.id===id);$("#mbox").innerHTML=`<button class="x" onclick="closeModal()">✕</button>`+detail(f);$("#modal").classList.add("open");document.body.style.overflow="hidden"}
+function closeModal(){$("#modal").classList.remove("open");document.body.style.overflow=""}
+
+/* lineage */
+$("#lin").innerHTML=LIN.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(c=>`<td class="${c==="–"?"na":""}">${c}</td>`).join("")}</tr>`).join("");
+
+/* graveyard */
+const has=(g,t)=>Object.values(g.e).some(x=>x.includes(t));
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+$("#gybars").innerHTML=GYV.map(v=>{
+  const d=GY.filter(g=>g.e[v]&&g.e[v].includes("d")).length,r=GY.filter(g=>g.e[v]&&g.e[v].includes("r")).length,m=Math.max(...GYV.map(w=>GY.filter(g=>g.e[w]&&g.e[w].includes("d")).length))*1.3;
+  return `<div class="gyb vc-${v}"><div class="cols"><div class="col d" style="height:${d/m*100}%"><span>${d}</span></div><div class="col r" style="height:${r/m*100}%"><span>${r}</span></div></div><b>${VL(v)}</b><div style="font-size:12px;color:var(--mut)">${SUN(13)} ${d} · ${RIP(13)} ${r}</div></div>`;
+}).join("");
+$("#gylegend").innerHTML=EV.d()+EV.r()+EV.o()+EV.f()+`<span style="color:var(--mut);font-size:13px">A line joins each feature's first and last milestone. A fading line means it still ships.</span>`;
+let gyF="all",gyQ="";
+$("#gyf").innerHTML=[["all","All"],["r",RIP(15)+" Removed"],["alive",SUN(15)+" Sunsetting, still shipping"],["2028","Changes in 2028"]].map(([k,l])=>`<button class="chip ${k==="all"?"on":""}" data-g="${k}"><span style="pointer-events:none">${l}</span></button>`).join("")+`<input class="search" placeholder="Search roles & features…" oninput="gyQ=this.value.toLowerCase();renderGY()">`;
+$("#gyf").addEventListener("click",e=>{if(!e.target.dataset.g)return;gyF=e.target.dataset.g;document.querySelectorAll("#gyf .chip").forEach(c=>c.classList.toggle("on",c.dataset.g===gyF));renderGY()});
+function renderGY(){
+  const first=g=>Math.min(...Object.keys(g.e).map(Number));
+  const list=GY.filter(g=>(gyF==="all"||(gyF==="r"&&has(g,"r"))||(gyF==="alive"&&has(g,"d")&&!has(g,"r"))||(gyF==="2028"&&g.e[2028]))&&(!gyQ||(g.n+g.c+g.x+g.rep).toLowerCase().includes(gyQ)))
+    .sort((a,b)=>first(a)-first(b)||a.n.localeCompare(b.n));
+  const rows=list.map(g=>{
+    const idx=GYV.map((v,i)=>g.e[v]?i:-1).filter(i=>i>=0),a=idx[0],z=idx[idx.length-1],dead=has(g,"r");
+    const cells=GYV.map((v,i)=>{
+      let ln="";
+      if(i>a&&i<=z)ln+=`<i class="ln l"></i>`;
+      if(i>=a&&i<z)ln+=`<i class="ln r"></i>`;
+      if(!dead&&has(g,"d")){if(i===z&&i<4)ln+=`<i class="ln r fade"></i>`;if(i===z+1)ln+=`<i class="ln l fade"></i>`}
+      return `<div>${ln}${g.e[v]?g.e[v].split(",").map(t=>EV[t]()).join(""):""}</div>`;
+    }).join("");
+    return `<div class="gyr" id="gy-${slug(g.n)}" onclick="this.classList.toggle('open')"><div>${dead?RIP(15):SUN(15)} ${g.n}<small>${g.c}</small></div>${cells}<div class="gyx">${g.x}<br><b>Use instead:</b> ${g.rep}</div></div>`;
+  }).join("");
+  $("#gy").innerHTML=`<div class="gyh"><div>Role / feature (${list.length})</div>${GYV.map(v=>`<div class="vc-${v}">${v===2028?"2028 vNext ᵖʳᵉᵛ":v}</div>`).join("")}</div>`+(rows||`<div class="gyempty">No matches.</div>`);
+}
+renderGY();
+
+/* quiz */
+let qi=0,score=0;
+function renderQ(){
+  if(qi>=QUIZ2.length){$("#qz").innerHTML=`<div class="result"><b>${score}/${QUIZ2.length}</b><p class="sub" style="margin:8px auto">${score>=12?"Almanac archivist. 🏆":score>=8?"Seasoned sysadmin. 💪":"Time for a re-read. 📖"}</p><button class="btn" onclick="qi=0;score=0;renderQ()">Play again</button></div>`;return}
+  const [qq,o,a,ex]=QUIZ2[qi];
+  $("#qz").innerHTML=`<div class="qbar"><i style="width:${qi/QUIZ2.length*100}%"></i></div><div class="qmeta"><span>Question ${qi+1} of ${QUIZ2.length}</span><span>Score ${score}</span></div><p class="qq">${qq}</p><div class="opts">${o.map((t,i)=>`<button class="opt" data-i="${i}">${t}</button>`).join("")}</div><div class="expl" id="ex">${ex}</div><div class="qnav"><button class="btn" id="qn" style="display:none" onclick="qi++;renderQ()">Next →</button></div>`;
+  document.querySelectorAll("#qz .opt").forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i;document.querySelectorAll("#qz .opt").forEach((x,j)=>{x.disabled=true;if(j===a)x.classList.add("right")});
+    if(i===a)score++;else b.classList.add("wrong");$("#ex").style.display="block";$("#qn").style.display="inline-block";
+  });
+}
+renderQ();
+/* did you know */
+const DYK=[...DYK2.map(d=>[...d,0]),...DYKC()];
+let dkF="all",dkI=Math.floor(Math.random()*DYK.length);
+const dkList=()=>DYK.filter(([v,,c])=>dkF==="all"||(dkF==="data"?c:String(v)===dkF));
+const dkLbl=(v,c)=>(v?`<span class="vtag vc-${v}">${VL(v)}</span>`:`<span class="tag">All releases</span>`)+(c?`<span class="tag">📊 From the data</span>`:"");
+function renderDYK(){
+  const L=dkList();dkI=(dkI+L.length)%L.length;const [v,t,c]=L[dkI];
+  $("#dykhero").className="dykhero"+(v?" vc-"+v:"");
+  $("#dykhero").innerHTML=`<div class="bulb">💡</div><div class="dm">${dkLbl(v,c)}</div><div class="dt">${t}</div><div class="dc"><button class="btn ghost" onclick="dkI--;renderDYK()">← Previous</button><button class="btn ghost" onclick="dkI++;renderDYK()">Next →</button><button class="btn" onclick="dkShuffle()">🔀 Surprise me</button><small>Fact ${dkI+1} of ${L.length}</small></div>`;
+  $("#dyk").innerHTML=L.map(([v,t,c],i)=>`<div class="${v?"vc-"+v:""}${i===dkI?" on":""}" data-i="${i}"><span>💡 ${t}</span><small>${v?VL(v):"All releases"}${c?" · 📊 from the data":""}</small></div>`).join("");
+}
+function dkShuffle(){const n=dkList().length;if(n<2)return;let r;do r=Math.floor(Math.random()*n);while(r===dkI);dkI=r;renderDYK()}
+function dkToggle(){const x=$("#did-you-know");x.classList.toggle("all");$("#dyktg").textContent=x.classList.contains("all")?"Hide the list ↑":`📚 Show all ${DYK.length} facts`}
+$("#dyktg").textContent=`📚 Show all ${DYK.length} facts`;
+$("#dykf").innerHTML=[["all","All"],...VERS.map(v=>[String(v),VL(v)]),["0","General"],["data","📊 From the data"]].map(([k,l])=>`<button class="chip ${k==="all"?"on":""}" data-k="${k}">${l}</button>`).join("");
+$("#dykf").addEventListener("click",e=>{if(!e.target.dataset.k)return;dkF=e.target.dataset.k;dkI=0;document.querySelectorAll("#dykf .chip").forEach(c=>c.classList.toggle("on",c.dataset.k===dkF));renderDYK()});
+$("#dyk").addEventListener("click",e=>{const c=e.target.closest("[data-i]");if(!c)return;dkI=+c.dataset.i;renderDYK();$("#dykhero").scrollIntoView({behavior:"smooth",block:"center"})});
+renderDYK();
+
+/* vNext build log */
+(function(){
+  if(!document.getElementById("pvlog"))return;
+  const day=d=>new Date(d+"T00:00:00Z"),dd=(a,b)=>Math.round((day(b)-day(a))/864e5);
+  const fmt=d=>day(d).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
+  const fb=f=>(String(f.build||"").match(/\d{5}/)||[])[0];
+  const gaps=PV.slice(1).map((p,i)=>dd(PV[i].d,p.d));
+  const nT=PVD.diffs.reduce((n,d)=>n+d.changes.length,0);
+  $("#pvstats").innerHTML=[[PV.length,"preview builds"],[Math.round(gaps.reduce((a,b)=>a+b,0)/gaps.length)+" days","average gap between builds"],[PV[0].b+"–"+PV.at(-1).b,"first → latest build"],[PVD.snapshots.length,"data snapshots"],[nT,"tracked data changes"]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
+  $("#pvstrip").innerHTML=PV.map(p=>`<a href="#b${p.b}" class="${p.m?"m":""}" title="${p.m?"Milestone build":"Preview build"}"><b>${p.b}</b>${fmt(p.d).replace(/ \d{4}$/,"")}<br>${p.d.slice(0,4)}</a>`).join("");
+  const T={added:["add","Added"],changed:["chg","Changed"],removed:["del","Removed"]};
+  $("#pvlog").innerHTML=[...PV].reverse().map(p=>{
+    const i=PV.indexOf(p),gap=i?dd(PV[i-1].d,p.d):null;
+    const fs=F28.filter(f=>fb(f)===String(p.b));
+    const tr=PVD.diffs.filter(d=>String(d.build)===String(p.b));
+    return `<article class="pvb2${p.m?" m":""}" id="b${p.b}"><div class="ph"><h3>Build ${p.b}</h3><span class="d">${fmt(p.d)}${gap!=null?` · ${gap} days after ${PV[i-1].b}`:" · first public preview"}</span>${p.m?`<span class="tag" style="color:var(--v2028)">★ Milestone</span>`:""}<span class="tag">Branded ${p.br||"Windows Server 2025"}</span>${p.ai?`<span class="tag" title="Drafted automatically from the announcement with GitHub Models; pending human review">🤖 AI-drafted</span>`:""}${i===PV.length-1?`<span class="vtag vc-2028">Latest</span>`:""}</div>
+${p.h.length?`<ul class="hl">${p.h.map(h=>`<li>${h}</li>`).join("")}</ul>`:`<p class="hl" style="color:var(--mut)">No headline changes recorded for this build.</p>`}
+${fs.length?`<h4>Features first seen</h4><div class="pvch">${fs.map(f=>`<a class="tag" href="features.html#f-${f.id}" title="${/≤/.test(f.build)?"Present by this build":"First appeared in this build"}">${f.ic||""} ${f.name}${/≤/.test(f.build)?" (≤)":""}</a>`).join("")}</div>`:""}
+${tr.map(d=>`<h4>Tracked data changes since snapshot ${d.from_snapshot.replace(".json","")}</h4><ul>${d.changes.length?d.changes.map(c=>`<li><span class="dl ${T[c.type][0]}">${T[c.type][1]}</span>${c.detail}</li>`).join(""):"<li>No differences.</li>"}</ul>`).join("")}
+${p.src.length?`<div class="src">Sources: ${p.src.filter(k=>su(k)).map(k=>`<a href="${su(k)}" target="_blank" rel="noopener" title="${su(k)}">${decodeURIComponent(su(k).replace(/[?#].*$/,"").replace(/\/$/,"").split("/").filter(s=>!/^(\d+|ba-p|bc-p|m-p)$/.test(s)).pop()).replace(/[-_]+/g," ").replace(/\.\w+$/,"").slice(0,60)}</a>`).join(" · ")}</div>`:""}</article>`;
+  }).join("");
+  $("#pvsnap").innerHTML=PVD.snapshots.map(s=>`<a class="tag" href="api/v1/vnext/snapshots/${s.file}" target="_blank">🗄️ ${s.file.replace(".json","")} · ${s.captured.slice(0,10)} · ${s.features} features, ${s.graveyard} graveyard</a>`).join("")+`<span class="tag" style="opacity:.7">Snapshot tracking started at build ${PVD.snapshots[0]?.build||PV.at(-1).b}. Earlier builds are reconstructed from release notes.</span>`;
+  const h=location.hash.slice(1);if(h)setTimeout(()=>document.getElementById(h)?.scrollIntoView({block:"start"}),50);
+})();
+
+/* sources */
+$("#src").innerHTML=Object.values(S).map(u=>`<li><a href="${u}" target="_blank" rel="noopener">${u.replace(/^https:\/\//,"")}</a></li>`).join("");
+
+/* slideshow */
+const SL=[],CH=[];
+const wrap=(v,h)=>`<div class="slide${v?" vc-"+v:""}">${h}</div>`;
+CH.push(["Intro",0,""]);
+SL.push(()=>wrap(0,`<svg width="90" height="90" viewBox="0 0 96 96"><path d="M48 22C38 14 22 14 10 18v58c12-4 28-4 38 4 10-8 26-8 38-4V18c-12-4-28-4-38 4z" fill="#111a2e" stroke="#3b9eff" stroke-width="3"/><path d="M48 22v58" stroke="#3b9eff" stroke-width="3"/><rect x="18" y="32" width="11" height="11" rx="2" fill="#4cc9f0"/><rect x="31" y="32" width="11" height="11" rx="2" fill="#3fd68b"/><rect x="18" y="45" width="11" height="11" rx="2" fill="#ffb547"/><rect x="31" y="45" width="11" height="11" rx="2" fill="#a48bff"/><path d="M56 34h22M56 42h22M56 50h16M56 58h20" stroke="#94a3c0" stroke-width="3" stroke-linecap="round"/></svg><h2>The <span class="grad">Server Almanac</span></h2><p class="big">Every Windows Server release since 2019: what's new, why it matters, and how to turn it on.</p><div class="hlg">${VERS.map(v=>`<div class="vc-${v}" style="border-left-color:var(--v${v})"><b style="color:var(--v${v});font-size:26px">${v}</b><br>${R(v).tag}</div>`).join("")}</div>`));
+VERS.forEach(v=>{
+  const r=R(v);CH.push([String(v),SL.length,v]);
+  SL.push(()=>wrap(v,`<div class="hlv">${v}<small>${v===2028?"vNext · preview · build "+r.build:"build "+r.build}</small></div><h2 style="margin-top:6px;font-size:clamp(26px,3.4vw,44px)">${r.tag}</h2><p class="big">${r.blurb}</p><div class="meta"><span class="vtag vc-${v}">GA ${r.ga}</span>${r.ms?`<span class="tag">Mainstream → ${r.ms}</span><span class="tag">Extended → ${r.es}</span>`:`<span class="tag">Preview expires ${r.pv}</span>`}</div><div class="hlg">${r.head.map(h=>`<div>${h}</div>`).join("")}</div>`));
+  ALL.filter(f=>f.ver===v).forEach(f=>SL.push(()=>wrap(v,detail(f,true))));
+  const d=GY.filter(g=>g.e[v]&&g.e[v].includes("d")),x=GY.filter(g=>g.e[v]&&g.e[v].includes("r"));
+  SL.push(()=>wrap(v,`<div class="ic">🌅🪦</div><h2>Sunset &amp; Graveyard · ${v}</h2><p class="big">${d.length} feature${d.length===1?"":"s"} started sunsetting, ${x.length} ${x.length===1?"was":"were"} laid to rest.</p><div class="gcol"><div><h4 style="color:var(--warn)">${SUN(26)} Sunsetting</h4><ul>${d.map(g=>`<li>${g.n}<small>→ ${g.rep}</small></li>`).join("")||"<li>None</li>"}</ul></div><div><h4 style="color:var(--bad)">${RIP(26)} R.I.P.</h4><ul>${x.map(g=>`<li>${g.n}<small>→ ${g.rep}</small></li>`).join("")||"<li>None</li>"}</ul></div></div>`));
+});
+CH.push(["Did you know?",SL.length,""]);
+SL.push(()=>{const [v,t,c]=DYK[Math.floor(Math.random()*DYK.length)];return wrap(v,`<div class="ic">💡</div><h2>Did you know?</h2><p class="big">${t}</p><div class="meta">${dkLbl(v,c)}</div><div class="cta" style="display:flex;gap:12px;margin-top:20px"><button class="btn" onclick="renderS()">🔀 Another one</button><button class="btn ghost" onclick="location.href='index.html#did-you-know'">💡 All ${DYK.length} facts</button></div>`)});
+CH.push(["End",SL.length,""]);
+SL.push(()=>wrap(0,`<div class="ic">🎓</div><h2>That's the Almanac</h2><p class="big">Four releases, ${ALL.length} features, ${nR} removals and ${nD} sunsets. Test yourself with the quiz, or browse the full Graveyard.</p><div class="cta" style="display:flex;gap:12px;margin-top:20px"><button class="btn" onclick="location.href='trivia.html'">🧠 Take the quiz</button><button class="btn ghost" onclick="location.href='graveyard.html'">🌅🪦 Open the Graveyard</button></div>`));
+$("#chap").innerHTML=CH.map(([l,i,v])=>`<button class="${v?"vc-"+v:""}" data-s="${i}">${l}</button>`).join("");
+$("#chap").addEventListener("click",e=>{if(e.target.dataset.s){si=+e.target.dataset.s;renderS()}});
+let si=0;
+function renderS(){
+  $("#stage").innerHTML=SL[si]();$("#sln").textContent=`${si+1} / ${SL.length}`;$("#slp").style.width=`${(si+1)/SL.length*100}%`;$("#stage").scrollTop=0;
+  const c=[...CH].reverse().find(c=>c[1]<=si);document.querySelectorAll("#chap button").forEach(b=>b.classList.toggle("on",+b.dataset.s===c[1]));
+  $("#slt").textContent="The Server Almanac"+(c[2]?" · Windows Server "+c[2]:"");
+}
+function openShow(i){si=i;$("#show").classList.add("open");document.body.style.overflow="hidden";renderS()}
+function closeShow(){$("#show").classList.remove("open");document.body.style.overflow="";if(document.fullscreenElement)document.exitFullscreen()}
+function go(d){si=Math.max(0,Math.min(SL.length-1,si+d));renderS()}
+function toggleFS(){document.fullscreenElement?document.exitFullscreen():$("#show").requestFullscreen?.()}
+document.addEventListener("keydown",e=>{
+  if($("#show").classList.contains("open")){
+    if(["ArrowRight"," ","PageDown"].includes(e.key)){e.preventDefault();go(1)}
+    else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();go(-1)}
+    else if(e.key==="Escape")closeShow();
+    else if(e.key.toLowerCase()==="f")toggleFS();
+  }else if(e.key==="Escape")closeModal();
+});
+let tx=0;$("#show").addEventListener("touchstart",e=>tx=e.touches[0].clientX);$("#show").addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(d<0?1:-1)});
+/* home tiles */
+$("#tiles").innerHTML=[["features.html","✨","Features",`${ALL.length} features across ${VERS.length} releases, each with before and after, caveats and PowerShell`],["vnext.html","🧪","vNext log",`${PV.length} Windows Server 2028 preview builds, with what changed in each`],["graveyard.html",SUN(30)+RIP(30),"Sunset &amp; Graveyard",`${GY.length} roles and features that were deprecated or removed, 2016 → 2028`],["lineage.html","🧬","Lineage",`${LIN.length} capabilities traced release by release`],["trivia.html","🧠","Trivia",`${QUIZ2.length} questions across every release, plus the Graveyard`],["api.html","📡","API &amp; data","JSON endpoints, RSS and JSON Feed, sources"]]
+ .map(([h,i,t,d])=>`<a href="${h}"><span class="ti">${i}</span><b>${t}</b><small>${d}</small><span class="go">Open →</span></a>`).join("");
+
+/* api & feeds */
+const API=BASE+"api/v1/";
+$("#feeds").innerHTML=[["📰","RSS 2.0","feed.xml","Releases, features, sunsets and burials"],["🧾","JSON Feed 1.1","feed.json","The same items, as JSON"],["🗂️","Full dataset","api/v1/almanac.json","Everything in one file"],["🧭","API index","api/v1/index.json","Discover every endpoint"]]
+ .map(([i,t,p,d])=>`<a href="${p}" target="_blank"><span class="fi">${i}</span><span><b>${t}</b><small>${d}</small></span></a>`).join("");
+const EPS=[["index.json","List of endpoints, schema version and generation time"],["almanac.json","Everything: releases, features, graveyard, lineage and trivia"],["releases.json","All releases with GA date, build and support dates"],["releases/{version}.json",`One release with its features and graveyard events (${VERS.join(", ")}, 2016)`],["features.json",`All ${ALL.length} features, each with <code>version</code>, <code>category</code> and <code>status</code>`],["features/{id}.json",`One feature, e.g. <a href="api/v1/features/${ALL[0].id}.json" target="_blank">${ALL[0].id}</a>`],["graveyard.json",`${GY.length} deprecated and removed roles and features, each with its timeline`],["graveyard/events.json","Flat list: one row per (feature, version, event)"],["lineage.json","Capability evolution across releases"],["trivia.json","Quiz questions and fun facts"],["vnext.json",`2028 vNext preview builds (${PV.length}), with highlights, features first seen and tracked data changes`],["releases/vnext.json","Alias of releases/2028.json"],["vnext/snapshots/{file}","One raw 2028 data snapshot, e.g. "+(PVD.snapshots[0]?`<a href="api/v1/vnext/snapshots/${PVD.snapshots[0].file}" target="_blank">${PVD.snapshots[0].file}</a>`:"")]];
+$("#apil").innerHTML=EPS.map(([p,d])=>`<tr><td>${p.includes("{")?"/api/v1/"+p:`<a href="api/v1/${p}" target="_blank">/api/v1/${p}</a>`}</td><td>${d}</td></tr>`).join("");
+$("#apiex").innerHTML=[
+ ["PowerShell · what's removed in 2028?",`$gy = Invoke-RestMethod ${API}graveyard.json\n$gy.items | Where-Object { $_.timeline.'2028' -contains 'removed' } |\n  Select-Object name, category, replacement`],
+ ["PowerShell · new features in Windows Server 2025",`(Invoke-RestMethod ${API}releases/2025.json).features |\n  Format-Table name, category, summary -Wrap`],
+ ["PowerShell · every enable/disable command for a feature",`$f = Invoke-RestMethod ${API}features/${ALL.find(f=>f.ps.length).id}.json\n$f.powershell | ForEach-Object { "# $($_.title)"; $_.code }`],
+ ["Shell · curl + jq",`curl -s ${API}features.json |\n  jq -r '.items[] | select(.version==2028) | .name'`]
+].map(([t,c])=>codeBlock({t,c,v:1}).replace(/<span class="ver y">VERIFIED<\/span>/,"")).join("");
+
+/* search: / or Ctrl+K opens, ↑↓ moves, Enter opens, Esc closes. ? lists every shortcut */
+const strip=h=>String(h??"").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
+const SIDX=[
+  ...[["index.html","🏠","Home"],["features.html","✨","Features"],["vnext.html","🧪","vNext build log"],["graveyard.html","🪦","Sunset & Graveyard"],["lineage.html","🧬","Lineage"],["trivia.html","🧠","Trivia"],["api.html","📡","API & data"]].map(([u,i,t])=>({k:"Page",i,t,s:"",u})),
+  ...REL.filter(r=>!r.hidden).map(r=>({k:"Release",i:"📦",t:`Windows Server ${r.v}${r.v===2028?" vNext (preview)":""}`,s:strip(r.tag),x:strip(r.blurb+" "+(r.head||[]).join(" ")),u:`features.html#${r.v}`})),
+  ...ALL.map(f=>({k:"Feature",i:f.ic||"✨",t:f.name,s:`${f.ver===2028?"2028 vNext":f.ver} · ${f.cat}`,x:strip(f.sum+" "+f.why+" "+f.ps.map(p=>p.t+" "+p.c).join(" ")),u:`features.html#f-${f.id}`})),
+  ...GY.map(g=>({k:"Graveyard",i:Object.values(g.e).some(t=>t.includes("r"))?"🪦":"🌅",t:g.n,s:`${g.c} · ${Object.entries(g.e).map(([v,t])=>v+" "+t.split(",").map(x=>({d:"sunsetting",r:"removed",o:"off by default",f:"moved to FOD"})[x]).join(" & ")).join(", ")}`,x:strip(g.x+" "+g.rep),u:`graveyard.html#gy-${slug(g.n)}`})),
+  ...PV.map(p=>({k:"vNext build",i:"🧪",t:`Build ${p.b}`,s:`${p.d}${p.m?" · milestone":""}`,x:strip(p.h.join(" ")),u:`vnext.html#b${p.b}`})),
+  ...LIN.map(r=>({k:"Lineage",i:"🧬",t:strip(r[0]),s:"",x:strip(r.slice(1).join(" ")),u:"lineage.html"})),
+  ...DYK.map(([v,t])=>({k:"Did you know",i:"💡",t:strip(t).slice(0,90)+(strip(t).length>90?"…":""),s:v?String(v):"",x:strip(t),u:"index.html#did-you-know"})),
+].map(e=>({...e,h:(e.t+" "+e.s+" "+e.k).toLowerCase(),b:(e.x||"").toLowerCase()}));
+let sRes=[],sSel=0;
+function sScore(e,ws){let n=0;for(const w of ws){const a=e.h.indexOf(w);if(a>=0)n+=a===0||e.t.toLowerCase().startsWith(w)?10:6;else if(e.b.includes(w))n+=1;else return 0}return n+(e.k==="Page"?2:e.k==="Feature"?1:0)}
+function sRender(){
+  const q=$("#sq").value.trim().toLowerCase(),ws=q.split(/\s+/).filter(Boolean);
+  sRes=ws.length?SIDX.map(e=>[sScore(e,ws),e]).filter(([n])=>n).sort((a,b)=>b[0]-a[0]).slice(0,40).map(x=>x[1]):SIDX.filter(e=>e.k==="Page"||e.k==="Release");
+  sSel=Math.min(sSel,Math.max(0,sRes.length-1));
+  const mark=t=>ws.reduce((s,w)=>s.replace(new RegExp(`(${w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")})`,"ig"),"<mark>$1</mark>"),esc(t));
+  $("#sres").innerHTML=sRes.length?sRes.map((e,i)=>`<a href="${e.u}" class="${i===sSel?"on":""}" data-i="${i}"><span class="si">${e.i}</span><span class="st"><b>${mark(e.t)}</b><small>${esc(e.k)}${e.s?" · "+esc(e.s):""}</small></span></a>`).join(""):`<p class="sn">No matches for “${esc(q)}”.</p>`;
+  $("#sres .on")?.scrollIntoView({block:"nearest"});
+}
+function sGo(e){if(!e)return;closeSearch();const [p,h]=e.u.split("#"),here=location.pathname.split("/").pop()||"index.html";if(p===here&&h){location.hash="";location.hash=h}else location.href=e.u}
+function openSearch(q){closeKeys();$("#search").classList.add("open");document.body.style.overflow="hidden";const i=$("#sq");if(q!=null)i.value=q;i.focus();i.select();sSel=0;sRender()}
+function closeSearch(){$("#search").classList.remove("open");if(!document.querySelector(".modal.open,#show.open"))document.body.style.overflow=""}
+const KEYS=[["/ or Ctrl+K","Search"],["↑ ↓","Move through results"],["Enter","Open result"],["Esc","Close search, dialog or slideshow"],["s","Start the slideshow"],["g then h / f / v / g / l / t / a","Go to Home, Features, vNext log, Graveyard, Lineage, Trivia, API"],["← → or Space","Previous or next slide"],["f","Fullscreen (in the slideshow)"],["?","Show these shortcuts"]];
+function openKeys(){$("#keys").classList.add("open")}
+function closeKeys(){$("#keys").classList.remove("open")}
+document.body.insertAdjacentHTML("beforeend",`<div class="smodal" id="search" onclick="if(event.target===this)closeSearch()"><div class="sbox" role="dialog" aria-label="Search the Almanac"><div class="sin"><span>🔍</span><input id="sq" type="search" placeholder="Search features, graveyard, builds, PowerShell…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div><div class="sres" id="sres"></div><div class="sft"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>?</kbd> shortcuts</span><span style="margin-left:auto">${SIDX.length} entries</span></div></div></div>
+<div class="smodal" id="keys" onclick="if(event.target===this)closeKeys()"><div class="sbox kbox" role="dialog" aria-label="Keyboard shortcuts"><h3>⌨️ Keyboard shortcuts</h3><table>${KEYS.map(([k,d])=>`<tr><td>${k.split(" ").map(x=>/^(or|then|\/)$/.test(x)?`<span>${x}</span>`:`<kbd>${x}</kbd>`).join(" ")}</td><td>${d}</td></tr>`).join("")}</table><p class="sn">The Server Almanac v${VERSION}</p></div></div>`);
+$("#sq").addEventListener("input",()=>{sSel=0;sRender()});
+$("#sq").addEventListener("keydown",e=>{
+  if(e.key==="ArrowDown"||e.key==="ArrowUp"){e.preventDefault();sSel=(sSel+(e.key==="ArrowDown"?1:-1)+sRes.length)%Math.max(1,sRes.length);sRender()}
+  else if(e.key==="Enter"){e.preventDefault();sGo(sRes[sSel])}
+  else if(e.key==="Escape"){e.preventDefault();e.stopPropagation();closeSearch()}
+});
+$("#sres").addEventListener("click",e=>{const a=e.target.closest("[data-i]");if(a){e.preventDefault();sGo(sRes[+a.dataset.i])}});
+let gPend=0;
+document.addEventListener("keydown",e=>{
+  const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable;
+  if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#search").classList.contains("open")?closeSearch():openSearch();return}
+  if($("#search").classList.contains("open"))return;
+  if(e.key==="Escape"&&$("#keys").classList.contains("open")){closeKeys();return}
+  if(typing||e.ctrlKey||e.metaKey||e.altKey||$("#show").classList.contains("open"))return;
+  if(gPend){gPend=0;const u={h:"index.html",f:"features.html",v:"vnext.html",g:"graveyard.html",l:"lineage.html",t:"trivia.html",a:"api.html"}[e.key.toLowerCase()];if(u){e.preventDefault();location.href=u}return}
+  if(e.key==="/"){e.preventDefault();openSearch()}
+  else if(e.key==="?"){e.preventDefault();openKeys()}
+  else if(e.key==="g"){gPend=1;setTimeout(()=>gPend=0,1200)}
+  else if(e.key==="s"&&!document.querySelector(".modal.open")){e.preventDefault();openShow(0)}
+},true);
+
+/* deep links: #f-<feature id> opens a feature, #gy-<slug> opens a graveyard row */
+function deep(){
+  const h=decodeURIComponent(location.hash.slice(1));
+  if(VERS.includes(+h)&&document.getElementById("vtabs"))pickVer(h);
+  else if(h.startsWith("f-")&&ALL.some(f=>f.id===h.slice(2)))openModal(h.slice(2));
+  else if(h.startsWith("gy-")){const r=document.getElementById(h);if(r){r.classList.add("open");r.scrollIntoView({block:"center"})}}
+}
+addEventListener("hashchange",deep);deep();
+</script>
+</body>
+</html>

@@ -1,0 +1,50 @@
+name: Data update
+on:
+  schedule:
+    - cron: "17 6 * * 1" # Mondays 06:17 UTC
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+  models: read
+concurrency:
+  group: data-update
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: watch
+        run: node scripts/update.mjs
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Rebuild (records data snapshots)
+        run: node scripts/build.mjs
+      - name: Open or refresh the update PR
+        if: steps.watch.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: auto/data-update
+          delete-branch: true
+          title: ${{ steps.watch.outputs.title }}
+          body-path: .update/pr-body.md
+          commit-message: "chore(data): ${{ steps.watch.outputs.title }}"
+          labels: data-update
+          add-paths: |
+            src/data/vnext-builds.json
+            history/**
+            CHANGELOG.md
+      - name: Save watch baselines
+        if: steps.watch.outputs.changed != 'true'
+        run: |
+          if [ -n "$(git status --porcelain history/watch-state.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add history/watch-state.json
+            git commit -m "chore(data): refresh watch baselines [skip ci]"
+            git push
+          fi
+      - name: Summary
+        run: cat .update/pr-body.md >> "$GITHUB_STEP_SUMMARY"

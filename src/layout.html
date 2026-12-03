@@ -1,0 +1,281 @@
+
+/* ===== Almanac additions ===== */
+:root{--v2016:#8a97b5;--v2019:#4cc9f0;--v2022:#3fd68b;--v2025:#ffb547;--v2028:#a48bff}
+.vc-2016{--vc:var(--v2016)}.vc-2019{--vc:var(--v2019)}.vc-2022{--vc:var(--v2022)}.vc-2025{--vc:var(--v2025)}.vc-2028{--vc:var(--v2028)}
+.vtag{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;color:var(--vc);border:1px solid var(--vc)}
+.card{border-top:3px solid var(--vc,var(--line))}
+.logo svg{display:block}
+
+/* releases */
+.rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.rel>div{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-top:4px solid var(--vc);border-radius:var(--r);padding:20px;cursor:pointer;transition:transform .18s}
+.rel>div:hover{transform:translateY(-3px)}
+.rel .yr{font-size:46px;font-weight:800;letter-spacing:-.04em;color:var(--vc);line-height:1}
+.rel dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:14px 0 0;font-size:13.5px}
+.rel dt{color:var(--mut)}.rel dd{margin:0;font-family:var(--mono);font-size:13px}
+.rel p{color:var(--mut);font-size:14px;margin:12px 0 0}
+.gantt{margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;overflow-x:auto}
+.gantt .gi{min-width:720px}
+.grow{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:12px;margin:10px 0}
+.grow b{font-size:14px;color:var(--vc)}
+.gtrack{position:relative;height:24px;background:#0a1020;border-radius:6px}
+.gbar{position:absolute;top:0;bottom:0;border-radius:6px;font-size:11px;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden;color:#06101f;font-weight:700}
+.gbar.ms{background:var(--vc)}.gbar.es{background:color-mix(in srgb,var(--vc) 30%,#0a1020);color:var(--tx)}
+.gbar.pv{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--vc) 45%,transparent) 0 8px,transparent 8px 16px);color:var(--tx);border:1px dashed var(--vc)}
+.gaxis{position:relative;height:20px;margin-left:122px;font-size:11px;color:var(--mut)}
+.gaxis span{position:absolute;transform:translateX(-50%)}
+.gnow{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--bad);box-shadow:0 0 8px var(--bad);z-index:2}
+.glegend{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--mut);margin-top:12px}
+.glegend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-right:6px;vertical-align:middle}
+
+/* version tabs */
+.vtabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.vtab{border:1px solid var(--line);background:var(--card);color:var(--mut);padding:10px 18px;border-radius:12px;cursor:pointer;font:inherit;font-weight:700;font-size:15px}
+.vtab.on{color:#06101f;background:var(--vc,var(--acc));border-color:var(--vc,var(--acc))}
+.vtab small{font-weight:500;opacity:.8;margin-left:6px}
+.vgroup{margin:30px 0 14px;display:flex;align-items:baseline;gap:14px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.vgroup h3{margin:0;font-size:26px;color:var(--vc)}
+.vgroup span{color:var(--mut);font-size:14px}
+
+/* lineage */
+.lin td{font-size:13.5px!important;color:var(--tx)!important;white-space:normal!important}
+.lin td:first-child{min-width:160px}
+.lin th:nth-child(n+2){color:var(--vc)}
+.lin td.na{color:#45537a!important}
+
+/* graveyard */
+.ico{display:inline-block;vertical-align:-3px}
+.ev{display:inline-flex;align-items:center;gap:5px;font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap;position:relative;z-index:1;margin:1px}
+.ev.d{background:#3a2a0b;color:var(--warn);border:1px solid var(--warn)}
+.ev.r{background:#2a1218;color:#ffb3b3;border:1px solid var(--bad)}
+.ev.o{background:#0d2440;color:#7fc4ff;border:1px solid #3b9eff}
+.ev.f{background:#22183f;color:#c2a8ff;border:1px solid var(--acc2)}
+.gylegend{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px;align-items:center}
+.gybars{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:26px}
+.gyb{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center}
+.gyb .cols{display:flex;align-items:flex-end;justify-content:center;gap:12px;height:110px;margin:16px 0 8px}
+.gyb .col{width:34px;border-radius:6px 6px 0 0;position:relative;min-height:3px}
+.gyb .col span{position:absolute;top:-19px;left:-10px;right:-10px;font-size:12px;font-weight:700}
+.gyb .col.d{background:linear-gradient(180deg,var(--warn),#8a5a12)}.gyb .col.r{background:linear-gradient(180deg,var(--bad),#6b2020)}
+.gyb .col.d span{color:var(--warn)}.gyb .col.r span{color:var(--bad)}
+.gyb b{color:var(--vc);font-size:17px}
+.gyw{overflow-x:auto}
+.gy{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:820px}
+.gyh,.gyr{display:grid;grid-template-columns:minmax(220px,1.5fr) repeat(5,minmax(100px,1fr));align-items:center}
+.gyh{background:var(--card2);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.gyh>div{padding:11px 10px;text-align:center;color:var(--vc,var(--mut))}
+.gyh>div:first-child{text-align:left;padding-left:16px;color:var(--mut)}
+.gyr{border-top:1px solid var(--line);cursor:pointer}
+.gyr:hover{background:rgba(59,158,255,.05)}
+.gyr>div{padding:9px 6px;text-align:center;position:relative;min-height:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center}
+.gyr>div:first-child{text-align:left;padding-left:16px;font-size:14px;display:block}
+.gyr>div:first-child small{display:block;color:var(--mut);font-size:11.5px}
+.ln{position:absolute;top:50%;height:2px;background:#6b5a35}
+.ln.l{left:0;right:50%}.ln.r{left:50%;right:0}.ln.a{left:0;right:0}
+.ln.fade{background:linear-gradient(90deg,#6b5a35,transparent)}
+.gyr .gyx{display:none;grid-column:1/-1;padding:4px 16px 16px;font-size:14px;color:#c4d2ec;text-align:left;justify-content:flex-start}
+.gyr.open .gyx{display:block}
+.gyx b{color:var(--tx)}
+.gyempty{padding:20px;color:var(--mut)}
+
+/* slides */
+.slide .hlv{font-size:clamp(90px,16vw,190px);font-weight:900;letter-spacing:-.06em;line-height:.9;color:var(--vc);text-shadow:0 0 60px color-mix(in srgb,var(--vc) 40%,transparent)}
+.slide .hlv small{font-size:.22em;letter-spacing:0;color:var(--mut);font-weight:600;margin-left:14px;text-shadow:none}
+.slide .hlg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:22px}
+.slide .hlg>div{background:rgba(17,26,46,.8);border:1px solid var(--line);border-left:3px solid var(--vc);border-radius:10px;padding:12px 14px;font-size:16px}
+.slide .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.slide .gcol{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:20px}
+.slide .gcol h4{margin:0 0 10px;font-size:18px;display:flex;gap:8px;align-items:center}
+.slide .gcol ul{margin:0;padding-left:0;list-style:none;font-size:16px}
+.slide .gcol li{margin:6px 0;padding:8px 12px;background:rgba(17,26,46,.8);border:1px solid var(--line);border-radius:8px}
+.slide .gcol li small{color:var(--mut);display:block;font-size:13px}
+.chap{display:flex;gap:6px}
+.chap button{background:transparent;border:1px solid var(--line);color:var(--mut);padding:3px 10px;border-radius:7px;cursor:pointer;font-size:12px}
+.chap button.on{color:#06101f;background:var(--vc,var(--acc));border-color:var(--vc,var(--acc))}
+@media(max-width:700px){.gybars{grid-template-columns:repeat(2,1fr)}.chap{display:none}.slide .gcol{grid-template-columns:1fr}}
+.feeds{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0 22px}
+.feeds a{display:flex;gap:12px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--tx);text-decoration:none;transition:.2s}
+.feeds a:hover{border-color:var(--acc);transform:translateY(-2px)}
+.feeds a b{display:block}.feeds a small{color:var(--mut);font-size:12.5px}.feeds .fi{font-size:26px}
+.tbl.api td:first-child{font-family:ui-monospace,Consolas,monospace;font-size:13px;white-space:nowrap}
+.tbl.api td:first-child a{color:var(--acc);text-decoration:none}
+.apiex{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin-top:18px}
+.apiex .code{margin:0}
+nav .logo{color:var(--tx);text-decoration:none}
+nav .links a.on{color:var(--tx);background:var(--card);box-shadow:inset 0 -2px 0 var(--acc)}
+.page>section:first-child{border-top:0;padding-top:46px}
+.page>section:first-child h2{font-size:clamp(32px,4.4vw,50px);letter-spacing:-.02em}
+.crumb{font-size:13px;color:var(--mut);margin-bottom:10px}.crumb a{color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-top:22px}
+.tiles a{display:flex;flex-direction:column;gap:8px;padding:22px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--tx);text-decoration:none;transition:.2s}
+.tiles a:hover{border-color:var(--acc);transform:translateY(-3px)}
+.tiles .ti{font-size:30px;line-height:1;display:flex;gap:4px}.tiles b{font-size:18px}.tiles small{color:var(--mut);font-size:13.5px;flex:1}.tiles .go{color:var(--acc);font-size:13.5px;font-weight:600}
+.pager{display:flex;justify-content:space-between;gap:14px;padding:30px 0 0}
+.pager a{flex:1;max-width:48%;padding:16px 20px;border:1px solid var(--line);border-radius:14px;color:var(--tx);text-decoration:none;background:var(--card)}
+.pager a:hover{border-color:var(--acc)}.pager a small{display:block;color:var(--mut);font-size:12px;margin-bottom:2px}.pager a.nx{text-align:right;margin-left:auto}
+@media(max-width:1100px){nav .bt{display:none}nav .links a{padding:7px 8px}}
+@media(max-width:1020px){nav .links{overflow-x:auto;scrollbar-width:none;min-width:0}nav .links a{font-size:14px;padding:6px 6px;white-space:nowrap}nav .logo{white-space:nowrap}}
+.fnav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}.fnav a{color:var(--mut)}
+@media(max-width:700px){nav .links{display:flex}nav .logo{font-size:0}nav .wrap{gap:8px}nav .btn{padding:8px 12px;font-size:13px}}
+.dykhero{position:relative;background:linear-gradient(135deg,color-mix(in srgb,var(--vc) 16%,var(--card)),var(--card) 60%);border:1px solid color-mix(in srgb,var(--vc) 45%,var(--line));border-radius:18px;padding:30px 34px 22px;margin:8px 0 26px;min-height:190px;display:flex;flex-direction:column;overflow:hidden}
+.dykhero .bulb{position:absolute;right:-14px;top:-26px;font-size:150px;opacity:.08;pointer-events:none}
+.dykhero .dm{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut)}
+.dykhero .dt{font-size:clamp(19px,2.2vw,26px);line-height:1.45;margin:14px 0 18px;flex:1;animation:dykin .35s ease}
+.dykhero .dt b,.dyk b{color:var(--vc)}
+.dykhero .dc{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.dykhero .dc .btn{padding:8px 14px}.dykhero .dc small{margin-left:auto;color:var(--mut)}
+@keyframes dykin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.dykhero:not([class*="vc-"]),.dyk>div:not([class*="vc-"]){--vc:var(--acc)}
+.dyk>div{cursor:pointer;border-left:3px solid var(--vc);transition:transform .15s,border-color .15s;display:flex;flex-direction:column;gap:8px}
+.dyk>div:hover{transform:translateY(-2px)}.dyk>div.on{border-style:solid;border-color:var(--vc);box-shadow:0 0 0 1px var(--vc)}
+.dyk small{color:var(--mut);font-size:12px}
+.dykx .filters{margin-bottom:14px}.dykx .dyk{margin-top:0}
+.dykall{display:none}.dykx.all .dykall{display:block}.dyktg{margin-top:18px}
+.pvb{font-style:normal;font-size:.62em;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:1px 6px;border-radius:999px;border:1px solid currentColor;opacity:.8;vertical-align:middle;margin-left:3px;white-space:nowrap}
+.vtab .pvb{font-size:.55em}
+.pvstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:6px 0 26px}
+.pvstats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}.pvstats b{display:block;font-size:22px;line-height:1.25;color:var(--v2028);white-space:nowrap}.pvstats span{color:var(--mut);font-size:13px;line-height:1.35;display:block}
+.pvstrip{display:flex;gap:0;overflow-x:auto;padding:16px 4px 8px;margin-bottom:26px;position:relative;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.pvch a.tag{text-decoration:none}.pvch a.tag:hover{border-color:var(--v2028);color:var(--tx)}
+.pvstrip a{flex:1 0 92px;text-align:center;color:var(--mut);font-size:12px;position:relative;text-decoration:none;padding-top:22px}
+.pvstrip a::before{content:"";position:absolute;top:7px;left:0;right:0;height:2px;background:var(--line)}
+.pvstrip a::after{content:"";position:absolute;top:2px;left:calc(50% - 6px);width:12px;height:12px;border-radius:50%;background:var(--card);border:2px solid var(--v2028)}
+.pvstrip a.m::after{background:var(--v2028);box-shadow:0 0 12px var(--v2028)}
+.pvstrip a b{display:block;color:var(--tx);font-size:14px}.pvstrip a:hover b{color:var(--v2028)}
+.pvlog{display:flex;flex-direction:column;gap:16px}
+.pvb2{background:var(--card);border:1px solid var(--line);border-left:3px solid var(--v2028);border-radius:14px;padding:18px 22px;scroll-margin-top:90px}
+.pvb2.m{background:linear-gradient(135deg,color-mix(in srgb,var(--v2028) 12%,var(--card)),var(--card) 55%)}
+.pvb2:target{box-shadow:0 0 0 2px var(--v2028)}
+.pvb2 .ph{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:baseline}.pvb2 .ph h3{margin:0;font-size:22px}.pvb2 .ph .d{color:var(--mut);font-size:14px}
+.pvb2 .hl{margin:10px 0 6px;font-size:15.5px}
+.pvb2 h4{margin:14px 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut)}
+.pvb2 ul{margin:0;padding-left:18px}.pvb2 li{margin:3px 0;font-size:14.5px}
+.pvch{display:flex;flex-wrap:wrap;gap:8px}.pvch a{cursor:pointer}
+.dl{font-size:11px;font-weight:700;padding:1px 7px;border-radius:6px;margin-right:6px;text-transform:uppercase;letter-spacing:.05em}
+.dl.add{background:rgba(63,214,139,.15);color:var(--ok,#3fd68b)}.dl.chg{background:rgba(255,181,71,.15);color:var(--warn)}.dl.del{background:rgba(255,92,92,.15);color:var(--bad)}
+.pvb2 .src{margin-top:12px;font-size:13px}.pvb2 .src a{color:var(--mut)}
+.sbtn{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);color:var(--mut);border-radius:10px;padding:7px 10px;font:inherit;font-size:14px;cursor:pointer;flex:none}
+.sbtn:hover{color:var(--tx);border-color:var(--acc)}
+kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radius:5px;border:1px solid var(--line);border-bottom-width:2px;background:rgba(255,255,255,.04);color:var(--mut)}
+.smodal{position:fixed;inset:0;z-index:120;background:rgba(3,6,14,.72);backdrop-filter:blur(6px);display:none;align-items:flex-start;justify-content:center;padding:12vh 16px 16px}
+.smodal.open{display:flex}
+.sbox{width:min(680px,100%);background:var(--bg2,#0d1424);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 80px rgba(0,0,0,.6);overflow:hidden;display:flex;flex-direction:column;max-height:76vh}
+.sin{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:18px}
+.sin input{flex:1;background:none;border:0;outline:0;color:var(--tx);font:inherit;font-size:18px}
+.sin input::-webkit-search-cancel-button{display:none}
+.sres{overflow-y:auto;padding:6px}
+.sres a{display:flex;gap:12px;align-items:center;padding:9px 12px;border-radius:10px;color:var(--tx);text-decoration:none}
+.sres a.on,.sres a:hover{background:color-mix(in srgb,var(--acc) 16%,transparent)}
+.sres .si{font-size:20px;width:26px;text-align:center;flex:none}
+.sres .st{display:flex;flex-direction:column;min-width:0}.sres .st b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sres .st small{color:var(--mut);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sres mark{background:none;color:var(--acc);text-decoration:underline}
+.sn{color:var(--mut);padding:14px;margin:0;font-size:14px}
+.sft{display:flex;gap:16px;flex-wrap:wrap;padding:9px 16px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}.sft kbd{margin-right:3px}
+.kbox{padding:20px 24px}.kbox h3{margin:0 0 12px}.kbox table{width:100%;border-collapse:collapse}.kbox td{padding:7px 4px;border-bottom:1px solid var(--line);font-size:14px}.kbox td:first-child{white-space:nowrap;padding-right:16px}.kbox td span{color:var(--mut);font-size:12px}
+.fver{font-size:13px;color:var(--mut)}.fver a{color:var(--mut)}
+@media(max-width:700px){.sbtn kbd{display:none}}</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <div class="logo"><svg width="30" height="30" viewBox="0 0 96 96"><path d="M48 22C38 14 22 14 10 18v58c12-4 28-4 38 4 10-8 26-8 38-4V18c-12-4-28-4-38 4z" fill="#111a2e" stroke="#3b9eff" stroke-width="5"/><path d="M48 22v58" stroke="#3b9eff" stroke-width="4"/><rect x="17" y="31" width="13" height="13" rx="2" fill="#4cc9f0"/><rect x="32" y="31" width="13" height="13" rx="2" fill="#3fd68b"/><rect x="17" y="46" width="13" height="13" rx="2" fill="#ffb547"/><rect x="32" y="46" width="13" height="13" rx="2" fill="#a48bff"/><path d="M56 34h22M56 44h22M56 54h16" stroke="#94a3c0" stroke-width="4" stroke-linecap="round"/></svg>The Server Almanac</div>
+  <div class="links">
+    <a href="#releases">Releases</a><a href="#features">Features</a><a href="#lineage">Lineage</a><a href="#graveyard">Sunset &amp; Graveyard</a><a href="#quiz">Quiz</a><a href="#api">API &amp; Feeds</a><a href="#sources">Sources</a>
+  </div>
+  <button class="btn" onclick="openShow(0)" title="Slideshow">▶<span class="bt"> Slideshow</span></button>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="eyebrow"><span class="dot"></span>2019 · 2022 · 2025 · 2028 vNext (preview)</span>
+  <h1>The <span class="grad">Server Almanac</span></h1>
+  <p class="lead">Every Windows Server release since 2019: what's new, why it matters, and how to turn it on. Plus everything that was sunset or buried along the way.</p>
+  <div class="cta">
+    <button class="btn" onclick="openShow(0)">▶ Start the slideshow</button>
+    <a class="btn ghost" href="#features" style="text-decoration:none">Explore features</a>
+    <a class="btn ghost" href="#graveyard" style="text-decoration:none">🌅 Sunset &amp; 🪦 Graveyard</a>
+    <a class="btn ghost" href="#quiz" style="text-decoration:none">🧠 Take the quiz</a>
+  </div>
+  <div class="stats" id="stats"></div>
+</div></header>
+
+<section id="releases"><div class="wrap">
+  <h2>Four releases, one lineage</h2>
+  <p class="sub">Long-Term Servicing Channel releases get 5 years of mainstream and 5 years of extended support. Click a release to jump to its features.</p>
+  <div class="rel" id="rel"></div>
+  <div class="gantt"><div class="gi" id="gantt"></div>
+    <div class="glegend"><span><i style="background:var(--acc)"></i>Mainstream support</span><span><i style="background:#26406b"></i>Extended support</span><span><i style="background:repeating-linear-gradient(45deg,#a48bff 0 4px,transparent 4px 8px)"></i>Preview (expires 2027-10-15)</span><span><i style="background:var(--bad)"></i>Today</span></div>
+  </div>
+</div></section>
+
+<section id="features"><div class="wrap">
+  <h2>What's new, release by release</h2>
+  <p class="sub">Each card shows what changed from the release before. Open one for why it matters, before-and-after, caveats and PowerShell. Commands marked <span class="ver y">VERIFIED</span> come from Microsoft documentation; <span class="ver n">UNVERIFIED</span> ones are reasonable but not confirmed.</p>
+  <div class="vtabs" id="vtabs"></div>
+  <div class="filters" id="filters"></div>
+  <div id="grid"></div>
+</div></section>
+
+<section id="vnext"><div class="wrap">
+  <h2>🧪 vNext build log</h2>
+  <p class="sub">Windows Server 2028 is still <b>vNext</b>, a preview from the Windows Server Insider program. This log records every preview build and what it brought. It also shows how the Almanac's own data changes between builds, so no data point is lost when a feature changes or disappears.</p>
+  <div class="pvstats" id="pvstats"></div>
+  <div class="pvstrip" id="pvstrip"></div>
+  <div class="pvlog" id="pvlog"></div>
+  <h2 style="margin-top:50px;font-size:24px">🗄️ Data snapshots</h2>
+  <p class="sub">Each time the Almanac is rebuilt with new vNext data, it saves a full snapshot of the 2028 features and Graveyard entries. Snapshots are never overwritten. Differences between them appear above as "Tracked data changes", and the raw snapshots are in the API.</p>
+  <div class="pvch" id="pvsnap"></div>
+</div></section>
+
+<section id="lineage"><div class="wrap">
+  <h2>Feature lineage</h2>
+  <p class="sub">How the same capability evolved, or died, across releases. A dash means nothing notable changed or we found no documented change.</p>
+  <div class="tblw"><table class="tbl lin"><thead><tr><th>Capability</th><th class="vc-2019">2019</th><th class="vc-2022">2022</th><th class="vc-2025">2025</th><th class="vc-2028">2028 vNext <i class="pvb">preview</i></th></tr></thead><tbody id="lin"></tbody></table></div>
+</div></section>
+
+<section id="graveyard"><div class="wrap">
+  <h2>🌅 Sunset &amp; 🪦 Graveyard</h2>
+  <p class="sub">Every role and feature Microsoft has listed as no longer developed or removed, from 2016 to the 2028 vNext preview. <b>Sunsetting</b> (deprecated) features still ship, are supported and get security updates. <b>R.I.P.</b> (removed) features are gone from that release onward. Click a row for details and the replacement.</p>
+  <div class="note">Windows Server 2028 is in preview. Microsoft says its deprecations and removals don't mean the features are missing from current preview builds, and the plans can change before release.</div>
+  <div class="gybars" id="gybars"></div>
+  <div class="gylegend" id="gylegend"></div>
+  <div class="filters" id="gyf"></div>
+  <div class="gyw"><div class="gy" id="gy"></div></div>
+</div></section>
+
+<section id="quiz"><div class="wrap">
+  <h2>🧠 Trivia</h2>
+  <p class="sub">Questions span every release, plus the Graveyard.</p>
+  <div class="quiz" id="qz"></div>
+</div></section>
+
+<section id="didyouknow"><div class="wrap dykx" id="did-you-know">
+  <h2>💡 Did you know?</h2>
+  <p class="sub">Odd, surprising and useful facts from every release. Shuffle through them or pick a release. Facts marked 📊 are calculated from the Almanac's own data.</p>
+  <div class="dykhero" id="dykhero"></div>
+  <div class="dykall" id="dykall">
+    <div class="filters" id="dykf"></div>
+    <div class="dyk" id="dyk"></div>
+  </div>
+  <button class="btn ghost dyktg" id="dyktg" onclick="dkToggle()"></button>
+</div></section>
+
+<section id="api"><div class="wrap">
+  <h2>📡 API &amp; Feeds</h2>
+  <p class="sub">Everything on this page is also published as static, read-only JSON and as feeds. No key and no rate limit, and it is cached by the CDN. Fields ending in <code>_html</code> contain HTML; every other field is plain text. The schema is versioned under <code>/api/v1/</code>.</p>
+  <div class="feeds" id="feeds"></div>
+  <div class="tblw"><table class="tbl api"><thead><tr><th>Endpoint</th><th>Returns</th></tr></thead><tbody id="apil"></tbody></table></div>
+  <div class="apiex" id="apiex"></div>
+</div></section>
+
+<footer id="sources"><div class="wrap">
+  <h3 style="color:var(--tx)">Sources</h3>
+  <p>Facts come from Microsoft Learn, Microsoft Tech Community and Microsoft Support. Windows Server 2028 is in preview and details can change.</p>
+  <ol id="src"></ol>
+</div></footer>
+
+<div class="modal" id="modal" onclick="if(event.target===this)closeModal()"><div class="mbox" id="mbox"></div></div>
+
+<div id="show">
+  <div class="sl-top"><span id="slt">The Server Almanac</span><span class="chap" id="chap"></span><span><span id="sln"></span> &nbsp; <button class="copy" onclick="toggleFS()">⛶ Full screen</button> <button class="copy" onclick="closeShow()">✕ Exit</button></span></div>
+  <div class="sl-stage" id="stage"></div>
+  <div class="sl-bot"><button class="btn ghost" onclick="go(-1)">←</button><div class="sl-prog"><i id="slp"></i></div><button class="btn" onclick="go(1)">→</button><span class="sl-hint">← → / Space · F full screen · Esc exit</span></div>
+</div>

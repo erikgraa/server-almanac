@@ -1,0 +1,92 @@
+# 📚 The Server Almanac
+
+> Every Windows Server release from **2019 → 2022 → 2025 → 2028 (vNext · preview)**: what's new, why it matters, what changed, and how to turn it on or off with PowerShell.
+
+🌐 **[almanac.graa.dev](https://almanac.graa.dev)** · 🐳 [`ghcr.io/erikgraa/server-almanac`](https://github.com/erikgraa/server-almanac/pkgs/container/server-almanac) · 📝 [Changelog](CHANGELOG.md)
+
+## ✨ What's inside
+
+| Page | |
+|---|---|
+| 🏠 **Home** | Release headlines, "Did you know?" facts and a slideshow |
+| 🧩 **Features** | Every feature by release, with its significance, the before/after and PowerShell to enable or disable it |
+| 🧪 **vNext log** | Each 2028 preview build with highlights, the features it introduced and tracked data changes between builds |
+| 🪦 **Graveyard** | 🌅 Sunsetting (deprecated) and 🪦 removed roles and features on a timeline |
+| 🌳 **Lineage** | How features evolved across releases |
+| 🎲 **Trivia** | A quiz and fun facts |
+| 🔌 **API** | Static JSON, RSS and JSON Feed |
+
+## ⌨️ Keyboard shortcuts
+
+| Key | Action |
+|---|---|
+| <kbd>/</kbd> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> | 🔍 Search everything |
+| <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd> <kbd>Esc</kbd> | Move through results, open one, close |
+| <kbd>g</kbd> then <kbd>h</kbd> <kbd>f</kbd> <kbd>v</kbd> <kbd>g</kbd> <kbd>l</kbd> <kbd>t</kbd> <kbd>a</kbd> | Go to Home, Features, vNext, Graveyard, Lineage, Trivia, API |
+| <kbd>s</kbd> | ▶️ Slideshow |
+| <kbd>?</kbd> | Show all shortcuts |
+
+## 🔌 API and feeds
+
+Everything is static JSON with no keys and CORS open.
+
+```text
+/api/v1/index.json          endpoint list
+/api/v1/almanac.json        everything in one file
+/api/v1/features.json       /api/v1/features/<id>.json
+/api/v1/graveyard.json      /api/v1/vnext.json
+/api/v1/releases.json       /api/v1/lineage.json
+/feed.xml (RSS)             /feed.json (JSON Feed)
+/version.json
+```
+
+## 🐳 Self-host with Docker
+
+```sh
+docker run -d -p 8080:8080 ghcr.io/erikgraa/server-almanac:stable
+```
+
+| Tag | Meaning |
+|---|---|
+| `stable` | Latest tagged release (no pre-releases) |
+| `0.6.0`, `0.6` | A specific release |
+| `latest` | Latest commit on `main`, including new data |
+| `sha-abc1234` | An exact commit |
+
+Images are multi-arch (amd64 and arm64), run nginx as non-root on port 8080, and have a health check. To build one with your own URL in the feeds:
+
+```sh
+docker build --build-arg ALMANAC_BASE=https://almanac.example.com/ -t server-almanac .
+```
+
+## 🔄 How it stays up to date
+
+Every Monday the **Data update** workflow:
+
+1. 📡 reads the [Windows Server Insiders](https://techcommunity.microsoft.com/category/windows-server/blog/windowsserverinsiders) feed for new "Announcing … Preview Build" posts;
+2. 📘 checks the Microsoft Learn "What's new" and "Removed or deprecated features" pages for changes;
+3. 🤖 drafts highlights and proposed feature and Graveyard changes with **GitHub Models**, using the built-in `GITHUB_TOKEN` (no Copilot licence or extra secret needed);
+4. 🧾 opens a pull request for review. New builds are added to the log and marked 🤖 AI-drafted until you remove `"ai": true`. Proposals are listed in the PR body, not applied.
+
+Merging to `main` deploys to GitHub Pages and publishes `:latest`. Each build stores a data snapshot in `history/vnext/`, so changes between previews are never lost.
+
+> 💡 Pull requests opened by `GITHUB_TOKEN` don't trigger CI. Close and reopen the PR, or run CI manually, if you want checks on it.
+
+## 🛠️ Development
+
+```sh
+npm run build          # → dist/
+npm run build:local    # URLs for http://localhost:8080/
+npm run serve          # preview dist/
+npm run update:dry     # check sources without writing
+```
+
+Content lives in `src/data/`. `scripts/build.mjs` generates the pages, API and feeds, and `scripts/update.mjs` is the watcher.
+
+To release, bump `version` in `package.json`, move `[Unreleased]` in the changelog to the new version, then tag it with `git tag v0.7.0 && git push --tags`.
+
+## ⚠️ Disclaimer
+
+This is an unofficial community project and isn't affiliated with Microsoft. Windows Server 2028 information comes from preview builds and may change. Always check the linked Microsoft sources.
+
+📄 [MIT](LICENSE)

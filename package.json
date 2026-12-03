@@ -1,0 +1,16 @@
+{
+  "name": "server-almanac",
+  "version": "0.6.0",
+  "description": "The Server Almanac: Windows Server 2019 → 2028 features, vNext preview log, Graveyard, API and feeds.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:local": "node scripts/build.mjs http://localhost:8080/",
+    "serve": "npx --yes serve -l 8080 dist",
+    "update": "node scripts/update.mjs",
+    "update:dry": "node scripts/update.mjs --dry-run"
+  }
+}
