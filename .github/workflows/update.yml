@@ -6,6 +6,7 @@ on:
 permissions:
   contents: write
   pull-requests: write
+  actions: write
   models: read
 concurrency:
   group: data-update
@@ -20,6 +21,26 @@ jobs:
         run: node scripts/update.mjs
         env:
           GITHUB_TOKEN: ${{ github.token }}
+      # Support dates and latest updates are facts from Microsoft, so they go straight to main.
+      - id: facts
+        name: Commit lifecycle data and watch baselines
+        run: |
+          paths="src/data/lifecycle.json history/lifecycle-log.json history/watch-state.json"
+          if [ -n "$(git status --porcelain -- $paths)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+            git add -- $paths
+            msg="chore(data): refresh watch baselines"
+            [ "${{ steps.watch.outputs.lifecycle }}" = "true" ] && msg="chore(data): update support lifecycle"
+            git commit -m "$msg"
+            git push
+            echo "pushed=${{ steps.watch.outputs.lifecycle }}" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Redeploy the site with the new support data
+        if: steps.facts.outputs.pushed == 'true'
+        run: gh workflow run pages.yml --ref main
+        env:
+          GH_TOKEN: ${{ github.token }}
       - name: Rebuild (records data snapshots)
         run: node scripts/build.mjs
       - name: Open or refresh the update PR
@@ -34,17 +55,7 @@ jobs:
           labels: data-update
           add-paths: |
             src/data/vnext-builds.json
-            history/**
+            history/vnext/**
             CHANGELOG.md
-      - name: Save watch baselines
-        if: steps.watch.outputs.changed != 'true'
-        run: |
-          if [ -n "$(git status --porcelain history/watch-state.json)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-            git add history/watch-state.json
-            git commit -m "chore(data): refresh watch baselines [skip ci]"
-            git push
-          fi
       - name: Summary
         run: cat .update/pr-body.md >> "$GITHUB_STEP_SUMMARY"

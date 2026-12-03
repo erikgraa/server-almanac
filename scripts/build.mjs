@@ -20,7 +20,11 @@ const PREVIEW_DATE = "2026-12-02"; // first published date, used as the feed dat
 
 const rd = f => fs.readFileSync(path.join(SRC, f), "utf8").replace(/\r\n/g, "\n");
 const PVJ = JSON.parse(rd("data/vnext-builds.json"));
-const dataCode = `const PV=${JSON.stringify(PVJ)};\n` + rd("data/2028.js") + "\n" + rd("data/releases.js") + "\n" + rd("data/almanac.js");
+const LCJ = JSON.parse(rd("data/lifecycle.json"));
+const LCLOG_F = path.join(ROOT, "history", "lifecycle-log.json");
+const LCLOGJ = fs.existsSync(LCLOG_F) ? JSON.parse(fs.readFileSync(LCLOG_F, "utf8")) : [];
+const dataCode = `const PV=${JSON.stringify(PVJ)};\nconst LC=${JSON.stringify(LCJ.releases)};\nconst LCLOG=${JSON.stringify(LCLOGJ)};\n` +
+  rd("data/2028.js") + "\n" + rd("data/releases.js") + "\n" + rd("data/support.js") + "\n" + rd("data/almanac.js");
 
 /* ---------- pages ---------- */
 const P1 = rd("layout.html");
@@ -34,6 +38,8 @@ const headTop = rd("head.html");
 const PAGES = [
   { f: "features.html", nav: "Features", t: "Features", d: "What's new in Windows Server 2019, 2022, 2025 and 2028 vNext (preview), with before and after, caveats and PowerShell.", body: () => sec("features") },
   { f: "vnext.html", nav: "vNext log", t: "vNext build log", d: "Every Windows Server 2028 vNext preview build, what it brought, and how the data changed between builds.", body: () => sec("vnext") },
+  { f: "timeline.html", nav: "Timeline", t: "Timeline", d: "Every Windows Server release, support milestone, preview build, feature wave and removal on one timeline, 2008 to 2028 vNext (preview).", body: () => sec("timeline") },
+  { f: "support.html", nav: "Support", t: "Support & lifecycle", d: "Which Windows Server releases are still supported, when mainstream, extended and ESU support end, and the latest cumulative update for each.", body: () => sec("support") },
   { f: "graveyard.html", nav: "Sunset &amp; Graveyard", t: "Sunset & Graveyard", d: "Every deprecated (sunsetting) and removed Windows Server role and feature, 2016 to 2028 vNext (preview).", body: () => sec("graveyard") },
   { f: "lineage.html", nav: "Lineage", t: "Lineage", d: "How Windows Server capabilities evolved from 2019 to 2028 vNext (preview).", body: () => sec("lineage") },
   { f: "trivia.html", nav: "Trivia", t: "Trivia", d: "Test your Windows Server knowledge, 2016 to 2028.", body: () => sec("quiz") },
@@ -62,8 +68,9 @@ const SITE = [["index.html", "The Server Almanac · Windows Server 2019 → 2028
 const FAV = `<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27%3E%3Crect x=%271%27 y=%271%27 width=%2710%27 height=%2710%27 rx=%272%27 fill=%27%234cc9f0%27/%3E%3Crect x=%2713%27 y=%271%27 width=%2710%27 height=%2710%27 rx=%272%27 fill=%27%233fd68b%27/%3E%3Crect x=%271%27 y=%2713%27 width=%2710%27 height=%2710%27 rx=%272%27 fill=%27%23ffb547%27/%3E%3Crect x=%2713%27 y=%2713%27 width=%2710%27 height=%2710%27 rx=%272%27 fill=%27%23a48bff%27/%3E%3C/svg%3E">`;
 
 /* ---------- data ---------- */
-const D = vm.runInNewContext(dataCode + "\n;({S,STATUS,F28,REL,FX,LIN,GY,GYV,QUIZ2,DYK2,DYKC,PV})");
-const { S, STATUS, REL, LIN, GY, GYV, QUIZ2, DYK2, DYKC, PV } = D;
+const D = vm.runInNewContext(dataCode + "\n;({S,STATUS,F28,REL,FX,LIN,GY,GYV,QUIZ2,DYK2,DYKC,PV,LC,LCLOG,supState,latestSupported,lcEvents,timelineEvents,lcId,LCN,TLK})");
+const { S, STATUS, REL, LIN, GY, GYV, QUIZ2, DYK2, DYKC, PV, LC, LCLOG, supState, latestSupported, lcEvents, timelineEvents, lcId, LCN, TLK } = D;
+const T0 = NOW.slice(0, 10);
 const su = k => /^https?:/.test(k) ? k : S[k];
 D.F28.forEach(f => { f.ver = 2028; f.prev = f.v25; f.now = f.v28; });
 const ALL = [...D.FX, ...D.F28];
@@ -110,13 +117,45 @@ const release = r => ({
   mainstream_end: r.ms || null, extended_end: r.es || null, preview_expires: r.pv || null,
   tagline: r.tag ? text(r.tag) : null, blurb: r.blurb ? text(r.blurb) : null,
   headlines: (r.head || []).map(text),
+  esu_end: r.esu || null,
+  support_state: supState(LC.find(l => l.v === r.v), T0).k,
   feature_count: ALL.filter(f => f.ver === r.v).length,
+  support_url: `${API}support.json`,
   url: r.hidden ? `${BASE}graveyard.html` : `${BASE}features.html#${r.v}`, api_url: `${API}releases/${r.v}.json`,
 });
 
 const meta = { schema_version: SCHEMA, almanac_version: VERSION, generated: NOW, home: BASE, license_note: "Facts summarised from Microsoft Learn, Tech Community and Support. Windows Server 2028 data is preview and may change." };
 const wrap = (o) => ({ ...meta, ...o });
 const FEATS = ALL.map(feature), GRAVE = GY.map(grave), RELS = REL.map(release);
+
+/* ---------- support & timeline ---------- */
+const supportItem = l => {
+  const s = supState(l, T0), r = rel(l.v);
+  return {
+    id: lcId(l).slice(3), release: LCN(l), name: l.name, policy: l.policy || null,
+    state: s.k, state_label: s.label, state_until: s.until,
+    ga: l.ga || null, mainstream_end: l.mainstream_end || null, extended_end: l.extended_end || null,
+    esu_end: l.esu_end || null, esu_years: l.esu_years || null, esu_azure_end: l.esu_azure_end || null,
+    ...(l.published ? {} : { preview_expires: r?.pv || null, preview_build: r?.build || null }),
+    latest_update: l.latest_build ? { name: l.latest_update, date: l.latest_update_date, build: l.latest_build, url: l.latest_update_url || null } : null,
+    lifecycle_url: l.source, release_info_url: l.release_info || null, url: `${BASE}support.html#${lcId(l)}`,
+  };
+};
+const LS = latestSupported(T0);
+const NEXT = lcEvents().find(e => e.date > T0 && e.kind !== "ga");
+const SUPPORT = {
+  as_of: T0,
+  latest_supported: LS ? { release: LCN(LS), name: LS.name, mainstream_end: LS.mainstream_end, extended_end: LS.extended_end } : null,
+  next_milestone: NEXT ? { date: NEXT.date, release: LCN(NEXT.l), event: { ms: "mainstream-end", es: "extended-end", esu: "esu-end" }[NEXT.kind], title: NEXT.t } : null,
+  count: LC.length, items: [...LC].sort((a, b) => b.v - a.v).map(supportItem),
+  changes: LCLOG,
+  conventions: "state is computed on the as_of date: mainstream, extended, esu, esu-azure, eos (end of support), preview or upcoming. Dates come from Microsoft Lifecycle; end dates are the last day of support. latest_update comes from Windows Server release information. changes records every lifecycle data change the weekly watcher has seen.",
+};
+const TL = timelineEvents().map(e => ({
+  date: e.date === "TBA" ? null : e.date, date_tba: e.date === "TBA", kind: e.kind, ...(e.sub ? { subkind: e.sub } : {}),
+  release: Number.isInteger(e.v) ? e.v : LCN(LC.find(l => l.v === e.v)),
+  title: e.title, detail: text(e.html), upcoming: e.date === "TBA" || e.date > T0, url: BASE + e.url,
+}));
 
 /* ---------- vNext snapshots ----------
    Every build of the site snapshots the 2028 data into build/history/vnext/<build>.json.
@@ -213,7 +252,10 @@ wj("api/v1/vnext.json", wrap({
   conventions: "builds are newest first. tracked_changes lists differences between consecutive Almanac data snapshots, with from/to values kept.",
 }));
 for (const s of SNAPS) wj(`api/v1/vnext/snapshots/${s.file}`, wrap({ ...s, file: undefined }));
-wj("api/v1/almanac.json", wrap({ releases: RELS, features: FEATS, graveyard: GRAVE, lineage: lineage(), trivia: trivia() }));
+wj("api/v1/almanac.json", wrap({ releases: RELS, features: FEATS, graveyard: GRAVE, lineage: lineage(), trivia: trivia(), support: SUPPORT, timeline: TL }));
+wj("api/v1/support.json", wrap(SUPPORT));
+wj("api/v1/timeline.json", wrap({ count: TL.length, kinds: Object.keys(TLK), items: TL,
+  conventions: "Oldest first. date is null and date_tba true when Microsoft has announced something without a date. upcoming is relative to the build date." }));
 wj("api/v1/releases.json", wrap({ count: RELS.length, items: RELS }));
 for (const r of RELS) wj(`api/v1/releases/${r.version}.json`, wrap({
   ...r, features: FEATS.filter(f => f.version === r.version), graveyard_events: events.filter(e => e.version === r.version),
@@ -233,6 +275,7 @@ wj("api/v1/index.json", wrap({
     features: API + "features.json", feature: API + "features/{id}.json",
     graveyard: API + "graveyard.json", graveyard_events: API + "graveyard/events.json",
     lineage: API + "lineage.json", trivia: API + "trivia.json",
+    support: API + "support.json", timeline: API + "timeline.json",
     vnext: API + "vnext.json", vnext_release: API + "releases/vnext.json", vnext_snapshot: API + "vnext/snapshots/{file}",
   },
   versions: RELS.map(r => r.version), feature_ids: FEATS.map(f => f.id),
@@ -266,6 +309,12 @@ const items = [
     title: `${EVL[e.event]} in ${vlabel(e.version)}: ${e.name}`, tags: ["graveyard", e.event, String(e.version), e.category],
     html: `<p>${e.explanation_html}</p><p><b>Use instead:</b> ${esc(e.replacement)}</p>`,
     summary: `${e.name} is ${e.event} in ${vlabel(e.version)}. Use instead: ${e.replacement}`,
+  })),
+  ...lcEvents().filter(e => e.kind !== "ga" && e.date <= T0 && e.date >= "2020-01-01").map(e => ({
+    id: `almanac:support:${lcId(e.l).slice(3)}-${e.kind}`, url: `${BASE}support.html#${lcId(e.l)}`, date: e.date,
+    title: `🛟 ${e.t}`, tags: ["support", e.kind, LCN(e.l)],
+    html: `<p>${esc(e.t)} on ${e.date}.</p><p><a href="${e.l.source}">Microsoft Lifecycle: ${esc(e.l.name)}</a></p>`,
+    summary: `${e.t} on ${e.date}.`,
   })),
 ].sort((a, b) => b.date.localeCompare(a.date) || a.title.localeCompare(b.title));
 

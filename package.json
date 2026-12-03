@@ -1,6 +1,6 @@
 {
   "name": "server-almanac",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "description": "The Server Almanac: Windows Server 2019 → 2028 features, vNext preview log, Graveyard, API and feeds.",
   "private": true,
   "type": "module",

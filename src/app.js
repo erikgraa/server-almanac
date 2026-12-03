@@ -13,6 +13,15 @@ const RIP=(s=16)=>`<svg class="ico" width="${s}" height="${s}" viewBox="0 0 96 9
 const SUN=(s=16)=>`<svg class="ico" width="${s}" height="${s}" viewBox="0 0 96 96"><path d="M18 66a30 30 0 0 1 60 0z" fill="#ffb547"/><g stroke="#ffb547" stroke-width="6" stroke-linecap="round"><path d="M48 18v12M18 36l8 8M78 36l-8 8M6 56h10M80 56h10"/></g><path d="M6 70h84M20 80h56" stroke="#ff8a5c" stroke-width="6" stroke-linecap="round"/></svg>`;
 const EV={d:()=>`<span class="ev d">${SUN(14)}Sunsetting</span>`,r:()=>`<span class="ev r">${RIP(14)}R.I.P.</span>`,o:()=>`<span class="ev o">⏻ Off by default</span>`,f:()=>`<span class="ev f">🧩 Moved to FOD</span>`};
 
+/* support helpers (LC, supState, latestSupported come from data/support.js) */
+const fmtD=d=>d?new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"TBA";
+const dDays=d=>Math.round((new Date(d+"T00:00:00Z")-new Date(TODAY()+"T00:00:00Z"))/864e5);
+const rel2=n=>{const a=Math.abs(n),s=a>=730?Math.round(a/365.25)+" years":a>=60?Math.round(a/30.44)+" months":a+" day"+(a===1?"":"s");return n===0?"today":n>0?"in "+s:s+" ago"};
+const vcl=l=>[2016,2019,2022,2025,2028].includes(l.v)?"vc-"+l.v:"vc-old";
+const spill=s=>`<span class="spill sp-${s.k}">${SUPK[s.k][0]} ${SUPK[s.k][1]}</span>`;
+const LS=latestSupported();
+const lcOf=v=>LC.find(l=>l.v===+v);
+
 function hl(code){
   return esc(code).split("\n").map(l=>{
     const i=l.indexOf("#");
@@ -36,7 +45,7 @@ $("#stats").innerHTML=[[4,"releases covered"],[ALL.length,"features explained"],
  .map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
 
 /* releases + gantt */
-$("#rel").innerHTML=REL.filter(r=>!r.hidden).map(r=>`<div class="vc-${r.v}" onclick="location.href='features.html#${r.v}'"><div class="yr">${r.v}</div><b>${r.tag}</b><dl><dt>GA</dt><dd>${r.ga}</dd><dt>Build</dt><dd>${r.build}${r.ver?` (${r.ver})`:""}</dd>${r.ms?`<dt>Mainstream</dt><dd>until ${r.ms}</dd><dt>Extended</dt><dd>until ${r.es}</dd>`:`<dt>Preview</dt><dd>expires ${r.pv}</dd>`}</dl><p>${r.blurb}</p>${r.v===2028?`<a class="tag" href="vnext.html" onclick="event.stopPropagation()" style="margin-top:8px;display:inline-block">🧪 ${PV.length} preview builds · build log →</a>`:""}</div>`).join("");
+$("#rel").innerHTML=REL.filter(r=>!r.hidden).map(r=>`<div class="vc-${r.v}" onclick="location.href='features.html#${r.v}'"><div class="yr">${r.v}</div><b>${r.tag}</b><dl>${lcOf(r.v)?`<dt>Status</dt><dd>${spill(supState(lcOf(r.v)))}${LS&&LS.v===r.v?` <span class="lsbadge">LATEST</span>`:""}</dd>`:""}<dt>GA</dt><dd>${r.ga}</dd><dt>Build</dt><dd>${r.build}${r.ver?` (${r.ver})`:""}</dd>${r.ms?`<dt>Mainstream</dt><dd>until ${r.ms}</dd><dt>Extended</dt><dd>until ${r.es}</dd>`:`<dt>Preview</dt><dd>expires ${r.pv}</dd>`}</dl><p>${r.blurb}</p>${r.v===2028?`<a class="tag" href="vnext.html" onclick="event.stopPropagation()" style="margin-top:8px;display:inline-block">🧪 ${PV.length} preview builds · build log →</a>`:""}</div>`).join("");
 (function(){
   const y0=2016,y1=2036,P=d=>((new Date(d)-new Date(y0+"-01-01"))/(new Date(y1+"-01-01")-new Date(y0+"-01-01"))*100).toFixed(2)+"%";
   const now=P(new Date().toISOString().slice(0,10));
@@ -52,7 +61,9 @@ $("#rel").innerHTML=REL.filter(r=>!r.hidden).map(r=>`<div class="vc-${r.v}" oncl
 
 /* features */
 let curV="all",cur="All",q="";
-$("#vtabs").innerHTML=`<button class="vtab on" data-v="all">All releases</button>`+VERS.map(v=>`<button class="vtab vc-${v}" data-v="${v}">${VL(v)}<small>${ALL.filter(f=>f.ver===v).length}</small></button>`).join("");
+if(LS)$("#lsb").innerHTML=`<span>✅</span><span style="color:var(--tx)">Latest supported release: <b>${LS.name}</b></span><span>Mainstream support until ${fmtD(LS.mainstream_end)}, security updates until ${fmtD(LS.extended_end)}</span><a href="support.html">Support for every release →</a>`;
+$("#vtabs").innerHTML=`<button class="vtab on" data-v="all">All releases</button>`+VERS.map(v=>`<button class="vtab vc-${v}" data-v="${v}">${VL(v)}<small>${ALL.filter(f=>f.ver===v).length}</small>${LS&&LS.v===v?`<em class="lsbadge" title="Latest supported release">LATEST</em>`:""}</button>`).join("");
+const supLine=v=>{const l=lcOf(v);if(!l)return "";const s=supState(l);return `<span class="sup"><a href="support.html#${lcId(l)}" onclick="event.stopPropagation()" title="${s.label}">${spill(s)} ${s.k==="preview"?"not for production":s.k==="eos"?"ended "+fmtD(s.until):"until "+fmtD(s.until)}</a></span>`};
 $("#vtabs").addEventListener("click",e=>{const b=e.target.closest(".vtab");if(b)pickVer(b.dataset.v)});
 function pickVer(v){curV=String(v);cur="All";document.querySelectorAll(".vtab").forEach(b=>b.classList.toggle("on",b.dataset.v===curV));renderFilters();renderGrid()}
 function renderFilters(){
@@ -66,7 +77,7 @@ function renderGrid(){
     const list=ALL.filter(f=>f.ver===v&&(cur==="All"||f.cat===cur)&&(!q||(f.name+f.sum+f.cat).toLowerCase().includes(q)));
     if(!list.length)return "";
     const r=R(v);
-    return `<div class="vgroup vc-${v}"><h3>Windows Server ${VL(v)}</h3><span>${r.tag} · ${list.length} feature${list.length>1?"s":""}</span></div><div class="grid">`+
+    return `<div class="vgroup vc-${v}"><h3>Windows Server ${VL(v)}</h3><span>${r.tag} · ${list.length} feature${list.length>1?"s":""}</span>${supLine(v)}</div><div class="grid">`+
       list.map(f=>`<div class="card vc-${v}" onclick="openModal('${f.id}')"><div class="ic">${f.ic}</div><h3>${f.name}</h3><p>${f.sum}</p><div class="tags">${tag(f)}</div></div>`).join("")+`</div>`;
   }).join("");
   $("#grid").innerHTML=out||`<p class="sub">No matches.</p>`;
@@ -215,15 +226,89 @@ document.addEventListener("keydown",e=>{
   }else if(e.key==="Escape")closeModal();
 });
 let tx=0;$("#show").addEventListener("touchstart",e=>tx=e.touches[0].clientX);$("#show").addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(d<0?1:-1)});
+/* support page */
+(function(){
+  if(!document.getElementById("supcards"))return;
+  const t=TODAY(),L=[...LC].sort((a,b)=>b.v-a.v),r28=R(2028);
+  const nx=lcEvents().find(e=>e.date>=t&&e.kind!=="ga");
+  $("#supban").innerHTML=(LS?`<div class="${vcl(LS)}"><small>✅ Latest supported release</small><b>${LS.name}</b><p>${spill(supState(LS))} until ${fmtD(LS.mainstream_end)} · security updates until ${fmtD(LS.extended_end)}</p></div>`:"")+
+    (nx?`<div class="${vcl(nx.l)}"><small>⏳ Next end of support</small><div class="cd">${dDays(nx.date)} <span>day${dDays(nx.date)===1?"":"s"}</span></div><p><b style="font-size:15px;display:inline;color:var(--tx)">${nx.t}</b> on ${fmtD(nx.date)}</p></div>`:"");
+  $("#supcards").innerHTML=L.map(l=>{
+    const s=supState(l,t),r=R(l.v);
+    let bar="",dl="",lu="",src="";
+    const row=(k,d,past=1)=>d?`<dt>${k}</dt><dd class="${past&&d<t?"past":""}">${fmtD(d)}</dd>`:"";
+    if(l.published){
+      const end=l.esu_azure_end||l.esu_end||l.extended_end,span=new Date(end)-new Date(l.ga),pc=d=>(new Date(d)-new Date(l.ga))/span*100;
+      bar=`<div class="sprog" title="Mainstream, extended${l.esu_end?" and ESU":""}"><i class="ms" style="width:${pc(l.mainstream_end)}%"></i><i class="es" style="width:${pc(l.extended_end)-pc(l.mainstream_end)}%"></i>${end>l.extended_end?`<i class="esu" style="width:${100-pc(l.extended_end)}%"></i>`:""}${t>=l.ga&&t<=end?`<span class="now" style="left:${pc(t)}%"></span>`:""}</div>`;
+      dl=row("Released",l.ga,0)+row("Mainstream ends",l.mainstream_end)+row("Extended ends",l.extended_end)+(l.esu_end?row(`ESU ends (${l.esu_years} yr${l.esu_years>1?"s":""})`,l.esu_end):"")+row("ESU on Azure ends",l.esu_azure_end);
+      if(l.latest_build)lu=`<div class="lu">Latest update: ${l.latest_update_url?`<a href="${l.latest_update_url}" target="_blank" rel="noopener">${l.latest_update}</a>`:l.latest_update} · ${l.latest_update_date} · build <code>${l.latest_build}</code></div>`;
+      src=`<a href="${l.source}" target="_blank" rel="noopener">Microsoft Lifecycle ↗</a>${l.release_info?`<a href="${l.release_info}" target="_blank" rel="noopener">Release info ↗</a>`:""}`;
+    }else{
+      const p0=PV[0].d,end=r28.pv,pc=d=>(new Date(d)-new Date(p0))/(new Date(end)-new Date(p0))*100;
+      bar=`<div class="sprog"><i class="esu" style="width:100%;background:repeating-linear-gradient(45deg,#a48bff66 0 4px,transparent 4px 8px)"></i>${t<=end?`<span class="now" style="left:${pc(t)}%"></span>`:""}</div>`;
+      dl=`<dt>First preview</dt><dd>${fmtD(p0)}</dd><dt>Latest build</dt><dd>${PV.at(-1).b} · ${fmtD(PV.at(-1).d)}</dd><dt>Preview expires</dt><dd>${fmtD(end)}</dd><dt>Release</dt><dd>Not announced</dd>`;
+      lu=`<div class="lu">Lifecycle dates appear here automatically when Microsoft publishes them.</div>`;
+      src=`<a href="vnext.html">vNext build log →</a>`;
+    }
+    const until=s.k==="eos"?`Ended ${fmtD(s.until)} <small>(${rel2(dDays(s.until))})</small>`:s.k==="preview"?`Preview, not supported in production`:`${s.label} until ${fmtD(s.until)} <small>(${rel2(dDays(s.until))})</small>`;
+    return `<div class="supc ${vcl(l)} k-${s.k}" id="${lcId(l)}"><div class="sh"><h3>${l.v===2028?`2028 <i class="pvb">vNext · preview</i>`:LCN(l)}</h3>${spill(s)}</div><div class="until">${until}</div>${bar}<dl>${dl}</dl>${lu}<div class="srcs">${src}</div></div>`;
+  }).join("");
+  const y0=2008,y1=2036,P=d=>((new Date(d)-new Date(y0+"-01-01"))/(new Date(y1+"-01-01")-new Date(y0+"-01-01"))*100).toFixed(2)+"%",W=(a,b)=>`left:${P(a)};width:calc(${P(b)} - ${P(a)})`;
+  let g=[...L].reverse().map(l=>{
+    let b;
+    if(l.published){
+      b=`<div class="gbar ms" style="${W(l.ga,l.mainstream_end)}">Mainstream</div><div class="gbar es" style="${W(l.mainstream_end,l.extended_end)}">Extended</div>`+
+        (l.esu_end?`<div class="gbar esu" style="${W(l.extended_end,l.esu_end)}">ESU</div>`:"")+(l.esu_azure_end&&l.esu_azure_end>(l.esu_end||"")?`<div class="gbar esu az" style="${W(l.esu_end||l.extended_end,l.esu_azure_end)}"></div>`:"");
+    }else b=`<div class="gbar pv" style="${W(PV[0].d,r28.pv)}">Preview</div>`;
+    return `<div class="grow ${vcl(l)}"><b>${l.v===2028?`2028<small style="display:block;font-weight:500;font-size:11px;color:var(--mut)">vNext · preview</small>`:LCN(l)}</b><div class="gtrack">${b}<div class="gnow" style="left:${P(t)}"></div></div></div>`;
+  }).join("");
+  g+=`<div class="gaxis">${Array.from({length:(y1-y0)/2+1},(_,i)=>y0+i*2).map(y=>`<span style="left:${P(y+"-01-01")}">${y}</span>`).join("")}</div>`;
+  $("#supgantt").innerHTML=g;
+  const chk=()=>{
+    const q=$("#bq").value.trim();if(!q){$("#bres").innerHTML="";return}
+    const m=buildToRelease(q);if(!m){$("#bres").innerHTML=`<span class="bad">That isn't a Windows Server build the Almanac knows.</span>`;return}
+    const l=lcOf(m.v),s=supState(l);let up="";
+    if(m.preview){const k=PV.find(p=>+p.b===m.build);up=`Windows Server vNext preview${k?` build ${m.build} from ${fmtD(k.d)}`:""}. Preview builds aren't supported in production and expire on ${fmtD(r28.pv)}.`}
+    else if(l.latest_build){const lu=+l.latest_build.split(".")[1];up=m.ubr==null?`Add the revision after the dot (the UBR) to check your patch level.`:m.ubr>=lu?`<span class="ok">✅ Up to date with ${l.latest_update} (${l.latest_build}).</span>`:`<span class="warn">⚠️ Behind: the latest update is ${l.latest_update} (${l.latest_build}), from ${l.latest_update_date}.</span>`}
+    $("#bres").innerHTML=`<b>${l.name}</b> ${spill(s)}<br>${s.k==="eos"?`<span class="bad">Out of support since ${fmtD(s.until)}.</span> `:s.k==="preview"?"":`Supported until ${fmtD(s.until)}. `}${up}`;
+  };
+  $("#bq").addEventListener("input",chk);
+  $("#bex").innerHTML=[...L.filter(l=>l.latest_build).map(l=>l.latest_build),"17763.1","9600.21620",PV.at(-1).b].map(b=>`<button data-b="${b}">${b}</button>`).join("");
+  $("#bex").addEventListener("click",e=>{const b=e.target.dataset.b;if(b){$("#bq").value=b;chk()}});
+  $("#supps").innerHTML=codeBlock({t:"What am I running, and is it supported?",c:`$cv = Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion'\n"$($cv.ProductName) build $($cv.CurrentBuild).$($cv.UBR)"\n\n# Support status and latest update from the Almanac API\n$s = Invoke-RestMethod ${BASE}api/v1/support.json\n$s.items | Where-Object { $_.latest_update.build -like "$($cv.CurrentBuild).*" } |\n  Select-Object name, state_label, state_until, @{ n = 'latest'; e = { $_.latest_update.build } }`,v:0});
+  $("#suplog").innerHTML=LCLOG.length?[...LCLOG].reverse().flatMap(x=>x.changes.map(c=>`<li><time>${x.date}</time>${esc(c.detail)}</li>`)).join(""):`<li>No changes recorded yet. The weekly pipeline adds them here.</li>`;
+})();
+
+/* timeline page */
+const TLE=timelineEvents();let tlK=new Set(Object.keys(TLK)),tlNew=1;
+function tlFlip(){tlNew^=1;renderTL()}
+function renderTL(){
+  if(!document.getElementById("tl"))return;
+  const t=TODAY(),ty=t.slice(0,4);
+  $("#tlf").innerHTML=Object.entries(TLK).map(([k,[i,n]])=>`<button class="chip ${tlK.has(k)?"on":""}" data-k="${k}">${i} ${n} <small>${TLE.filter(e=>e.kind===k).length}</small></button>`).join("");
+  $("#tlo").textContent=tlNew?"↓ Newest first":"↑ Oldest first";
+  let ev=TLE.filter(e=>tlK.has(e.kind));if(tlNew)ev=[...ev].reverse();
+  const groups=[];for(const e of ev){const y=e.date==="TBA"?"TBA":e.date.slice(0,4);if(!groups.length||groups.at(-1)[0]!==y)groups.push([y,[]]);groups.at(-1)[1].push(e)}
+  let now=0;
+  $("#tl").innerHTML=groups.map(([y,es])=>`<div class="tly${y===ty?" cur":""}"><h3>${y==="TBA"?"TBA":y}</h3><div>${es.map(e=>{
+    const up=e.date==="TBA"||e.date>t;let pre="";
+    if(!now&&(tlNew?!up:up)){now=1;pre=`<div class="tlnow">Today · ${fmtD(t)}</div>`}
+    const l=lcOf(e.v)||LC.find(x=>x.v===e.v),ico=e.kind==="graveyard"?(e.sub==="removed"?RIP(13):SUN(13)):TLK[e.kind][0];
+    return pre+`<a class="tle k-${e.kind}${up?" up":""} ${l?vcl(l):"vc-"+e.v}" href="${e.url}"><span class="td">${e.date==="TBA"?"Date not announced":fmtD(e.date)}${up&&e.date!=="TBA"?` · ${rel2(dDays(e.date))}`:""}<span class="tag">${ico} ${TLK[e.kind][1]}</span></span><b>${e.title}</b>${e.html?`<p>${e.html.replace(/<a\b[^>]*>|<\/a>/g,"")}</p>`:""}</a>`;
+  }).join("")}</div></div>`).join("")+(now?"":`<div class="tly"><h3></h3><div><div class="tlnow">Today · ${fmtD(t)}</div></div></div>`);
+}
+$("#tlf").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;if(tlK.has(k)){if(tlK.size>1)tlK.delete(k)}else tlK.add(k);renderTL()});
+renderTL();
+
 /* home tiles */
-$("#tiles").innerHTML=[["features.html","✨","Features",`${ALL.length} features across ${VERS.length} releases, each with before and after, caveats and PowerShell`],["vnext.html","🧪","vNext log",`${PV.length} Windows Server 2028 preview builds, with what changed in each`],["graveyard.html",SUN(30)+RIP(30),"Sunset &amp; Graveyard",`${GY.length} roles and features that were deprecated or removed, 2016 → 2028`],["lineage.html","🧬","Lineage",`${LIN.length} capabilities traced release by release`],["trivia.html","🧠","Trivia",`${QUIZ2.length} questions across every release, plus the Graveyard`],["api.html","📡","API &amp; data","JSON endpoints, RSS and JSON Feed, sources"]]
+$("#tiles").innerHTML=[["features.html","✨","Features",`${ALL.length} features across ${VERS.length} releases, each with before and after, caveats and PowerShell`],["vnext.html","🧪","vNext log",`${PV.length} Windows Server 2028 preview builds, with what changed in each`],["timeline.html","🗓️","Timeline",`${TLE.length} releases, support milestones, builds and removals in date order`],["support.html","🛟","Support",`${LS?LS.name+" is the latest supported release. ":""}End-of-support dates and latest updates for ${LC.filter(l=>l.published).length} releases`],["graveyard.html",SUN(30)+RIP(30),"Sunset &amp; Graveyard",`${GY.length} roles and features that were deprecated or removed, 2016 → 2028`],["lineage.html","🧬","Lineage",`${LIN.length} capabilities traced release by release`],["trivia.html","🧠","Trivia",`${QUIZ2.length} questions across every release, plus the Graveyard`],["api.html","📡","API &amp; data","JSON endpoints, RSS and JSON Feed, sources"]]
  .map(([h,i,t,d])=>`<a href="${h}"><span class="ti">${i}</span><b>${t}</b><small>${d}</small><span class="go">Open →</span></a>`).join("");
 
 /* api & feeds */
 const API=BASE+"api/v1/";
 $("#feeds").innerHTML=[["📰","RSS 2.0","feed.xml","Releases, features, sunsets and burials"],["🧾","JSON Feed 1.1","feed.json","The same items, as JSON"],["🗂️","Full dataset","api/v1/almanac.json","Everything in one file"],["🧭","API index","api/v1/index.json","Discover every endpoint"]]
  .map(([i,t,p,d])=>`<a href="${p}" target="_blank"><span class="fi">${i}</span><span><b>${t}</b><small>${d}</small></span></a>`).join("");
-const EPS=[["index.json","List of endpoints, schema version and generation time"],["almanac.json","Everything: releases, features, graveyard, lineage and trivia"],["releases.json","All releases with GA date, build and support dates"],["releases/{version}.json",`One release with its features and graveyard events (${VERS.join(", ")}, 2016)`],["features.json",`All ${ALL.length} features, each with <code>version</code>, <code>category</code> and <code>status</code>`],["features/{id}.json",`One feature, e.g. <a href="api/v1/features/${ALL[0].id}.json" target="_blank">${ALL[0].id}</a>`],["graveyard.json",`${GY.length} deprecated and removed roles and features, each with its timeline`],["graveyard/events.json","Flat list: one row per (feature, version, event)"],["lineage.json","Capability evolution across releases"],["trivia.json","Quiz questions and fun facts"],["vnext.json",`2028 vNext preview builds (${PV.length}), with highlights, features first seen and tracked data changes`],["releases/vnext.json","Alias of releases/2028.json"],["vnext/snapshots/{file}","One raw 2028 data snapshot, e.g. "+(PVD.snapshots[0]?`<a href="api/v1/vnext/snapshots/${PVD.snapshots[0].file}" target="_blank">${PVD.snapshots[0].file}</a>`:"")]];
+const EPS=[["index.json","List of endpoints, schema version and generation time"],["almanac.json","Everything: releases, features, graveyard, lineage and trivia"],["releases.json","All releases with GA date, build and support dates"],["releases/{version}.json",`One release with its features and graveyard events (${VERS.join(", ")}, 2016)`],["features.json",`All ${ALL.length} features, each with <code>version</code>, <code>category</code> and <code>status</code>`],["features/{id}.json",`One feature, e.g. <a href="api/v1/features/${ALL[0].id}.json" target="_blank">${ALL[0].id}</a>`],["graveyard.json",`${GY.length} deprecated and removed roles and features, each with its timeline`],["graveyard/events.json","Flat list: one row per (feature, version, event)"],["lineage.json","Capability evolution across releases"],["support.json",`Support status, lifecycle dates and latest cumulative update for ${LC.length} releases, plus every lifecycle change seen`],["timeline.json",`${TLE.length} dated events: releases, support milestones, preview builds, features and Graveyard`],["trivia.json","Quiz questions and fun facts"],["vnext.json",`2028 vNext preview builds (${PV.length}), with highlights, features first seen and tracked data changes`],["releases/vnext.json","Alias of releases/2028.json"],["vnext/snapshots/{file}","One raw 2028 data snapshot, e.g. "+(PVD.snapshots[0]?`<a href="api/v1/vnext/snapshots/${PVD.snapshots[0].file}" target="_blank">${PVD.snapshots[0].file}</a>`:"")]];
 $("#apil").innerHTML=EPS.map(([p,d])=>`<tr><td>${p.includes("{")?"/api/v1/"+p:`<a href="api/v1/${p}" target="_blank">/api/v1/${p}</a>`}</td><td>${d}</td></tr>`).join("");
 $("#apiex").innerHTML=[
  ["PowerShell · what's removed in 2028?",`$gy = Invoke-RestMethod ${API}graveyard.json\n$gy.items | Where-Object { $_.timeline.'2028' -contains 'removed' } |\n  Select-Object name, category, replacement`],
@@ -235,10 +320,11 @@ $("#apiex").innerHTML=[
 /* search: / or Ctrl+K opens, ↑↓ moves, Enter opens, Esc closes. ? lists every shortcut */
 const strip=h=>String(h??"").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
 const SIDX=[
-  ...[["index.html","🏠","Home"],["features.html","✨","Features"],["vnext.html","🧪","vNext build log"],["graveyard.html","🪦","Sunset & Graveyard"],["lineage.html","🧬","Lineage"],["trivia.html","🧠","Trivia"],["api.html","📡","API & data"]].map(([u,i,t])=>({k:"Page",i,t,s:"",u})),
+  ...[["index.html","🏠","Home"],["features.html","✨","Features"],["vnext.html","🧪","vNext build log"],["timeline.html","🗓️","Timeline"],["support.html","🛟","Support & lifecycle"],["graveyard.html","🪦","Sunset & Graveyard"],["lineage.html","🧬","Lineage"],["trivia.html","🧠","Trivia"],["api.html","📡","API & data"]].map(([u,i,t])=>({k:"Page",i,t,s:"",u})),
   ...REL.filter(r=>!r.hidden).map(r=>({k:"Release",i:"📦",t:`Windows Server ${r.v}${r.v===2028?" vNext (preview)":""}`,s:strip(r.tag),x:strip(r.blurb+" "+(r.head||[]).join(" ")),u:`features.html#${r.v}`})),
   ...ALL.map(f=>({k:"Feature",i:f.ic||"✨",t:f.name,s:`${f.ver===2028?"2028 vNext":f.ver} · ${f.cat}`,x:strip(f.sum+" "+f.why+" "+f.ps.map(p=>p.t+" "+p.c).join(" ")),u:`features.html#f-${f.id}`})),
   ...GY.map(g=>({k:"Graveyard",i:Object.values(g.e).some(t=>t.includes("r"))?"🪦":"🌅",t:g.n,s:`${g.c} · ${Object.entries(g.e).map(([v,t])=>v+" "+t.split(",").map(x=>({d:"sunsetting",r:"removed",o:"off by default",f:"moved to FOD"})[x]).join(" & ")).join(", ")}`,x:strip(g.x+" "+g.rep),u:`graveyard.html#gy-${slug(g.n)}`})),
+  ...LC.map(l=>{const s=supState(l);return{k:"Support",i:SUPK[s.k][0],t:`${l.name} support`,s:`${s.label}${s.until?" · "+(s.k==="eos"?"ended ":"until ")+s.until:""}`,x:`lifecycle end of support eol mainstream extended esu ${l.latest_update||""} ${l.latest_build||""}`,u:`support.html#${lcId(l)}`}}),
   ...PV.map(p=>({k:"vNext build",i:"🧪",t:`Build ${p.b}`,s:`${p.d}${p.m?" · milestone":""}`,x:strip(p.h.join(" ")),u:`vnext.html#b${p.b}`})),
   ...LIN.map(r=>({k:"Lineage",i:"🧬",t:strip(r[0]),s:"",x:strip(r.slice(1).join(" ")),u:"lineage.html"})),
   ...DYK.map(([v,t])=>({k:"Did you know",i:"💡",t:strip(t).slice(0,90)+(strip(t).length>90?"…":""),s:v?String(v):"",x:strip(t),u:"index.html#did-you-know"})),
@@ -256,7 +342,7 @@ function sRender(){
 function sGo(e){if(!e)return;closeSearch();const [p,h]=e.u.split("#"),here=location.pathname.split("/").pop()||"index.html";if(p===here&&h){location.hash="";location.hash=h}else location.href=e.u}
 function openSearch(q){closeKeys();$("#search").classList.add("open");document.body.style.overflow="hidden";const i=$("#sq");if(q!=null)i.value=q;i.focus();i.select();sSel=0;sRender()}
 function closeSearch(){$("#search").classList.remove("open");if(!document.querySelector(".modal.open,#show.open"))document.body.style.overflow=""}
-const KEYS=[["/ or Ctrl+K","Search"],["↑ ↓","Move through results"],["Enter","Open result"],["Esc","Close search, dialog or slideshow"],["s","Start the slideshow"],["g then h / f / v / g / l / t / a","Go to Home, Features, vNext log, Graveyard, Lineage, Trivia, API"],["← → or Space","Previous or next slide"],["f","Fullscreen (in the slideshow)"],["?","Show these shortcuts"]];
+const KEYS=[["/ or Ctrl+K","Search"],["↑ ↓","Move through results"],["Enter","Open result"],["Esc","Close search, dialog or slideshow"],["s","Start the slideshow"],["g then h / f / v / m / s / g / l / t / a","Go to Home, Features, vNext log, Timeline, Support, Graveyard, Lineage, Trivia, API"],["← → or Space","Previous or next slide"],["f","Fullscreen (in the slideshow)"],["?","Show these shortcuts"]];
 function openKeys(){$("#keys").classList.add("open")}
 function closeKeys(){$("#keys").classList.remove("open")}
 document.body.insertAdjacentHTML("beforeend",`<div class="smodal" id="search" onclick="if(event.target===this)closeSearch()"><div class="sbox" role="dialog" aria-label="Search the Almanac"><div class="sin"><span>🔍</span><input id="sq" type="search" placeholder="Search features, graveyard, builds, PowerShell…" autocomplete="off" spellcheck="false"><kbd>Esc</kbd></div><div class="sres" id="sres"></div><div class="sft"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>?</kbd> shortcuts</span><span style="margin-left:auto">${SIDX.length} entries</span></div></div></div>
@@ -275,7 +361,7 @@ document.addEventListener("keydown",e=>{
   if($("#search").classList.contains("open"))return;
   if(e.key==="Escape"&&$("#keys").classList.contains("open")){closeKeys();return}
   if(typing||e.ctrlKey||e.metaKey||e.altKey||$("#show").classList.contains("open"))return;
-  if(gPend){gPend=0;const u={h:"index.html",f:"features.html",v:"vnext.html",g:"graveyard.html",l:"lineage.html",t:"trivia.html",a:"api.html"}[e.key.toLowerCase()];if(u){e.preventDefault();location.href=u}return}
+  if(gPend){gPend=0;const u={h:"index.html",f:"features.html",v:"vnext.html",m:"timeline.html",s:"support.html",g:"graveyard.html",l:"lineage.html",t:"trivia.html",a:"api.html"}[e.key.toLowerCase()];if(u){e.preventDefault();location.href=u}return}
   if(e.key==="/"){e.preventDefault();openSearch()}
   else if(e.key==="?"){e.preventDefault();openKeys()}
   else if(e.key==="g"){gPend=1;setTimeout(()=>gPend=0,1200)}
@@ -287,6 +373,7 @@ function deep(){
   const h=decodeURIComponent(location.hash.slice(1));
   if(VERS.includes(+h)&&document.getElementById("vtabs"))pickVer(h);
   else if(h.startsWith("f-")&&ALL.some(f=>f.id===h.slice(2)))openModal(h.slice(2));
+  else if(h.startsWith("ws-")){document.getElementById(h)?.scrollIntoView({block:"center"})}
   else if(h.startsWith("gy-")){const r=document.getElementById(h);if(r){r.classList.add("open");r.scrollIntoView({block:"center"})}}
 }
 addEventListener("hashchange",deep);deep();

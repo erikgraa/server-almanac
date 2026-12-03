@@ -26,7 +26,7 @@ const REL=[
   tag:"The hybrid & HCI release",
   blurb:"Windows Admin Center, Storage Spaces Direct at petabyte scale, Linux containers and OpenSSH made Windows Server feel modern and hybrid.",
   head:["🧭 Windows Admin Center","🔮 System Insights (local ML forecasting)","🚚 Storage Migration Service","🧱 Storage Spaces Direct: 4 PB per cluster","🪢 Cluster sets & cross-domain clusters","🔑 OpenSSH as a Feature on Demand","🐧 Linux shielded VMs & Linux containers","🧩 Server Core App Compatibility FOD"]},
- {v:2022,name:"Windows Server 2022",ga:"2021-08-18",build:"20348",ver:"21H2",ms:"2026-10-14",es:"2031-10-14",
+ {v:2022,name:"Windows Server 2022",ga:"2021-08-18",build:"20348",ver:"21H2",ms:"2026-10-13",es:"2031-10-14",
   tag:"The secured-core release",
   blurb:"Secured-core hardware, TLS 1.3, AES-256 SMB encryption, SMB over QUIC and Hotpatch for Azure Edition pushed security and hybrid further.",
   head:["🛡️ Secured-core server","🔒 TLS 1.3 on by default · DNS over HTTPS","🧊 SMB AES-256 encryption","🌐 SMB over QUIC (Azure Edition)","🩹 Hotpatch (Azure Edition)","🗜️ SMB compression","⚡ Storage bus cache","📦 33% smaller Server Core container image"]},

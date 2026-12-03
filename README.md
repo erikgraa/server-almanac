@@ -9,8 +9,10 @@
 | Page | |
 |---|---|
 | 🏠 **Home** | Release headlines, "Did you know?" facts and a slideshow |
-| 🧩 **Features** | Every feature by release, with its significance, the before/after and PowerShell to enable or disable it |
+| 🧩 **Features** | Every feature by release, with its significance, the before/after and PowerShell to enable or disable it. Shows the ✅ latest supported release |
 | 🧪 **vNext log** | Each 2028 preview build with highlights, the features it introduced and tracked data changes between builds |
+| 🗓️ **Timeline** | Releases, support milestones, preview builds, feature waves and removals in date order |
+| 🛟 **Support** | End-of-support countdowns, mainstream/extended/ESU dates, the latest update per release and a build checker |
 | 🪦 **Graveyard** | 🌅 Sunsetting (deprecated) and 🪦 removed roles and features on a timeline |
 | 🌳 **Lineage** | How features evolved across releases |
 | 🎲 **Trivia** | A quiz and fun facts |
@@ -22,7 +24,7 @@
 |---|---|
 | <kbd>/</kbd> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> | 🔍 Search everything |
 | <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd> <kbd>Esc</kbd> | Move through results, open one, close |
-| <kbd>g</kbd> then <kbd>h</kbd> <kbd>f</kbd> <kbd>v</kbd> <kbd>g</kbd> <kbd>l</kbd> <kbd>t</kbd> <kbd>a</kbd> | Go to Home, Features, vNext, Graveyard, Lineage, Trivia, API |
+| <kbd>g</kbd> then <kbd>h</kbd> <kbd>f</kbd> <kbd>v</kbd> <kbd>m</kbd> <kbd>s</kbd> <kbd>g</kbd> <kbd>l</kbd> <kbd>t</kbd> <kbd>a</kbd> | Go to Home, Features, vNext, Timeline, Support, Graveyard, Lineage, Trivia, API |
 | <kbd>s</kbd> | ▶️ Slideshow |
 | <kbd>?</kbd> | Show all shortcuts |
 
@@ -36,6 +38,7 @@ Everything is static JSON with no keys and CORS open.
 /api/v1/features.json       /api/v1/features/<id>.json
 /api/v1/graveyard.json      /api/v1/vnext.json
 /api/v1/releases.json       /api/v1/lineage.json
+/api/v1/support.json        /api/v1/timeline.json
 /feed.xml (RSS)             /feed.json (JSON Feed)
 /version.json
 ```
@@ -49,7 +52,7 @@ docker run -d -p 8080:8080 ghcr.io/erikgraa/server-almanac:stable
 | Tag | Meaning |
 |---|---|
 | `stable` | Latest tagged release (no pre-releases) |
-| `0.6.0`, `0.6` | A specific release |
+| `0.7.0`, `0.7` | A specific release |
 | `latest` | Latest commit on `main`, including new data |
 | `sha-abc1234` | An exact commit |
 
@@ -66,9 +69,10 @@ Every Monday the **Data update** workflow:
 1. 📡 reads the [Windows Server Insiders](https://techcommunity.microsoft.com/category/windows-server/blog/windowsserverinsiders) feed for new "Announcing … Preview Build" posts;
 2. 📘 checks the Microsoft Learn "What's new" and "Removed or deprecated features" pages for changes;
 3. 🤖 drafts highlights and proposed feature and Graveyard changes with **GitHub Models**, using the built-in `GITHUB_TOKEN` (no Copilot licence or extra secret needed);
-4. 🧾 opens a pull request for review. New builds are added to the log and marked 🤖 AI-drafted until you remove `"ai": true`. Proposals are listed in the PR body, not applied.
+4. 🛟 refreshes support dates from [Microsoft Lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/?terms=windows%20server) and latest updates from [release information](https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info). These are facts, so they're committed straight to `main`, logged in `history/lifecycle-log.json` and redeployed;
+5. 🧾 opens a pull request for review. New builds are added to the log and marked 🤖 AI-drafted until you remove `"ai": true`. Proposals are listed in the PR body, not applied.
 
-Merging to `main` deploys to GitHub Pages and publishes `:latest`. Each build stores a data snapshot in `history/vnext/`, so changes between previews are never lost.
+Merging to `main` deploys to GitHub Pages and publishes `:latest`. Pages also rebuilds daily so support states in the API stay current (the site itself works them out live). Each build stores a data snapshot in `history/vnext/`, so changes between previews are never lost.
 
 > 💡 Pull requests opened by `GITHUB_TOKEN` don't trigger CI. Close and reopen the PR, or run CI manually, if you want checks on it.
 
@@ -83,7 +87,7 @@ npm run update:dry     # check sources without writing
 
 Content lives in `src/data/`. `scripts/build.mjs` generates the pages, API and feeds, and `scripts/update.mjs` is the watcher.
 
-To release, bump `version` in `package.json`, move `[Unreleased]` in the changelog to the new version, then tag it with `git tag v0.7.0 && git push --tags`.
+To release, bump `version` in `package.json`, move `[Unreleased]` in the changelog to the new version, then tag it with `git tag v0.8.0 && git push --tags`.
 
 ## ⚠️ Disclaimer
 

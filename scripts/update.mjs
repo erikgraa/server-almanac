@@ -3,12 +3,15 @@
 //   - New builds are appended to src/data/vnext-builds.json (flagged ai:true until reviewed).
 //   - GitHub Models (GITHUB_TOKEN with models:read) drafts highlights and feature proposals.
 //     Without a token it falls back to the post's headings, so the pipeline never needs Copilot.
+//   - Support dates (Microsoft Lifecycle) and latest updates (release information) are facts, so they
+//     are applied straight to src/data/lifecycle.json and logged in history/lifecycle-log.json.
 //   - Everything it found is written to .update/pr-body.md for the pull request.
 // Usage: node scripts/update.mjs [--dry-run]
 import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
+import { refreshLifecycle, LC_FILE } from "./lib/lifecycle.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DRY = process.argv.includes("--dry-run");
@@ -24,6 +27,7 @@ const BUILDS = path.join(ROOT, "src/data/vnext-builds.json");
 const STATE = path.join(ROOT, "history/watch-state.json");
 const CHANGELOG = path.join(ROOT, "CHANGELOG.md");
 const OUTDIR = path.join(ROOT, ".update");
+const LCLOG = path.join(ROOT, "history/lifecycle-log.json");
 
 const readJson = (f, d) => fs.existsSync(f) ? JSON.parse(fs.readFileSync(f, "utf8")) : d;
 const ent = { amp: "&", lt: "<", gt: ">", quot: '"', "#39": "'", nbsp: " " };
@@ -132,10 +136,22 @@ for (const [key, url] of Object.entries(LEARN)) {
   } catch (e) { report.notes.push(`${key}: ${e.message}`); console.warn(e.message); }
 }
 
+/* ---------- support lifecycle (applied automatically) ---------- */
+let lifecycle = null;
+report.lifecycle = [];
+try {
+  const r = await refreshLifecycle(readJson(LC_FILE, { releases: [] }));
+  report.notes.push(...r.notes);
+  report.lifecycle = r.changes;
+  if (r.changes.length) lifecycle = r.lifecycle;
+  console.log(r.changes.length ? r.changes.map(c => `~ ${c.detail}`).join("\n") : "Lifecycle data unchanged.");
+} catch (e) { report.notes.push(`Lifecycle check failed: ${e.message}`); console.warn(e.message); }
+
 /* ---------- write ---------- */
 const changed = report.builds.length || report.learn.length;
 const md = [];
 md.push(`## 🔄 Automated data update`, ``, `Found by the weekly watcher on ${new Date().toISOString().slice(0, 10)}. ${TOKEN ? `Drafted with GitHub Models (\`${MODEL}\`).` : "No model token, so entries use the post's headings."} **Review before merging.** Entries marked \`ai: true\` show an "AI-drafted" badge on the site until you remove the flag.`, ``);
+if (report.lifecycle.length) md.push(`### 🛟 Support lifecycle (already applied)`, ``, `From [Microsoft Lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/?terms=windows%20server) and [Windows Server release information](https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info). These are facts, so they were committed straight to \`main\` and the site was redeployed.`, ``, ...report.lifecycle.map(c => `- ${c.detail}`), ``);
 for (const b of report.builds) {
   md.push(`### 🧪 Build ${b.b} · ${b.d}`, ``, `[${b.title}](${b.link})`, ``, ...b.h.map(h => `- ${h}`), ``);
   if (b.ai?.new_features?.length) md.push(`<details><summary>Proposed new features (${b.ai.new_features.length}), not applied</summary>`, ``, "```json", JSON.stringify(b.ai.new_features, null, 2), "```", `</details>`, ``);
@@ -153,6 +169,13 @@ md.push(`---`, `Proposals are not applied automatically. Edit \`src/data/*.js\` 
 if (!DRY) {
   fs.writeFileSync(BUILDS, JSON.stringify(builds, null, 2) + "\n");
   fs.writeFileSync(STATE, JSON.stringify(state, null, 2) + "\n");
+  if (lifecycle) {
+    fs.writeFileSync(LC_FILE, JSON.stringify(lifecycle, null, 2) + "\n");
+    const log = readJson(LCLOG, []);
+    log.push({ date: new Date().toISOString().slice(0, 10), changes: report.lifecycle });
+    fs.mkdirSync(path.dirname(LCLOG), { recursive: true });
+    fs.writeFileSync(LCLOG, JSON.stringify(log, null, 2) + "\n");
+  }
   if (changed && fs.existsSync(CHANGELOG)) {
     const lines = [...report.builds.map(b => `- 🧪 vNext preview build ${b.b} (${b.d}) added to the build log.`),
       ...report.learn.map(l => `- 📘 Microsoft Learn \`${l.key}\` changed; see the update PR for proposals.`)];
@@ -165,5 +188,6 @@ if (!DRY) {
 fs.mkdirSync(OUTDIR, { recursive: true });
 fs.writeFileSync(path.join(OUTDIR, "pr-body.md"), md.join("\n") + "\n");
 const title = [report.builds.length && `vNext build${report.builds.length > 1 ? "s" : ""} ${report.builds.map(b => b.b).join(", ")}`, report.learn.length && `Learn changes (${report.learn.map(l => l.key).join(", ")})`].filter(Boolean).join(" + ");
-if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed ? "true" : "false"}\ntitle=🔄 Data update: ${title || "no changes"}\n`);
-console.log(changed ? `Update ready: ${title}` : "Nothing new.");
+if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed ? "true" : "false"}\nlifecycle=${report.lifecycle.length ? "true" : "false"}\ntitle=🔄 Data update: ${title || "no changes"}\n`);
+console.log(changed ? `Update ready: ${title}` : "Nothing new for review.");
+if (report.lifecycle.length) console.log(`${report.lifecycle.length} lifecycle change(s) applied.`);

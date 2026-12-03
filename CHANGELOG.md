@@ -4,6 +4,22 @@ All notable changes to The Server Almanac. The format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-03
+
+### Added
+
+- 🛟 **Support** page: latest supported release, a countdown to the next end of support, a card per release (2008 to 2028) with mainstream, extended and ESU dates, a lifecycle Gantt chart, a build checker and a PowerShell snippet.
+- 🗓️ **Timeline** page: releases, support milestones, vNext preview builds, feature waves and Graveyard entries in date order, with filters and a Today marker.
+- ✅ Features page shows the latest supported release (currently Windows Server 2025) and each release's support status.
+- 🔌 `/api/v1/support.json` and `/api/v1/timeline.json`; passed support milestones appear in the RSS and JSON feeds.
+- 🔄 The weekly pipeline refreshes support dates from Microsoft Lifecycle and latest updates from release information, commits them to `main` directly, logs every change in `history/lifecycle-log.json` and redeploys. Windows Server 2028 dates appear automatically once Microsoft publishes them.
+- ⏰ Pages rebuilds daily so support states in the API stay current.
+- ⌨️ `g m` for Timeline and `g s` for Support. Search includes support status.
+
+### Fixed
+
+- Windows Server 2022 mainstream support end date is 13 Oct 2026.
+
 ## [0.6.0] - 2026-12-03
 
 First public release.
@@ -29,5 +45,6 @@ First public release.
 - 🔌 Static JSON API, RSS and JSON Feed.
 - 🧪 vNext build log with snapshots for each build and tracked changes between preview builds.
 
-[Unreleased]: https://github.com/erikgraa/server-almanac/compare/v0.6.0...HEAD
+[Unreleased]: https://github.com/erikgraa/server-almanac/compare/v0.7.0...HEAD
+[0.7.0]: https://github.com/erikgraa/server-almanac/compare/v0.6.0...v0.7.0
 [0.6.0]: https://github.com/erikgraa/server-almanac/releases/tag/v0.6.0
