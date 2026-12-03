@@ -4,6 +4,12 @@ All notable changes to The Server Almanac. The format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+## [0.9.1] - 2026-12-03
+
+### Changed
+
+- 📐 Tighter, less airy layout: the home hero sits right under the menu (the release-years badge is gone), with less padding on sections, cards, tiles and the footer.
+
 ## [0.9.0] - 2026-12-03
 
 ### Changed
@@ -67,7 +73,8 @@ First public release.
 - 🔌 Static JSON API, RSS and JSON Feed.
 - 🧪 vNext build log with snapshots for each build and tracked changes between preview builds.
 
-[Unreleased]: https://github.com/erikgraa/server-almanac/compare/v0.9.0...HEAD
+[Unreleased]: https://github.com/erikgraa/server-almanac/compare/v0.9.1...HEAD
+[0.9.1]: https://github.com/erikgraa/server-almanac/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/erikgraa/server-almanac/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/erikgraa/server-almanac/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/erikgraa/server-almanac/compare/v0.6.0...v0.7.0

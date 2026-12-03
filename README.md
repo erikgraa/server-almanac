@@ -55,7 +55,7 @@ docker run -d -p 8080:8080 ghcr.io/erikgraa/server-almanac:stable
 | Tag | Meaning |
 |---|---|
 | `stable` | Latest tagged release (no pre-releases) |
-| `0.9.0`, `0.9` | A specific release |
+| `0.9.1`, `0.9` | A specific release |
 | `latest` | Latest commit on `main`, including new data |
 | `sha-abc1234` | An exact commit |
 
