@@ -41,8 +41,7 @@ const prevName=v=>({2019:"Windows Server 2016",2022:"Windows Server 2019",2025:"
 
 /* stats */
 const nD=GY.filter(g=>Object.values(g.e).some(t=>t.includes("d"))).length, nR=GY.filter(g=>Object.values(g.e).some(t=>t.includes("r"))).length;
-$("#stats").innerHTML=[[4,"releases covered"],[ALL.length,"features explained"],[nD,"🌅 sunsetting (deprecated)"],[nR,"🪦 removed"],[GY.filter(g=>g.e[2028]&&g.e[2028].includes("r")).length,"removals in 2028"]]
- .map(([b,s])=>`<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+$("#feature-count").textContent=`${ALL.length} `;
 
 /* releases + gantt */
 $("#rel").innerHTML=REL.filter(r=>!r.hidden).map(r=>`<div class="vc-${r.v}" onclick="location.href='features.html#${r.v}'"><div class="yr">${r.v}</div><b>${r.tag}</b><dl>${lcOf(r.v)?`<dt>Status</dt><dd>${spill(supState(lcOf(r.v)))}${LS&&LS.v===r.v?` <span class="lsbadge">LATEST</span>`:""}</dd>`:""}<dt>GA</dt><dd>${r.ga}</dd><dt>Build</dt><dd>${r.build}${r.ver?` (${r.ver})`:""}</dd>${r.ms?`<dt>Mainstream</dt><dd>until ${r.ms}</dd><dt>Extended</dt><dd>until ${r.es}</dd>`:`<dt>Preview</dt><dd>expires ${r.pv}</dd>`}</dl><p>${r.blurb}</p>${r.v===2028?`<a class="tag" href="vnext.html" onclick="event.stopPropagation()" style="margin-top:8px;display:inline-block">🧪 ${PV.length} preview builds · build log →</a>`:""}</div>`).join("");
