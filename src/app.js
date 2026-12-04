@@ -21,6 +21,7 @@ const rel2=n=>{const a=Math.abs(n),s=a>=730?Math.round(a/365.25)+" years":a>=60?
 const vcl=l=>[2016,2019,2022,2025,2028].includes(l.v)?"vc-"+l.v:"vc-old";
 const spill=s=>`<span class="spill sp-${s.k}">${SUPK[s.k][0]} ${SUPK[s.k][1]}</span>`;
 const LS=latestSupported();
+if(LS)document.querySelector(`#active-directory .ad-table .vc-${LS.v} th`)?.insertAdjacentHTML("beforeend",' <span class="lsbadge" title="Latest supported release">LATEST</span>');
 const lcOf=v=>LC.find(l=>l.v===+v);
 
 function hl(code){
@@ -35,7 +36,9 @@ function hl(code){
   }).join("\n");
 }
 let CODES=[];
-function codeBlock(p){const id=CODES.push(p.c)-1;return `<div class="code"><div class="hd"><span>${p.t} &nbsp;<span class="ver ${p.v?"y":"n"}">${p.v?"VERIFIED":"UNVERIFIED"}</span></span><button class="copy" onclick="cp(this,${id})">Copy</button></div><pre>${hl(p.c)}</pre></div>`}
+function codeBlock(p){const id=CODES.push(p.c)-1;const badge=p.v==null?"":` &nbsp;<span class="ver ${p.v?"y":"n"}">${p.v?"VERIFIED":"UNVERIFIED"}</span>`;return `<div class="code"><div class="hd"><span>${p.t}${badge}</span><button class="copy" onclick="cp(this,${id})">Copy</button></div><pre>${hl(p.c)}</pre></div>`}
+const forestCommands=document.querySelector("#forest-check pre");
+if(forestCommands)forestCommands.outerHTML=codeBlock({t:"PowerShell · ActiveDirectory module",c:forestCommands.textContent});
 function cp(b,i){navigator.clipboard.writeText(CODES[i]).then(()=>{b.textContent="Copied ✓";b.classList.add("done");setTimeout(()=>{b.textContent="Copy";b.classList.remove("done")},1500)})}
 const tag=f=>`<span class="vtag vc-${f.ver}">${VL(f.ver)}</span><span class="tag ${STATUS[f.status][1]}">${STATUS[f.status][0]}</span><span class="tag">${f.cat}</span>${f.build&&f.build!=="n/a"?(f.ver===2028&&/\d{5}/.test(f.build)?`<a class="tag" href="vnext.html#b${f.build.match(/\d{5}/)[0]}" onclick="event.stopPropagation()" title="Open in the vNext build log">Build ${f.build}</a>`:`<span class="tag">Build ${f.build}</span>`):""}`;
 const prevName=v=>({2019:"Windows Server 2016",2022:"Windows Server 2019",2025:"Windows Server 2022",2028:"Windows Server 2025"})[v];
@@ -54,15 +57,19 @@ if(LS)$("#lsb").innerHTML=`<span>✅</span><span style="color:var(--tx)">Latest 
 $("#vtabs").innerHTML=`<button class="vtab${curV==="all"?" on":""}" data-v="all">All releases</button>`+VERS.map(v=>`<button class="vtab vc-${v}${curV===String(v)?" on":""}" data-v="${v}">${VL(v)}<small>${ALL.filter(f=>f.ver===v).length}</small>${LS&&LS.v===v?`<em class="lsbadge" title="Latest supported release">LATEST</em>`:""}</button>`).join("");
 const supLine=v=>{const l=lcOf(v);if(!l)return "";const s=supState(l);return `<span class="sup"><a href="support.html#${lcId(l)}" onclick="event.stopPropagation()" title="${s.label}">${spill(s)} ${s.k==="preview"?"not for production":s.k==="eos"?"ended "+fmtD(s.until):"until "+fmtD(s.until)}</a></span>`};
 $("#vtabs").addEventListener("click",e=>{const b=e.target.closest(".vtab");if(b)pickVer(b.dataset.v)});
-function pickVer(v){curV=String(v);cur="All";document.querySelectorAll(".vtab").forEach(b=>b.classList.toggle("on",b.dataset.v===curV));renderFilters();renderGrid()}
+function pickVer(v){curV=String(v);document.querySelectorAll(".vtab").forEach(b=>b.classList.toggle("on",b.dataset.v===curV));renderFilters();renderGrid()}
 function renderFilters(){
   const pool=ALL.filter(f=>curV==="all"||f.ver==curV);
-  $("#filters").innerHTML=["All",...new Set(pool.map(f=>f.cat))].map(c=>`<button class="chip ${c===cur?"on":""}" data-c="${c}">${c}</button>`).join("")+`<input class="search" placeholder="Search features…" oninput="q=this.value;renderGrid()">`;
+  const categories=["All",...[...new Set(pool.map(f=>f.cat))].sort((a,b)=>a.localeCompare(b,"en"))];
+  const words=searchWords(q);
+  if(cur!=="All"&&!pool.some(f=>f.cat===cur&&(!words.length||searchScore(featureIndex.get(f),words))))cur="All";
+  $("#filters").innerHTML=categories.map(c=>`<button class="chip ${c===cur?"on":""}" aria-pressed="${c===cur}" data-c="${c}">${c}</button>`).join("")+`<input class="search" placeholder="Search features…" oninput="q=this.value;renderGrid()">`;
   const input=document.querySelector("#filters input");if(input)input.value=q;
 }
-$("#filters").addEventListener("click",e=>{if(!e.target.dataset.c)return;cur=e.target.dataset.c;document.querySelectorAll("#filters .chip").forEach(c=>c.classList.toggle("on",c.dataset.c===cur));renderGrid()});
+$("#filters").addEventListener("click",e=>{if(!e.target.dataset.c)return;cur=e.target.dataset.c;document.querySelectorAll("#filters .chip").forEach(c=>{const active=c.dataset.c===cur;c.classList.toggle("on",active);c.setAttribute("aria-pressed",String(active))});renderGrid()});
 function renderGrid(){
   const vs=curV==="all"?[...VERS].reverse():[+curV];
+  const words=searchWords(q);
   const out=vs.map(v=>{
     let list=ALL.filter(f=>f.ver===v&&(cur==="All"||f.cat===cur));
     if(words.length)list=list.map(f=>[searchScore(featureIndex.get(f),words),f]).filter(([n])=>n).sort((a,b)=>b[0]-a[0]).map(([,f])=>f);
@@ -87,7 +94,6 @@ function detail(f,inSlide){
 }
 function openModal(id){const f=ALL.find(x=>x.id===id);$("#mbox").innerHTML=`<button class="x" onclick="closeModal()">✕</button>`+detail(f);$("#modal").classList.add("open");document.body.style.overflow="hidden"}
 function closeModal(){$("#modal").classList.remove("open");document.body.style.overflow=""}
-  const words=searchWords(q);
 
 /* lineage */
 $("#lin").innerHTML=LIN.map(([name,...cells])=>`<tr><th scope="row">${name}</th>${cells.map((c,i)=>{
@@ -137,7 +143,7 @@ renderGY();
 /* quiz */
 let qi=0,score=0;
 function renderQ(){
-  if(qi>=QUIZ2.length){$("#qz").innerHTML=`<div class="result"><b>${score}/${QUIZ2.length}</b><p class="sub" style="margin:8px auto">${score>=12?"Almanac archivist. 🏆":score>=8?"Seasoned sysadmin. 💪":"Time for a re-read. 📖"}</p><button class="btn" onclick="qi=0;score=0;renderQ()">Play again</button></div>`;return}
+  if(qi>=QUIZ2.length){const accuracy=score/QUIZ2.length;$("#qz").innerHTML=`<div class="result"><b>${score}/${QUIZ2.length}</b><p class="sub" style="margin:8px auto">${accuracy>=12/14?"Almanac archivist. 🏆":accuracy>=8/14?"Seasoned sysadmin. 💪":"Time for a re-read. 📖"}</p><button class="btn" onclick="qi=0;score=0;renderQ()">Play again</button></div>`;return}
   const [qq,o,a,ex]=QUIZ2[qi];
   $("#qz").innerHTML=`<div class="qbar"><i style="width:${qi/QUIZ2.length*100}%"></i></div><div class="qmeta"><span>Question ${qi+1} of ${QUIZ2.length}</span><span>Score ${score}</span></div><p class="qq">${qq}</p><div class="opts">${o.map((t,i)=>`<button class="opt" data-i="${i}">${t}</button>`).join("")}</div><div class="expl" id="ex">${ex}</div><div class="qnav"><button class="btn" id="qn" style="display:none" onclick="qi++;renderQ()">Next →</button></div>`;
   document.querySelectorAll("#qz .opt").forEach(b=>b.onclick=()=>{
@@ -161,6 +167,7 @@ function renderDYK(){
 function dkShuffle(){const n=dkList().length;if(n<2)return;let r;do r=Math.floor(Math.random()*n);while(r===dkI);dkI=r;renderDYK()}
 function dkToggle(){const x=$("#did-you-know");x.classList.toggle("all");$("#dyktg").textContent=x.classList.contains("all")?"Hide the list ↑":`📚 Show all ${DYK.length} facts`}
 $("#dyktg").textContent=`📚 Show all ${DYK.length} facts`;
+if(document.getElementById("quiz"))dkToggle();
 $("#dykf").innerHTML=[["all","All"],...VERS.map(v=>[String(v),VL(v)]),["0","General"],["data","📊 From the data"]].map(([k,l])=>`<button class="chip ${k==="all"?"on":""}" data-k="${k}">${l}</button>`).join("");
 $("#dykf").addEventListener("click",e=>{if(!e.target.dataset.k)return;dkF=e.target.dataset.k;dkI=0;document.querySelectorAll("#dykf .chip").forEach(c=>c.classList.toggle("on",c.dataset.k===dkF));renderDYK()});
 $("#dyk").addEventListener("click",e=>{const c=e.target.closest("[data-i]");if(!c)return;dkI=+c.dataset.i;renderDYK();$("#dykhero").scrollIntoView({behavior:"smooth",block:"center"})});
@@ -179,6 +186,17 @@ renderDYK();
   $("#pvstats").innerHTML=[[PV.length,"preview builds"],[Math.round(gaps.reduce((a,b)=>a+b,0)/gaps.length)+" days","average gap between builds"],[PV[0].b+"–"+PV.at(-1).b,"first → latest build"],[PVD.snapshots.length,"data snapshots"],[nT,"tracked data changes"]].map(([b,s])=>`<div><b>${b}</b><span>${s}</span></div>`).join("");
   $("#pvstrip").innerHTML=PV.map(p=>`<a href="#b${p.b}" class="${p.m?"m":""}" title="${p.m?"Milestone build":"Preview build"}"><b>${p.b}</b>${fmt(p.d).replace(/ \d{4}$/,"")}<br>${p.d.slice(0,4)}</a>`).join("");
   const T={added:["add","Added"],changed:["chg","Changed"],removed:["del","Removed"]};
+  function snapshotRows(changes){
+    const rows=[],features=new Map();
+    const labels={name:"name",category:"category",build:"first build",summary:"summary",now:"release details",notes:"caveats"};
+    for(const c of changes){
+      if(c.kind!=="powershell"&&(c.kind!=="feature"||c.type!=="changed")){rows.push(c);continue}
+      let row=features.get(c.id);
+      if(!row){row={type:"changed",name:c.name,fields:new Set()};features.set(c.id,row);rows.push(row)}
+      row.fields.add(c.kind==="powershell"?"PowerShell commands":c.field==="status"?`status: ${STATUS[c.from]?.[0]||c.from} → ${STATUS[c.to]?.[0]||c.to}`:labels[c.field]||c.field);
+    }
+    return rows.map(r=>`<li><span class="dl ${T[r.type][0]}">${T[r.type][1]}</span>${r.fields?`<b>${esc(r.name)}</b>: ${esc([...r.fields].join(", "))}`:r.detail}</li>`).join("")||"<li>No differences.</li>";
+  }
   $("#pvlog").innerHTML=[...PV].reverse().map(p=>{
     const i=PV.indexOf(p),gap=i?dd(PV[i-1].d,p.d):null;
     const fs=F28.filter(f=>fb(f)===String(p.b));
@@ -186,7 +204,7 @@ renderDYK();
     return `<article class="pvb2${p.m?" m":""}" id="b${p.b}"><div class="ph"><h3>Build ${p.b}</h3><span class="d">${fmt(p.d)}${gap!=null?` · ${gap} days after ${PV[i-1].b}`:" · first public preview"}</span>${p.m?`<span class="tag" style="color:var(--v2028)">★ Milestone</span>`:""}<span class="tag">Branded ${p.br||"Windows Server 2025"}</span>${p.ai?`<span class="tag" title="Drafted automatically from the announcement with GitHub Models; pending human review">🤖 AI-drafted</span>`:""}${i===PV.length-1?`<span class="vtag vc-2028">Latest</span>`:""}</div>
 ${p.h.length?`<ul class="hl">${p.h.map(h=>`<li>${h}</li>`).join("")}</ul>`:`<p class="hl" style="color:var(--mut)">No headline changes recorded for this build.</p>`}
 ${fs.length?`<h4>Features first seen</h4><div class="pvch">${fs.map(f=>`<a class="tag" href="features.html#f-${f.id}" title="${/≤/.test(f.build)?"Present by this build":"First appeared in this build"}">${f.ic||""} ${f.name}${/≤/.test(f.build)?" (≤)":""}</a>`).join("")}</div>`:""}
-${tr.map(d=>`<h4>Tracked data changes since snapshot ${d.from_snapshot.replace(".json","")}</h4><ul>${d.changes.length?d.changes.map(c=>`<li><span class="dl ${T[c.type][0]}">${T[c.type][1]}</span>${c.detail}</li>`).join(""):"<li>No differences.</li>"}</ul>`).join("")}
+${tr.map(d=>`<h4>Tracked data changes since snapshot ${d.from_snapshot.replace(".json","")}</h4><ul>${snapshotRows(d.changes)}</ul>`).join("")}
 ${p.src.length?`<div class="src">Sources: ${p.src.filter(k=>su(k)).map(k=>`<a href="${su(k)}" target="_blank" rel="noopener" title="${su(k)}">${decodeURIComponent(su(k).replace(/[?#].*$/,"").replace(/\/$/,"").split("/").filter(s=>!/^(\d+|ba-p|bc-p|m-p)$/.test(s)).pop()).replace(/[-_]+/g," ").replace(/\.\w+$/,"").slice(0,60)}</a>`).join(" · ")}</div>`:""}</article>`;
   }).join("");
   $("#pvsnap").innerHTML=PVD.snapshots.map(s=>`<a class="tag" href="api/v1/vnext/snapshots/${s.file}" target="_blank">🗄️ ${s.file.replace(".json","")} · ${s.captured.slice(0,10)} · ${s.features} features, ${s.graveyard} graveyard</a>`).join("")+`<span class="tag" style="opacity:.7">Snapshot tracking started at build ${PVD.snapshots[0]?.build||PV.at(-1).b}. Earlier builds are reconstructed from release notes.</span>`;
@@ -231,6 +249,14 @@ document.addEventListener("keydown",e=>{
     else if(e.key==="Escape")closeShow();
     else if(e.key.toLowerCase()==="f")toggleFS();
   }else if(e.key==="Escape")closeModal();
+  else if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+    if(e.defaultPrevented||e.repeat||e.isComposing||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||
+      e.target.isContentEditable||e.target.closest?.("input,textarea,select,[role=slider],[role=tablist]")||
+      document.querySelector(".modal.open,.smodal.open"))return;
+    const here=document.querySelector('.pnav a[aria-current="page"]');
+    const dest=e.key==="ArrowLeft"?here?.previousElementSibling:here?.nextElementSibling;
+    if(dest){e.preventDefault();dest.click()}
+  }
 });
 let tx=0;$("#show").addEventListener("touchstart",e=>tx=e.touches[0].clientX);$("#show").addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(d<0?1:-1)});
 /* support page */
@@ -311,6 +337,7 @@ renderTL();
 /* home tiles */
 $("#tiles").innerHTML=[["features.html","✨","Features",`${ALL.length} features across ${VERS.length} releases, each with before and after, caveats and PowerShell`],["vnext.html","🧪","vNext log",`${PV.length} Windows Server 2028 preview builds, with what changed in each`],["timeline.html","🗓️","Timeline",`${TLE.length} releases, support milestones, builds and removals in date order`],["support.html","🛟","Support",`${LS?LS.name+" is the latest supported release. ":""}End-of-support dates and latest updates for ${LC.filter(l=>l.published).length} releases`],["graveyard.html",SUN(30)+RIP(30),"Sunset &amp; Graveyard",`${GY.length} roles and features that were deprecated or removed, 2016 → 2028`],["lineage.html","🧬","Lineage",`${LIN.length} capabilities traced release by release`],["trivia.html","🧠","Trivia",`${QUIZ2.length} questions across every release, plus the Graveyard`],["api.html","📡","API &amp; data","JSON endpoints, RSS and JSON Feed, sources"]]
  .map(([h,i,t,d])=>`<a href="${h}"><span class="ti">${i}</span><b>${t}</b><small>${d}</small><span class="go">Open →</span></a>`).join("");
+$("#tiles").insertAdjacentHTML("beforeend",'<a href="active-directory.html"><span class="ti">🌐</span><b>Active Directory</b><small>Schema versions, domain and forest functional levels, and what they enable</small><span class="go">Open →</span></a>');
 
 /* api & feeds */
 const API=BASE+"api/v1/";
@@ -327,6 +354,7 @@ $("#apiex").innerHTML=[
 
 /* search: / or Ctrl+K opens, ↑↓ moves, Enter opens, Esc closes. ? lists every shortcut */
 const SIDX=[
+  {k:"Page",i:"🌐",t:"Active Directory",s:"Schema versions and functional levels",x:"AD DS objectVersion domain forest PAM 32 KB pages",u:"active-directory.html"},
   ...[["index.html","🏠","Home"],["features.html","✨","Features"],["vnext.html","🧪","vNext build log"],["timeline.html","🗓️","Timeline"],["support.html","🛟","Support & lifecycle"],["graveyard.html","🪦","Sunset & Graveyard"],["lineage.html","🧬","Lineage"],["trivia.html","🧠","Trivia"],["api.html","📡","API & data"]].map(([u,i,t])=>({k:"Page",i,t,s:"",u})),
   ...REL.filter(r=>!r.hidden).map(r=>({k:"Release",i:"📦",t:`Windows Server ${r.v}${r.v===2028?" vNext (preview)":""}`,s:strip(r.tag),x:strip(r.blurb+" "+(r.head||[]).join(" ")),u:`features.html#${r.v}`})),
   ...GY.map(g=>({k:"Graveyard",i:Object.values(g.e).some(t=>t.includes("r"))?"🪦":"🌅",t:g.n,s:`${g.c} · ${Object.entries(g.e).map(([v,t])=>v+" "+t.split(",").map(x=>({d:"sunsetting",r:"removed",o:"off by default",f:"moved to FOD"})[x]).join(" & ")).join(", ")}`,x:strip(g.x+" "+g.rep),aliases:g.aliases,u:`graveyard.html#gy-${slug(g.n)}`})),
@@ -347,7 +375,7 @@ function sRender(){
 function sGo(e){if(!e)return;closeSearch();const [p,h]=e.u.split("#"),here=location.pathname.split("/").pop()||"index.html";if(p===here&&h){location.hash="";location.hash=h}else location.href=e.u}
 function openSearch(q){closeKeys();$("#search").classList.add("open");document.body.style.overflow="hidden";const i=$("#sq");if(q!=null)i.value=q;i.focus();i.select();sSel=0;sRender()}
 function closeSearch(){$("#search").classList.remove("open");if(!document.querySelector(".modal.open,#show.open"))document.body.style.overflow=""}
-const KEYS=[["/ or Ctrl+K","Search"],["↑ ↓","Move through results"],["Enter","Open result"],["Esc","Close search, dialog or slideshow"],["s","Start the slideshow"],["g then h / f / v / m / s / g / l / t / a","Go to Home, Features, vNext log, Timeline, Support, Graveyard, Lineage, Trivia, API"],["← → or Space","Previous or next slide"],["f","Fullscreen (in the slideshow)"],["t","Switch light or dark theme"],["?","Show these shortcuts"]];
+const KEYS=[["/ or Ctrl+K","Search"],["↑ ↓","Move through results"],["Enter","Open result"],["Esc","Close search, dialog or slideshow"],["← →","Previous or next page (slide in slideshow)"],["s","Start the slideshow"],["g then h / f / v / m / s / g / l / t / a","Go to Home, Features, vNext log, Timeline, Support, Graveyard, Lineage, Trivia, API"],["Space","Next slide"],["f","Fullscreen (in the slideshow)"],["t","Switch light or dark theme"],["?","Show these shortcuts"]];
 function setTheme(t,save){document.documentElement.dataset.theme=t;if(save)try{localStorage.setItem("almanac-theme",t)}catch(e){}}
 function toggleTheme(){setTheme(document.documentElement.dataset.theme==="light"?"dark":"light",1)}
 try{matchMedia("(prefers-color-scheme: light)").addEventListener("change",e=>{if(!localStorage.getItem("almanac-theme"))setTheme(e.matches?"light":"dark")})}catch(e){}
@@ -380,7 +408,6 @@ document.addEventListener("keydown",e=>{
 /* deep links: #f-<feature id> opens a feature, #gy-<slug> opens a graveyard row */
 function deep(){
   const h=decodeURIComponent(location.hash.slice(1));
-  if((h==="did-you-know"||h==="didyouknow")&&document.getElementById("quiz")){location.replace("index.html#did-you-know");return}
   if((VERS.includes(+h)||h==="all")&&document.getElementById("vtabs"))pickVer(h);
   else if(h.startsWith("f-")&&ALL.some(f=>f.id===h.slice(2)))openModal(h.slice(2));
   else if(h.startsWith("ws-")){if(!document.getElementById(h)&&document.getElementById("vtabs"))pickVer("all");document.getElementById(h)?.scrollIntoView({block:"center"})}

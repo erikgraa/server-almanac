@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const OUT = path.join(ROOT, "src", "og");
 export const CARDS = [
+  ["active-directory", "🌐", "Active Directory", "Compare schema versions, domain and forest functional levels, and the features those levels enable."],
   ["index", "📚", "The Server Almanac", "Every Windows Server release: what's new, why it matters, PowerShell, and what was deprecated or removed."],
   ["features", "🧩", "What's new, release by release", "Every feature with its significance, before and after, and PowerShell to enable or disable it."],
   ["vnext", "🧪", "vNext build log", "Every Windows Server 2028 preview build, and what changed between them."],

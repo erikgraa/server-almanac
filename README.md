@@ -4,6 +4,11 @@
 
 🌐 **[almanac.graa.dev](https://almanac.graa.dev)** · 🐳 [`ghcr.io/erikgraa/server-almanac`](https://github.com/erikgraa/server-almanac/pkgs/container/server-almanac) · 📝 [Changelog](CHANGELOG.md)
 
+<a href="https://almanac.graa.dev/"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/home-dark.webp">
+  <img src="docs/screenshots/home-light.webp" alt="Almanac home with a Windows Server fact and four release cards, from 2019 to the 2028 preview.">
+</picture></a>
+
 ## ✨ What's inside
 
 | Page | |
@@ -13,12 +18,23 @@
 | 🧪 **vNext log** | Each 2028 preview build with highlights, the features it introduced and tracked data changes between builds |
 | 🗓️ **Timeline** | Releases, support milestones, preview builds, feature waves and removals in date order |
 | 🛟 **Support** | End-of-support countdowns, mainstream/extended/ESU dates, the latest update per release and a build checker |
+| 🌐 **Active Directory** | Compare schema versions, domain and forest functional levels, and the features those levels enable |
 | 🪦 **Graveyard** | Filter by status or release to see each item's milestones and replacement, then expand the row for migration guidance |
 | 🌳 **Lineage** | Compare capabilities release by release, with introductions, updates and removals labelled |
-| 🎲 **Trivia** | A Windows Server quiz |
+| 🎲 **Trivia** | A Windows Server quiz and the full, filterable collection of “Did you know?” facts |
 | 🔌 **API** | Static JSON, RSS and JSON Feed |
 
 🌗 Light and dark themes follow your system setting. Use the nav toggle or <kbd>t</kbd> to switch. Every page also has its own link preview image.
+
+<details>
+<summary>See Sunset &amp; Graveyard: release milestones and migration guidance</summary>
+
+<a href="https://almanac.graa.dev/graveyard.html"><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/sunset-dark.webp">
+  <img src="docs/screenshots/sunset-light.webp" alt="Sunset and Graveyard filtered to the 2028 preview, with status filters, release milestones and replacements.">
+</picture></a>
+
+</details>
 
 ## ⌨️ Keyboard shortcuts
 
@@ -55,7 +71,7 @@ docker run -d -p 8080:8080 ghcr.io/erikgraa/server-almanac:stable
 | Tag | Meaning |
 |---|---|
 | `stable` | Latest tagged release (no pre-releases) |
-| `0.9.2`, `0.9` | A specific release |
+| `0.9.3`, `0.9` | A specific release |
 | `latest` | Latest commit on `main`, including new data |
 | `sha-abc1234` | An exact commit |
 
