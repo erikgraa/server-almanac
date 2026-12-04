@@ -2,6 +2,7 @@ const su=k=>/^https?:/.test(k)?k:S[k];
 
 F28.forEach(f=>{f.ver=2028;f.prev=f.v25;f.now=f.v28});
 const ALL=[...FX,...F28];
+const featureIndex=new Map(ALL.map(f=>[f,featureSearchEntry(f)]));
 const VERS=[2019,2022,2025,2028];
 const R=v=>REL.find(r=>r.v===v);
 /* 2028 is both "vNext" and "preview" until GA */
@@ -56,13 +57,15 @@ $("#vtabs").addEventListener("click",e=>{const b=e.target.closest(".vtab");if(b)
 function pickVer(v){curV=String(v);cur="All";document.querySelectorAll(".vtab").forEach(b=>b.classList.toggle("on",b.dataset.v===curV));renderFilters();renderGrid()}
 function renderFilters(){
   const pool=ALL.filter(f=>curV==="all"||f.ver==curV);
-  $("#filters").innerHTML=["All",...new Set(pool.map(f=>f.cat))].map(c=>`<button class="chip ${c===cur?"on":""}" data-c="${c}">${c}</button>`).join("")+`<input class="search" placeholder="Search features…" value="${q}" oninput="q=this.value.toLowerCase();renderGrid()">`;
+  $("#filters").innerHTML=["All",...new Set(pool.map(f=>f.cat))].map(c=>`<button class="chip ${c===cur?"on":""}" data-c="${c}">${c}</button>`).join("")+`<input class="search" placeholder="Search features…" oninput="q=this.value;renderGrid()">`;
+  const input=document.querySelector("#filters input");if(input)input.value=q;
 }
 $("#filters").addEventListener("click",e=>{if(!e.target.dataset.c)return;cur=e.target.dataset.c;document.querySelectorAll("#filters .chip").forEach(c=>c.classList.toggle("on",c.dataset.c===cur));renderGrid()});
 function renderGrid(){
   const vs=curV==="all"?[...VERS].reverse():[+curV];
   const out=vs.map(v=>{
-    const list=ALL.filter(f=>f.ver===v&&(cur==="All"||f.cat===cur)&&(!q||(f.name+f.sum+f.cat).toLowerCase().includes(q)));
+    let list=ALL.filter(f=>f.ver===v&&(cur==="All"||f.cat===cur));
+    if(words.length)list=list.map(f=>[searchScore(featureIndex.get(f),words),f]).filter(([n])=>n).sort((a,b)=>b[0]-a[0]).map(([,f])=>f);
     if(!list.length)return "";
     const r=R(v);
     return `<div class="vgroup vc-${v}"><h3>Windows Server ${VL(v)}</h3><span>${r.tag} · ${list.length} feature${list.length>1?"s":""}</span>${supLine(v)}</div><div class="grid">`+
@@ -84,6 +87,7 @@ function detail(f,inSlide){
 }
 function openModal(id){const f=ALL.find(x=>x.id===id);$("#mbox").innerHTML=`<button class="x" onclick="closeModal()">✕</button>`+detail(f);$("#modal").classList.add("open");document.body.style.overflow="hidden"}
 function closeModal(){$("#modal").classList.remove("open");document.body.style.overflow=""}
+  const words=searchWords(q);
 
 /* lineage */
 $("#lin").innerHTML=LIN.map(([name,...cells])=>`<tr><th scope="row">${name}</th>${cells.map((c,i)=>{
@@ -322,22 +326,19 @@ $("#apiex").innerHTML=[
 ].map(([t,c])=>codeBlock({t,c,v:1}).replace(/<span class="ver y">VERIFIED<\/span>/,"")).join("");
 
 /* search: / or Ctrl+K opens, ↑↓ moves, Enter opens, Esc closes. ? lists every shortcut */
-const strip=h=>String(h??"").replace(/<[^>]+>/g," ").replace(/&nbsp;/g," ").replace(/&amp;/g,"&").replace(/\s+/g," ").trim();
 const SIDX=[
   ...[["index.html","🏠","Home"],["features.html","✨","Features"],["vnext.html","🧪","vNext build log"],["timeline.html","🗓️","Timeline"],["support.html","🛟","Support & lifecycle"],["graveyard.html","🪦","Sunset & Graveyard"],["lineage.html","🧬","Lineage"],["trivia.html","🧠","Trivia"],["api.html","📡","API & data"]].map(([u,i,t])=>({k:"Page",i,t,s:"",u})),
   ...REL.filter(r=>!r.hidden).map(r=>({k:"Release",i:"📦",t:`Windows Server ${r.v}${r.v===2028?" vNext (preview)":""}`,s:strip(r.tag),x:strip(r.blurb+" "+(r.head||[]).join(" ")),u:`features.html#${r.v}`})),
-  ...ALL.map(f=>({k:"Feature",i:f.ic||"✨",t:f.name,s:`${f.ver===2028?"2028 vNext":f.ver} · ${f.cat}`,x:strip(f.sum+" "+f.why+" "+f.ps.map(p=>p.t+" "+p.c).join(" ")),u:`features.html#f-${f.id}`})),
-  ...GY.map(g=>({k:"Graveyard",i:Object.values(g.e).some(t=>t.includes("r"))?"🪦":"🌅",t:g.n,s:`${g.c} · ${Object.entries(g.e).map(([v,t])=>v+" "+t.split(",").map(x=>({d:"sunsetting",r:"removed",o:"off by default",f:"moved to FOD"})[x]).join(" & ")).join(", ")}`,x:strip(g.x+" "+g.rep),u:`graveyard.html#gy-${slug(g.n)}`})),
+  ...GY.map(g=>({k:"Graveyard",i:Object.values(g.e).some(t=>t.includes("r"))?"🪦":"🌅",t:g.n,s:`${g.c} · ${Object.entries(g.e).map(([v,t])=>v+" "+t.split(",").map(x=>({d:"sunsetting",r:"removed",o:"off by default",f:"moved to FOD"})[x]).join(" & ")).join(", ")}`,x:strip(g.x+" "+g.rep),aliases:g.aliases,u:`graveyard.html#gy-${slug(g.n)}`})),
   ...LC.map(l=>{const s=supState(l);return{k:"Support",i:SUPK[s.k][0],t:`${l.name} support`,s:`${s.label}${s.until?" · "+(s.k==="eos"?"ended ":"until ")+s.until:""}`,x:`lifecycle end of support eol mainstream extended esu ${l.latest_update||""} ${l.latest_build||""}`,u:`support.html#${lcId(l)}`}}),
   ...PV.map(p=>({k:"vNext build",i:"🧪",t:`Build ${p.b}`,s:`${p.d}${p.m?" · milestone":""}`,x:strip(p.h.join(" ")),u:`vnext.html#b${p.b}`})),
   ...LIN.map(r=>({k:"Lineage",i:"🧬",t:strip(r[0]),s:"",x:strip(r.slice(1).join(" ")),u:"lineage.html"})),
   ...DYK.map(([v,t])=>({k:"Did you know",i:"💡",t:strip(t).slice(0,90)+(strip(t).length>90?"…":""),s:v?String(v):"",x:strip(t),u:"index.html#did-you-know"})),
-].map(e=>({...e,h:(e.t+" "+e.s+" "+e.k).toLowerCase(),b:(e.x||"").toLowerCase()}));
+].map(indexSearch).concat([...featureIndex.values()]);
 let sRes=[],sSel=0;
-function sScore(e,ws){let n=0;for(const w of ws){const a=e.h.indexOf(w);if(a>=0)n+=a===0||e.t.toLowerCase().startsWith(w)?10:6;else if(e.b.includes(w))n+=1;else return 0}return n+(e.k==="Page"?2:e.k==="Feature"?1:0)}
 function sRender(){
-  const q=$("#sq").value.trim().toLowerCase(),ws=q.split(/\s+/).filter(Boolean);
-  sRes=ws.length?SIDX.map(e=>[sScore(e,ws),e]).filter(([n])=>n).sort((a,b)=>b[0]-a[0]).slice(0,40).map(x=>x[1]):SIDX.filter(e=>e.k==="Page"||e.k==="Release");
+  const q=$("#sq").value.trim().toLowerCase(),ws=searchWords(q);
+  sRes=ws.length?SIDX.map(e=>[searchScore(e,ws),e]).filter(([n])=>n).sort((a,b)=>b[0]-a[0]).slice(0,40).map(x=>x[1]):SIDX.filter(e=>e.k==="Page"||e.k==="Release");
   sSel=Math.min(sSel,Math.max(0,sRes.length-1));
   const mark=t=>ws.reduce((s,w)=>s.replace(new RegExp(`(${w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")})`,"ig"),"<mark>$1</mark>"),esc(t));
   $("#sres").innerHTML=sRes.length?sRes.map((e,i)=>`<a href="${e.u}" class="${i===sSel?"on":""}" data-i="${i}"><span class="si">${e.i}</span><span class="st"><b>${mark(e.t)}</b><small>${esc(e.k)}${e.s?" · "+esc(e.s):""}</small></span></a>`).join(""):`<p class="sn">No matches for “${esc(q)}”.</p>`;

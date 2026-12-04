@@ -6,6 +6,8 @@ All notable changes to The Server Almanac. The format follows [Keep a Changelog]
 
 ### Changed
 
+- Global and Features search recognize acronyms such as PQC and ADCS directly in the browser.
+- Added a WoW64 watch note to vNext, explicitly distinguishing the Ignite pre-day report from confirmed release changes.
 - Linked Erik's blog in the footer and noted the reported PowerShell 7.6.9 LTS version for preview build 29706.
 - Added the Almanac author's firsthand report from the Ignite 2026 Windows Server pre-day on ACME for AD CS, distinct from Microsoft's public statement on automatic certificate management.
 - Added post-quantum certificate signing in AD CS under Server 2025 (May 2026 update), distinct from hybrid TLS key exchange in vNext.
