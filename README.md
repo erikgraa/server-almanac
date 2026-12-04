@@ -75,6 +75,8 @@ Every Monday the **Data update** workflow:
 4. 🛟 refreshes support dates from [Microsoft Lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/?terms=windows%20server) and latest updates from [release information](https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info). These are facts, so they're committed straight to `main`, logged in `history/lifecycle-log.json` and redeployed;
 5. 🧾 opens a pull request for review. New builds are added to the log and marked 🤖 AI-drafted until you remove `"ai": true`. Proposals are listed in the PR body, not applied.
 
+Global search and the Features filter index Almanac records in the browser, independently of the update workflow. New entries automatically pick up the shared vocabulary in `src/search.js` (for example, `PQC` and `post quantum cryptography`). A feature or Graveyard record can also specify an optional `aliases` array for a name unique to that entry.
+
 Merging to `main` deploys to GitHub Pages and publishes `:latest`. Pages also rebuilds daily so support states in the API stay current (the site itself works them out live). Each build stores a data snapshot in `history/vnext/`, so changes between previews are never lost.
 
 > 💡 Pull requests opened by `GITHUB_TOKEN` don't trigger CI. Close and reopen the PR, or run CI manually, if you want checks on it.

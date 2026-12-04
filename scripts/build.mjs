@@ -33,7 +33,7 @@ const sec = id => pick(new RegExp(`<section id="${id}">[\\s\\S]*?</div></section
 const CSS = rd("base.css") + P1.slice(0, P1.indexOf("</style>")) + rd("theme.css") +
   `\n.srcl{padding-left:18px;columns:2;column-gap:30px;color:var(--mut);font-size:13.5px}.srcl li{margin:3px 0;break-inside:avoid;word-break:break-all}.srcl a{color:var(--mut)}\n@media(max-width:700px){.srcl{columns:1}}\n`;
 const p4 = rd("app.js");
-const JS = `const BASE=${JSON.stringify(BASE)},VERSION=${JSON.stringify(VERSION)};\n` + dataCode + "\n" + p4.slice(0, p4.lastIndexOf("</script>"));
+const JS = `const BASE=${JSON.stringify(BASE)},VERSION=${JSON.stringify(VERSION)};\n` + dataCode + "\n" + rd("search.js") + "\n" + p4.slice(0, p4.lastIndexOf("</script>"));
 const headTop = rd("head.html");
 const PAGES = [
   { f: "features.html", ic: "🧩", nav: "Features", t: "Features", d: "What's new in Windows Server 2019, 2022, 2025 and 2028 vNext (preview), with before and after, caveats and PowerShell.", body: () => sec("features") },
