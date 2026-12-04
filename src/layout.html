@@ -46,7 +46,7 @@
 .lin thead th:first-child{z-index:3}
 .lin th:nth-child(n+2){color:var(--vc)}
 .linstate{display:block;color:var(--mut);font-size:12px;font-weight:600;margin-bottom:4px}
-.linstate.update{color:var(--acc)}.linstate.new{color:var(--ok)}.linstate.removed{color:var(--bad)}
+.linstate.update{color:var(--acc)}.linstate.introduced{color:var(--ok)}.linstate.removed{color:var(--bad)}
 .lin .quiet,.lin td:has(.continues),#tlcount{color:var(--mut)}
 
 /* graveyard */
@@ -83,7 +83,6 @@
 .gyentry summary:before{content:"▸";color:var(--mut)}.gyentry[open] summary:before{content:"▾"}
 .gyentry summary:hover,.gyentry[open]{background:var(--card)}
 .gynote{display:flex;align-items:baseline;gap:8px;margin:2px 4px 10px 26px;padding:8px 12px;border-left:2px solid var(--acc);background:var(--card2);font-size:14px}
-.gymigration{border-bottom:1px solid var(--line)}.gymigration .gyentry{border-bottom:0}
 .gyplan{max-width:85ch;margin:4px 4px 14px 26px;padding-left:12px;border-left:2px solid var(--ok);font-size:14px}
 .gyplan h4,.gyplan ol,.gyplan p{margin:0 0 6px}.gyplan ol{padding-left:1.5em}.gyplan li+li{margin-top:4px}
 @media(max-width:600px){.gyhead{display:none}.gyentry summary{grid-template-columns:12px 1fr}.gyentry summary>span{grid-column:2}.gyreplabel{position:static;clip-path:none;width:auto;height:auto;color:var(--mut);font-size:12px;font-weight:normal}}
@@ -126,20 +125,22 @@ nav .logo{color:var(--tx);text-decoration:none}
 @media(max-width:1020px){nav .logo{white-space:nowrap}}
 .fnav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}.fnav a{color:var(--mut)}
 @media(max-width:700px){nav .logo{font-size:0}nav .wrap{gap:8px}nav .btn{padding:8px 12px;font-size:13px}}
-.dykhero{position:relative;background:linear-gradient(135deg,color-mix(in srgb,var(--vc) 16%,var(--card)),var(--card) 60%);border:1px solid color-mix(in srgb,var(--vc) 45%,var(--line));border-radius:18px;padding:22px 26px 16px;margin:4px 0 18px;min-height:160px;display:flex;flex-direction:column;overflow:hidden}
+#didyouknow{padding:16px 0}
+.dykx h2{font-size:18px;margin:0 0 6px}
+.dykhero{position:relative;background:linear-gradient(135deg,color-mix(in srgb,var(--vc) 16%,var(--card)),var(--card) 60%);border:1px solid color-mix(in srgb,var(--vc) 45%,var(--line));border-radius:12px;padding:10px 14px;overflow:hidden}
 .dykhero .bulb{position:absolute;right:-14px;top:-26px;font-size:150px;opacity:.08;pointer-events:none}
 .dykhero .dm{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--mut)}
-.dykhero .dt{font-size:clamp(19px,2.2vw,26px);line-height:1.45;margin:14px 0 18px;flex:1;animation:dykin .35s ease}
+.dykhero .dt{font-size:clamp(15px,1.4vw,17px);line-height:1.45;margin:6px 0 10px;animation:dykin .35s ease}
 .dykhero .dt b,.dyk b{color:var(--vc)}
 .dykhero .dc{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.dykhero .dc .btn{padding:8px 14px}.dykhero .dc small{margin-left:auto;color:var(--mut)}
+.dykhero .dc .btn,.dykx .dyktg{padding:4px 10px}.dykhero .dc small{margin-left:auto;color:var(--mut)}
 @keyframes dykin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .dykhero:not([class*="vc-"]),.dyk>div:not([class*="vc-"]){--vc:var(--acc)}
 .dyk>div{cursor:pointer;border-left:3px solid var(--vc);transition:transform .15s,border-color .15s;display:flex;flex-direction:column;gap:8px}
 .dyk>div:hover{transform:translateY(-2px)}.dyk>div.on{border-style:solid;border-color:var(--vc);box-shadow:0 0 0 1px var(--vc)}
 .dyk small{color:var(--mut);font-size:12px}
 .dykx .filters{margin-bottom:14px}.dykx .dyk{margin-top:0}
-.dykall{display:none}.dykx.all .dykall{display:block}.dyktg{margin-top:18px}
+.dykall{display:none}.dykx.all .dykall{display:block;margin-top:10px}.dyktg{margin-top:8px}
 .pvb{font-style:normal;font-size:.62em;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:1px 6px;border-radius:999px;border:1px solid currentColor;opacity:.8;vertical-align:middle;margin-left:3px;white-space:nowrap}
 .vtab .pvb{font-size:.55em}
 .pvstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:6px 0 26px}
@@ -274,6 +275,7 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
   <h2>🧪 vNext build log</h2>
   <p class="sub"><b>vNext</b> means the next Windows Server release in development. It isn't a version number. This log currently follows <b>Windows Server 2028</b> through its Insider previews. Once 2028 reaches general availability (GA), its preview history still belongs to 2028. A public preview of its successor need not start on GA day.</p>
   <p>To try a preview build in a lab rather than in production, follow <a href="https://www.microsoft.com/windowsinsider/for-business-getting-started-server">Microsoft's Windows Server Insider Program guide</a>.</p>
+  <p>Evaluating 2028 for on-premises AI? The <a href="features.html#f-ai">inference tools and accelerator support</a> have separate early-access and hardware requirements; they aren't included in the general Insider preview.</p>
   <div class="pvstats" id="pvstats"></div>
   <aside class="pvprep" id="top-of-mind" aria-labelledby="prep-title">
     <h3 id="prep-title">vNext top of mind: what to test before GA</h3>
@@ -302,7 +304,7 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
 
 <section id="lineage"><div class="wrap">
   <h2>Feature lineage</h2>
-  <p class="sub">Read across a row to follow one capability. Baseline describes 2019; New marks an introduction. Continues repeats the previous release. A dash means no notable change was documented, not that the capability was absent.</p>
+  <p class="sub">Read across a row to follow one capability. Baseline describes 2019; Introduced marks a capability's first release. Continues repeats the previous release. A dash means no notable change was documented, not that the capability was absent.</p>
   <div class="linwrap" tabindex="0" role="region" aria-label="Capability comparison, scroll to see more releases and capabilities"><table class="lin" aria-label="Capability changes by release"><thead><tr><th>Capability</th><th class="vc-2019">2019</th><th class="vc-2022">2022</th><th class="vc-2025">2025</th><th class="vc-2028">2028 vNext <i class="pvb">preview</i></th></tr></thead><tbody id="lin"></tbody></table></div>
 </div></section>
 
@@ -322,7 +324,6 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
 
 <section id="didyouknow"><div class="wrap dykx" id="did-you-know">
   <h2>💡 Did you know?</h2>
-  <p class="sub">Odd, surprising and useful facts from every release. Shuffle through them or pick a release. Facts marked 📊 are calculated from the Almanac's own data.</p>
   <div class="dykhero" id="dykhero"></div>
   <div class="dykall" id="dykall">
     <div class="filters" id="dykf"></div>

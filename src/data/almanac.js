@@ -1,8 +1,8 @@
 
 const gyLink=(id,label)=>`<a href="graveyard.html#gy-${id}">${label}</a>`;
 const LIN=[
- ["SMB over QUIC","–","Azure Edition only","All editions + client access control","–"],
- ["Hotpatch","–","Azure Edition only","Standard/Datacenter via Azure Arc","–"],
+ ["SMB over QUIC","–","Introduced · Azure Edition only","All editions + client access control","–"],
+ ["Hotpatch","–","Introduced · Azure Edition only","Standard/Datacenter via Azure Arc","–"],
  ["OpenSSH","Feature on Demand","Feature on Demand","Installed, not enabled","–"],
  ["PowerShell",`5.1 in-box · ${gyLink("windows-powershell-2-0","2.0 deprecated")}`,"5.1 in-box",`5.1 · ${gyLink("windows-powershell-2-0","2.0 removed")} (Sep 2025 update)`,`PowerShell 7 in-box · ${gyLink("windows-powershell-5-1","5.1 deprecated")}`],
  [gyLink("guarded-fabric-shielded-vms","VM protection"),"Shielded VMs for Linux","Guarded Fabric no longer developed","Supported, frozen","Shielded VMs removed → Trusted Launch VMs"],

@@ -7,9 +7,12 @@ All notable changes to The Server Almanac. The format follows [Keep a Changelog]
 ### Changed
 
 - Simplified Home with an open-book favicon and a direct link to the feature catalog; removed duplicate buttons, stats and the lifecycle chart. The release cards now link to the full chart on Support.
-- Moved “Did you know?” below the quiz on Trivia. Search and slideshow links point there, and existing homepage bookmarks redirect.
+- Added a compact “Did you know?” card above the homepage release overview. It opens with a random 2028 or general fact, then lets you browse all releases. Existing Trivia fact bookmarks redirect there.
+- Features and Sunset & Graveyard now open on the 2028 vNext preview. Other releases remain selectable.
+- Marked the Server 2022 Azure Edition introductions of Hotpatch and SMB over QUIC in Lineage, distinct from their broader availability in 2025.
+- Added the “Windows Server, from shipped to vNext” tagline and clarified early-access requirements for on-premises AI inference on 2028.
 - Added a link from the vNext introduction to Microsoft's guide for trying Server Insider builds in a lab.
-- PowerShell 5.1 and WSUS entries now show migration checklists and Microsoft guidance without expanding the row.
+- Expand the PowerShell 5.1 and WSUS entries to see migration checklists and Microsoft guidance.
 
 ## [0.9.2] - 2026-12-04
 

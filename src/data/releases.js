@@ -36,7 +36,7 @@ const REL=[
   head:["🩹 Hotpatch via Azure Arc for all editions","🏛️ Active Directory: 32k pages, level 10","🔏 SMB signing required + NTLM blocking","🌐 SMB over QUIC in every edition","🧑‍💼 Delegated MSA · LAPS upgrades","🎮 GPU partitioning with live migration","🔗 Workgroup clusters · Network ATC","🖥️ Windows 11 desktop, Wi-Fi, WinGet"]},
  {v:2028,name:"Windows Server 2028",ga:"TBA",build:"29706",ver:"vNext preview",ms:"",es:"",pv:"2027-10-15",
   tag:"The hardened-by-default release (preview)",
-  blurb:"Hardened Server Core out of the box, Trusted Launch VMs, ReFS boot, NVMe-oF, PowerShell 7 in-box and Entra ID join with Intune.",
+  blurb:"Hardened Server Core, Trusted Launch VMs, ReFS boot and PowerShell 7. A separate early-access program targets on-premises AI inference: running models on supported accelerators close to your data.",
   head:["🛡️ Hardened Server Core (CIS/STIG)","🔐 Trusted Launch for Hyper-V VMs","💾 ReFS boot volume","⚡ NVMe-over-Fabrics initiator","🐚 PowerShell 7 in-box","🪪 Entra ID join + Intune","🩺 Quick Machine Recovery","🧬 Post-quantum TLS (hybrid ML-KEM)"]}
 ];
 

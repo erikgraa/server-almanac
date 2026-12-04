@@ -47,7 +47,8 @@ $("#feature-count").textContent=`${ALL.length} `;
 $("#rel").innerHTML=REL.filter(r=>!r.hidden).map(r=>`<div class="vc-${r.v}" onclick="location.href='features.html#${r.v}'"><div class="yr">${r.v}</div><b>${r.tag}</b><dl>${lcOf(r.v)?`<dt>Status</dt><dd>${spill(supState(lcOf(r.v)))}${LS&&LS.v===r.v?` <span class="lsbadge">LATEST</span>`:""}</dd>`:""}<dt>GA</dt><dd>${r.ga}</dd><dt>Build</dt><dd>${r.build}${r.ver?` (${r.ver})`:""}</dd>${r.ms?`<dt>Mainstream</dt><dd>until ${r.ms}</dd><dt>Extended</dt><dd>until ${r.es}</dd>`:`<dt>Preview</dt><dd>expires ${r.pv}</dd>`}</dl><p>${r.blurb}</p>${r.v===2028?`<a class="tag" href="vnext.html" onclick="event.stopPropagation()" style="margin-top:8px;display:inline-block">🧪 ${PV.length} preview builds · build log →</a>`:""}</div>`).join("");
 
 /* features */
-let curV=LS?String(LS.v):"all",cur="All",q="";
+const defaultRelease="2028";
+let curV=defaultRelease,cur="All",q="";
 if(LS)$("#lsb").innerHTML=`<span>✅</span><span style="color:var(--tx)">Latest supported release: <b>${LS.name}</b></span><span>Mainstream support until ${fmtD(LS.mainstream_end)}, security updates until ${fmtD(LS.extended_end)}</span><a href="support.html">Support for every release →</a>`;
 $("#vtabs").innerHTML=`<button class="vtab${curV==="all"?" on":""}" data-v="all">All releases</button>`+VERS.map(v=>`<button class="vtab vc-${v}${curV===String(v)?" on":""}" data-v="${v}">${VL(v)}<small>${ALL.filter(f=>f.ver===v).length}</small>${LS&&LS.v===v?`<em class="lsbadge" title="Latest supported release">LATEST</em>`:""}</button>`).join("");
 const supLine=v=>{const l=lcOf(v);if(!l)return "";const s=supState(l);return `<span class="sup"><a href="support.html#${lcId(l)}" onclick="event.stopPropagation()" title="${s.label}">${spill(s)} ${s.k==="preview"?"not for production":s.k==="eos"?"ended "+fmtD(s.until):"until "+fmtD(s.until)}</a></span>`};
@@ -87,9 +88,10 @@ function closeModal(){$("#modal").classList.remove("open");document.body.style.o
 /* lineage */
 $("#lin").innerHTML=LIN.map(([name,...cells])=>`<tr><th scope="row">${name}</th>${cells.map((c,i)=>{
   if(c==="–")return `<td class="quiet"><span aria-label="No documented change">—</span></td>`;
-  const state=c===cells[i-1]?"Continues":c.startsWith("Introduced")?"New":
+  const state=c===cells[i-1]?"Continues":c.startsWith("Introduced")?"Introduced":
     ["Removed","Role removed","Shielded VMs removed → Trusted Launch VMs"].includes(c)?"Removed":i===0?"Baseline":"Update";
-  return `<td><small class="linstate ${state.toLowerCase()}">${state}</small>${c}</td>`;
+  const detail=state==="Introduced"?c.replace(/^Introduced(?: · )?\s*/,""):c;
+  return `<td><small class="linstate ${state.toLowerCase()}">${state}</small>${detail}</td>`;
 }).join("")}</tr>`).join("");
 
 /* graveyard */
@@ -103,6 +105,7 @@ $("#gyrelease").innerHTML=gyChoices("release",[["","All"],...GYV.map(v=>{
   return [v,`${v}${tag?` <small>${tag}</small>`:""}`,`vc-${v}`];
 })]);
 $("#gystatus").innerHTML=gyChoices("status",[["","All"],...gyGroups]);
+if(document.getElementById("gyf"))$("#gyf").elements.release.value=defaultRelease;
 $("#gyf").addEventListener("input",renderGY);
 function renderGY(){
   if(!document.getElementById("gy"))return;
@@ -119,9 +122,9 @@ function renderGY(){
       const missing=g.rep==="–"||g.rep==="None";
       const guidance=g.rep==="–"?"Not documented":g.rep==="None"?"No replacement":g.rep;
       const detail=`<span aria-hidden="true">${g.securitySource?"🛡️":"💡"}</span><div><b>${g.securitySource?"Security context":"Field note"}</b> · ${g.c}<br>${g.x}${g.securitySource?` <a href="${g.securitySource}">Source</a>`:""}</div>`;
-      const row=`<details class="gyentry" id="gy-${slug(g.n)}"><summary><strong>${g.n}</strong><span>${events}</span><span class="gyrep${missing?" missing":""}"><span class="gyreplabel">Next step: </span>${guidance}</span></summary><div class="gynote">${detail}</div></details>`;
       const m=g.migration;
-      return m?`<article class="gymigration">${row}<div class="gyplan"><h4>Plan your migration</h4><ol>${m.steps.map(step=>`<li>${step}</li>`).join("")}</ol>${m.note?`<p>${m.note}</p>`:""}<a href="${m.guide}">${m.label}</a></div></article>`:row;
+      const plan=m?`<div class="gyplan"><h4>Plan your migration</h4><ol>${m.steps.map(step=>`<li>${step}</li>`).join("")}</ol>${m.note?`<p>${m.note}</p>`:""}<a href="${m.guide}">${m.label}</a></div>`:"";
+      return `<details class="gyentry" id="gy-${slug(g.n)}"><summary><strong>${g.n}</strong><span>${events}</span><span class="gyrep${missing?" missing":""}"><span class="gyreplabel">Next step: </span>${guidance}</span></summary>${plan}<div class="gynote">${detail}</div></details>`;
     }).join("");
   }).join("")||`<p>No matches. Try another release, status or search term.</p>`;
 }
@@ -141,7 +144,8 @@ function renderQ(){
 renderQ();
 /* did you know */
 const DYK=[...DYK2.map(d=>[...d,0]),...DYKC()];
-let dkF="all",dkI=Math.floor(Math.random()*DYK.length);
+const landingFacts=DYK.filter(([v])=>v===0||String(v)===defaultRelease);
+let dkF="all",dkI=DYK.indexOf(landingFacts[Math.floor(Math.random()*landingFacts.length)]);
 const dkList=()=>DYK.filter(([v,,c])=>dkF==="all"||(dkF==="data"?c:String(v)===dkF));
 const dkLbl=(v,c)=>(v?`<span class="vtag vc-${v}">${VL(v)}</span>`:`<span class="tag">All releases</span>`)+(c?`<span class="tag">📊 From the data</span>`:"");
 function renderDYK(){
@@ -201,7 +205,7 @@ VERS.forEach(v=>{
   SL.push(()=>wrap(v,`<div class="ic">🌅🪦</div><h2>Sunset &amp; Graveyard · ${v}</h2><p class="big">${d.length} feature${d.length===1?"":"s"} started sunsetting, ${x.length} ${x.length===1?"was":"were"} laid to rest.</p><div class="gcol"><div><h4 style="color:var(--warn)">${SUN(26)} Sunsetting</h4><ul>${d.map(g=>`<li>${g.n}<small>→ ${g.rep}</small></li>`).join("")||"<li>None</li>"}</ul></div><div><h4 style="color:var(--bad)">${RIP(26)} R.I.P.</h4><ul>${x.map(g=>`<li>${g.n}<small>→ ${g.rep}</small></li>`).join("")||"<li>None</li>"}</ul></div></div>`));
 });
 CH.push(["Did you know?",SL.length,""]);
-SL.push(()=>{const [v,t,c]=DYK[Math.floor(Math.random()*DYK.length)];return wrap(v,`<div class="ic">💡</div><h2>Did you know?</h2><p class="big">${t}</p><div class="meta">${dkLbl(v,c)}</div><div class="cta" style="display:flex;gap:12px;margin-top:20px"><button class="btn" onclick="renderS()">🔀 Another one</button><button class="btn ghost" onclick="location.href='trivia.html#did-you-know'">💡 All ${DYK.length} facts</button></div>`)});
+SL.push(()=>{const [v,t,c]=DYK[Math.floor(Math.random()*DYK.length)];return wrap(v,`<div class="ic">💡</div><h2>Did you know?</h2><p class="big">${t}</p><div class="meta">${dkLbl(v,c)}</div><div class="cta" style="display:flex;gap:12px;margin-top:20px"><button class="btn" onclick="renderS()">🔀 Another one</button><button class="btn ghost" onclick="location.href='index.html#did-you-know'">💡 All ${DYK.length} facts</button></div>`)});
 CH.push(["End",SL.length,""]);
 SL.push(()=>wrap(0,`<div class="ic">🎓</div><h2>That's the Almanac</h2><p class="big">Four releases, ${ALL.length} features, ${nR} removals and ${nD} sunsets. Test yourself with the quiz, or browse the full Graveyard.</p><div class="cta" style="display:flex;gap:12px;margin-top:20px"><button class="btn" onclick="location.href='trivia.html'">🧠 Take the quiz</button><button class="btn ghost" onclick="location.href='graveyard.html'">🌅🪦 Open the Graveyard</button></div>`));
 $("#chap").innerHTML=CH.map(([l,i,v])=>`<button class="${v?"vc-"+v:""}" data-s="${i}">${l}</button>`).join("");
@@ -327,7 +331,7 @@ const SIDX=[
   ...LC.map(l=>{const s=supState(l);return{k:"Support",i:SUPK[s.k][0],t:`${l.name} support`,s:`${s.label}${s.until?" · "+(s.k==="eos"?"ended ":"until ")+s.until:""}`,x:`lifecycle end of support eol mainstream extended esu ${l.latest_update||""} ${l.latest_build||""}`,u:`support.html#${lcId(l)}`}}),
   ...PV.map(p=>({k:"vNext build",i:"🧪",t:`Build ${p.b}`,s:`${p.d}${p.m?" · milestone":""}`,x:strip(p.h.join(" ")),u:`vnext.html#b${p.b}`})),
   ...LIN.map(r=>({k:"Lineage",i:"🧬",t:strip(r[0]),s:"",x:strip(r.slice(1).join(" ")),u:"lineage.html"})),
-  ...DYK.map(([v,t])=>({k:"Did you know",i:"💡",t:strip(t).slice(0,90)+(strip(t).length>90?"…":""),s:v?String(v):"",x:strip(t),u:"trivia.html#did-you-know"})),
+  ...DYK.map(([v,t])=>({k:"Did you know",i:"💡",t:strip(t).slice(0,90)+(strip(t).length>90?"…":""),s:v?String(v):"",x:strip(t),u:"index.html#did-you-know"})),
 ].map(e=>({...e,h:(e.t+" "+e.s+" "+e.k).toLowerCase(),b:(e.x||"").toLowerCase()}));
 let sRes=[],sSel=0;
 function sScore(e,ws){let n=0;for(const w of ws){const a=e.h.indexOf(w);if(a>=0)n+=a===0||e.t.toLowerCase().startsWith(w)?10:6;else if(e.b.includes(w))n+=1;else return 0}return n+(e.k==="Page"?2:e.k==="Feature"?1:0)}
@@ -375,7 +379,7 @@ document.addEventListener("keydown",e=>{
 /* deep links: #f-<feature id> opens a feature, #gy-<slug> opens a graveyard row */
 function deep(){
   const h=decodeURIComponent(location.hash.slice(1));
-  if((h==="did-you-know"||h==="didyouknow")&&document.querySelector("header.hero")){location.replace("trivia.html#did-you-know");return}
+  if((h==="did-you-know"||h==="didyouknow")&&document.getElementById("quiz")){location.replace("index.html#did-you-know");return}
   if((VERS.includes(+h)||h==="all")&&document.getElementById("vtabs"))pickVer(h);
   else if(h.startsWith("f-")&&ALL.some(f=>f.id===h.slice(2)))openModal(h.slice(2));
   else if(h.startsWith("ws-")){if(!document.getElementById(h)&&document.getElementById("vtabs"))pickVer("all");document.getElementById(h)?.scrollIntoView({block:"center"})}
