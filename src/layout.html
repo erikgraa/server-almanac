@@ -83,6 +83,9 @@
 .gyentry summary:before{content:"▸";color:var(--mut)}.gyentry[open] summary:before{content:"▾"}
 .gyentry summary:hover,.gyentry[open]{background:var(--card)}
 .gynote{display:flex;align-items:baseline;gap:8px;margin:2px 4px 10px 26px;padding:8px 12px;border-left:2px solid var(--acc);background:var(--card2);font-size:14px}
+.gymigration{border-bottom:1px solid var(--line)}.gymigration .gyentry{border-bottom:0}
+.gyplan{max-width:85ch;margin:4px 4px 14px 26px;padding-left:12px;border-left:2px solid var(--ok);font-size:14px}
+.gyplan h4,.gyplan ol,.gyplan p{margin:0 0 6px}.gyplan ol{padding-left:1.5em}.gyplan li+li{margin-top:4px}
 @media(max-width:600px){.gyhead{display:none}.gyentry summary{grid-template-columns:12px 1fr}.gyentry summary>span{grid-column:2}.gyreplabel{position:static;clip-path:none;width:auto;height:auto;color:var(--mut);font-size:12px;font-weight:normal}}
 
 /* slides */
