@@ -97,8 +97,8 @@ $("#lin").innerHTML=LIN.map(([name,...cells])=>`<tr><th scope="row">${name}</th>
 /* graveyard */
 const has=(g,t)=>Object.values(g.e).some(x=>x.includes(t));
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const gyGroups=[["alive","Still shipping"],["r","Removed"]];
-const gyGroup=g=>has(g,"r")?"r":"alive";
+const gyGroups=[["alive","Still shipping (deprecated)"],["optional","Still shipping (optional)"],["r","Removed"]];
+const gyGroup=g=>has(g,"r")?"r":has(g,"d")?"alive":"optional";
 const gyChoices=(name,choices)=>choices.map(([v,label,cls=""])=>`<label class="${cls}"><input type="radio" name="${name}" value="${v}" ${v===""?"checked":""}><span>${label}</span></label>`).join("");
 $("#gyrelease").innerHTML=gyChoices("release",[["","All"],...GYV.map(v=>{
   const tag=LS?.v===+v?"Latest release":lcOf(v)?.published===false?"Preview":"";
