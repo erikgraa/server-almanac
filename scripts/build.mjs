@@ -37,7 +37,7 @@ const JS = `const BASE=${JSON.stringify(BASE)},VERSION=${JSON.stringify(VERSION)
 const headTop = rd("head.html");
 const PAGES = [
   { f: "features.html", ic: "🧩", nav: "Features", t: "Features", d: "What's new in Windows Server 2019, 2022, 2025 and 2028 vNext (preview), with before and after, caveats and PowerShell.", body: () => sec("features") },
-  { f: "vnext.html", ic: "🧪", nav: "vNext log", t: "vNext build log", d: "Every Windows Server 2028 vNext preview build, what it brought, and how the data changed between builds.", body: () => sec("vnext") },
+  { f: "vnext.html", ic: "🧪", nav: "vNext", t: "vNext build log", d: "Every Windows Server 2028 vNext preview build, what it brought, and how the data changed between builds.", body: () => sec("vnext") },
   { f: "timeline.html", ic: "🗓️", nav: "Timeline", t: "Timeline", d: "Every Windows Server release, support milestone, preview build, feature wave and removal on one timeline, 2008 to 2028 vNext (preview).", body: () => sec("timeline") },
   { f: "support.html", ic: "🛟", nav: "Support", t: "Support & lifecycle", d: "Which Windows Server releases are still supported, when mainstream, extended and ESU support end, and the latest cumulative update for each.", body: () => sec("support") },
   { f: "graveyard.html", ic: "🪦", nav: "Sunset &amp; Graveyard", t: "Sunset & Graveyard", d: "Every deprecated (sunsetting) and removed Windows Server role and feature, 2016 to 2028 vNext (preview).", body: () => sec("graveyard") },

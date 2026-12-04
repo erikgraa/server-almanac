@@ -13,8 +13,8 @@
 | 🧪 **vNext log** | Each 2028 preview build with highlights, the features it introduced and tracked data changes between builds |
 | 🗓️ **Timeline** | Releases, support milestones, preview builds, feature waves and removals in date order |
 | 🛟 **Support** | End-of-support countdowns, mainstream/extended/ESU dates, the latest update per release and a build checker |
-| 🪦 **Graveyard** | 🌅 Sunsetting (deprecated) and 🪦 removed roles and features on a timeline |
-| 🌳 **Lineage** | How features evolved across releases |
+| 🪦 **Graveyard** | Filter by status or release to see each item's milestones and replacement, then expand the row for migration guidance |
+| 🌳 **Lineage** | Compare capabilities release by release, with introductions, updates and removals labelled |
 | 🎲 **Trivia** | A quiz and fun facts |
 | 🔌 **API** | Static JSON, RSS and JSON Feed |
 
@@ -55,7 +55,7 @@ docker run -d -p 8080:8080 ghcr.io/erikgraa/server-almanac:stable
 | Tag | Meaning |
 |---|---|
 | `stable` | Latest tagged release (no pre-releases) |
-| `0.9.1`, `0.9` | A specific release |
+| `0.9.2`, `0.9` | A specific release |
 | `latest` | Latest commit on `main`, including new data |
 | `sha-abc1234` | An exact commit |
 

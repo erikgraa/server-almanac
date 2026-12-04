@@ -11,7 +11,7 @@ const $=s=>document.querySelector(s)||document.createElement("div");
 const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 const RIP=(s=16)=>`<svg class="ico" width="${s}" height="${s}" viewBox="0 0 96 96"><path d="M22 90V40a26 26 0 0 1 52 0v50z" fill="#2a3550" stroke="#94a3c0" stroke-width="5"/><text x="48" y="64" text-anchor="middle" font-family="Segoe UI,system-ui" font-weight="900" font-size="24" fill="#e6ecf7">RIP</text><path d="M8 90h80" stroke="#3fd68b" stroke-width="8" stroke-linecap="round"/></svg>`;
 const SUN=(s=16)=>`<svg class="ico" width="${s}" height="${s}" viewBox="0 0 96 96"><path d="M18 66a30 30 0 0 1 60 0z" fill="#ffb547"/><g stroke="#ffb547" stroke-width="6" stroke-linecap="round"><path d="M48 18v12M18 36l8 8M78 36l-8 8M6 56h10M80 56h10"/></g><path d="M6 70h84M20 80h56" stroke="#ff8a5c" stroke-width="6" stroke-linecap="round"/></svg>`;
-const EV={d:()=>`<span class="ev d">${SUN(14)}Sunsetting</span>`,r:()=>`<span class="ev r">${RIP(14)}R.I.P.</span>`,o:()=>`<span class="ev o">⏻ Off by default</span>`,f:()=>`<span class="ev f">🧩 Moved to FOD</span>`};
+const EV={d:"Deprecated",r:"Removed",o:"Off by default",f:"Moved to Feature on Demand"};
 
 /* support helpers (LC, supState, latestSupported come from data/support.js) */
 const fmtD=d=>d?new Date(d+"T12:00:00Z").toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"TBA";
@@ -98,35 +98,43 @@ function openModal(id){const f=ALL.find(x=>x.id===id);$("#mbox").innerHTML=`<but
 function closeModal(){$("#modal").classList.remove("open");document.body.style.overflow=""}
 
 /* lineage */
-$("#lin").innerHTML=LIN.map(r=>`<tr><td>${r[0]}</td>${r.slice(1).map(c=>`<td class="${c==="–"?"na":""}">${c}</td>`).join("")}</tr>`).join("");
+$("#lin").innerHTML=LIN.map(([name,...cells])=>`<tr><th scope="row">${name}</th>${cells.map((c,i)=>{
+  if(c==="–")return `<td class="quiet"><span aria-label="No documented change">—</span></td>`;
+  const state=c===cells[i-1]?"Continues":c.startsWith("Introduced")?"New":
+    ["Removed","Role removed","Shielded VMs removed → Trusted Launch VMs"].includes(c)?"Removed":i===0?"Baseline":"Update";
+  return `<td><small class="linstate ${state.toLowerCase()}">${state}</small>${c}</td>`;
+}).join("")}</tr>`).join("");
 
 /* graveyard */
 const has=(g,t)=>Object.values(g.e).some(x=>x.includes(t));
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-$("#gybars").innerHTML=GYV.map(v=>{
-  const d=GY.filter(g=>g.e[v]&&g.e[v].includes("d")).length,r=GY.filter(g=>g.e[v]&&g.e[v].includes("r")).length,m=Math.max(...GYV.map(w=>GY.filter(g=>g.e[w]&&g.e[w].includes("d")).length))*1.3;
-  return `<div class="gyb vc-${v}"><div class="cols"><div class="col d" style="height:${d/m*100}%"><span>${d}</span></div><div class="col r" style="height:${r/m*100}%"><span>${r}</span></div></div><b>${VL(v)}</b><div style="font-size:12px;color:var(--mut)">${SUN(13)} ${d} · ${RIP(13)} ${r}</div></div>`;
-}).join("");
-$("#gylegend").innerHTML=EV.d()+EV.r()+EV.o()+EV.f()+`<span style="color:var(--mut);font-size:13px">A line joins each feature's first and last milestone. A fading line means it still ships.</span>`;
-let gyF="all",gyQ="";
-$("#gyf").innerHTML=[["all","All"],["r",RIP(15)+" Removed"],["alive",SUN(15)+" Sunsetting, still shipping"],["2028","Changes in 2028"]].map(([k,l])=>`<button class="chip ${k==="all"?"on":""}" data-g="${k}"><span style="pointer-events:none">${l}</span></button>`).join("")+`<input class="search" placeholder="Search roles & features…" oninput="gyQ=this.value.toLowerCase();renderGY()">`;
-$("#gyf").addEventListener("click",e=>{if(!e.target.dataset.g)return;gyF=e.target.dataset.g;document.querySelectorAll("#gyf .chip").forEach(c=>c.classList.toggle("on",c.dataset.g===gyF));renderGY()});
+const gyGroups=[["alive","Still shipping"],["r","Removed"]];
+const gyGroup=g=>has(g,"r")?"r":"alive";
+const gyChoices=(name,choices)=>choices.map(([v,label,cls=""])=>`<label class="${cls}"><input type="radio" name="${name}" value="${v}" ${v===""?"checked":""}><span>${label}</span></label>`).join("");
+$("#gyrelease").innerHTML=gyChoices("release",[["","All"],...GYV.map(v=>{
+  const tag=LS?.v===+v?"Latest release":lcOf(v)?.published===false?"Preview":"";
+  return [v,`${v}${tag?` <small>${tag}</small>`:""}`,`vc-${v}`];
+})]);
+$("#gystatus").innerHTML=gyChoices("status",[["","All"],...gyGroups]);
+$("#gyf").addEventListener("input",renderGY);
 function renderGY(){
+  if(!document.getElementById("gy"))return;
+  const {release,status}=$("#gyf").elements,q=$("#gysearch").value.trim().toLowerCase();
   const first=g=>Math.min(...Object.keys(g.e).map(Number));
-  const list=GY.filter(g=>(gyF==="all"||(gyF==="r"&&has(g,"r"))||(gyF==="alive"&&has(g,"d")&&!has(g,"r"))||(gyF==="2028"&&g.e[2028]))&&(!gyQ||(g.n+g.c+g.x+g.rep).toLowerCase().includes(gyQ)))
+  const list=GY.filter(g=>(!release.value||g.e[release.value])&&(!status.value||gyGroup(g)===status.value)&&[g.n,g.c,g.x,g.rep].join(" ").toLowerCase().includes(q))
     .sort((a,b)=>first(a)-first(b)||a.n.localeCompare(b.n));
-  const rows=list.map(g=>{
-    const idx=GYV.map((v,i)=>g.e[v]?i:-1).filter(i=>i>=0),a=idx[0],z=idx[idx.length-1],dead=has(g,"r");
-    const cells=GYV.map((v,i)=>{
-      let ln="";
-      if(i>a&&i<=z)ln+=`<i class="ln l"></i>`;
-      if(i>=a&&i<z)ln+=`<i class="ln r"></i>`;
-      if(!dead&&has(g,"d")){if(i===z&&i<4)ln+=`<i class="ln r fade"></i>`;if(i===z+1)ln+=`<i class="ln l fade"></i>`}
-      return `<div>${ln}${g.e[v]?g.e[v].split(",").map(t=>EV[t]()).join(""):""}</div>`;
+  $("#gy").innerHTML=gyGroups.map(([k,label])=>{
+    const items=list.filter(g=>gyGroup(g)===k);
+    if(!items.length)return "";
+    return `<h3>${label} <small>${items.length} ${items.length===1?"entry":"entries"}</small></h3><div class="gyhead" aria-hidden="true"><span>Role or feature</span><span>Milestones</span><b>Replacement / next step</b></div>`+items.map(g=>{
+      const milestones=Object.entries(g.e).map(([v,ts])=>[v==="2028"?"2028 preview":v,ts.split(",")]);
+      const events=milestones.flatMap(([release,ts])=>ts.map(t=>`<span class="ev ${t}">${EV[t]} · ${release}</span>`)).join(" ");
+      const missing=g.rep==="–"||g.rep==="None";
+      const guidance=g.rep==="–"?"Not documented":g.rep==="None"?"No replacement":g.rep;
+      const detail=`<span aria-hidden="true">${g.securitySource?"🛡️":"💡"}</span><div><b>${g.securitySource?"Security context":"Field note"}</b> · ${g.c}<br>${g.x}${g.securitySource?` <a href="${g.securitySource}">Source</a>`:""}</div>`;
+      return `<details class="gyentry" id="gy-${slug(g.n)}"><summary><strong>${g.n}</strong><span>${events}</span><span class="gyrep${missing?" missing":""}"><span class="gyreplabel">Next step: </span>${guidance}</span></summary><div class="gynote">${detail}</div></details>`;
     }).join("");
-    return `<div class="gyr" id="gy-${slug(g.n)}" onclick="this.classList.toggle('open')"><div>${dead?RIP(15):SUN(15)} ${g.n}<small>${g.c}</small></div>${cells}<div class="gyx">${g.x}<br><b>Use instead:</b> ${g.rep}</div></div>`;
-  }).join("");
-  $("#gy").innerHTML=`<div class="gyh"><div>Role / feature (${list.length})</div>${GYV.map(v=>`<div class="vc-${v}">${v===2028?"2028 vNext ᵖʳᵉᵛ":v}</div>`).join("")}</div>`+(rows||`<div class="gyempty">No matches.</div>`);
+  }).join("")||`<p>No matches. Try another release, status or search term.</p>`;
 }
 renderGY();
 
@@ -164,6 +172,8 @@ renderDYK();
 /* vNext build log */
 (function(){
   if(!document.getElementById("pvlog"))return;
+  const pilots=[...document.querySelectorAll("#pvpilots li")];
+  while(pilots.length>2)pilots.splice(Math.floor(Math.random()*pilots.length),1)[0].remove();
   const day=d=>new Date(d+"T00:00:00Z"),dd=(a,b)=>Math.round((day(b)-day(a))/864e5);
   const fmt=d=>day(d).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"});
   const fb=f=>(String(f.build||"").match(/\d{5}/)||[])[0];
@@ -285,9 +295,10 @@ function tlFlip(){tlNew^=1;renderTL()}
 function renderTL(){
   if(!document.getElementById("tl"))return;
   const t=TODAY(),ty=t.slice(0,4);
-  $("#tlf").innerHTML=Object.entries(TLK).map(([k,[i,n]])=>`<button class="chip ${tlK.has(k)?"on":""}" data-k="${k}">${i} ${n} <small>${TLE.filter(e=>e.kind===k).length}</small></button>`).join("");
+  $("#tlf").innerHTML=Object.entries(TLK).map(([k,[i,n]])=>`<button class="chip ${tlK.has(k)?"on":""}" aria-pressed="${tlK.has(k)}" data-k="${k}">${i} ${n}</button>`).join("");
   $("#tlo").textContent=tlNew?"↓ Newest first":"↑ Oldest first";
   let ev=TLE.filter(e=>tlK.has(e.kind));if(tlNew)ev=[...ev].reverse();
+  $("#tlcount").textContent=`Showing ${ev.length} of ${TLE.length} events`;
   const groups=[];for(const e of ev){const y=e.date==="TBA"?"TBA":e.date.slice(0,4);if(!groups.length||groups.at(-1)[0]!==y)groups.push([y,[]]);groups.at(-1)[1].push(e)}
   let now=0;
   $("#tl").innerHTML=groups.map(([y,es])=>`<div class="tly${y===ty?" cur":""}"><h3>${y==="TBA"?"TBA":y}</h3><div>${es.map(e=>{
@@ -378,7 +389,10 @@ function deep(){
   if((VERS.includes(+h)||h==="all")&&document.getElementById("vtabs"))pickVer(h);
   else if(h.startsWith("f-")&&ALL.some(f=>f.id===h.slice(2)))openModal(h.slice(2));
   else if(h.startsWith("ws-")){if(!document.getElementById(h)&&document.getElementById("vtabs"))pickVer("all");document.getElementById(h)?.scrollIntoView({block:"center"})}
-  else if(h.startsWith("gy-")){const r=document.getElementById(h);if(r){r.classList.add("open");r.scrollIntoView({block:"center"})}}
+  else if(h.startsWith("gy-")&&document.getElementById("gy")){
+    if(!document.getElementById(h)&&GY.some(g=>"gy-"+slug(g.n)===h)){$("#gyf").reset();renderGY()}
+    const r=document.getElementById(h);if(r){r.open=true;r.scrollIntoView({block:"center"})}
+  }
 }
 addEventListener("hashchange",deep);deep();
 </script>
