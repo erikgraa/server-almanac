@@ -4,6 +4,12 @@ All notable changes to The Server Almanac. The format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+### Changed
+
+- Simplified Home with an open-book favicon and a direct link to the feature catalog; removed duplicate buttons, stats and the lifecycle chart. The release cards now link to the full chart on Support.
+- Moved “Did you know?” below the quiz on Trivia. Search and slideshow links point there, and existing homepage bookmarks redirect.
+- Added a link from the vNext introduction to Microsoft's guide for trying Server Insider builds in a lab.
+
 ## [0.9.2] - 2026-12-04
 
 ### Changed
@@ -81,7 +87,8 @@ First public release.
 - 🔌 Static JSON API, RSS and JSON Feed.
 - 🧪 vNext build log with snapshots for each build and tracked changes between preview builds.
 
-[Unreleased]: https://github.com/erikgraa/server-almanac/compare/v0.9.1...HEAD
+[Unreleased]: https://github.com/erikgraa/server-almanac/compare/v0.9.2...HEAD
+[0.9.2]: https://github.com/erikgraa/server-almanac/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/erikgraa/server-almanac/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/erikgraa/server-almanac/compare/v0.8.0...v0.9.0
 [0.8.0]: https://github.com/erikgraa/server-almanac/compare/v0.7.0...v0.8.0
