@@ -81,7 +81,12 @@ const GY=[
  {n:"Windows Internal Database (WID)",c:"Other",e:{2025:"d"},x:"Used by AD FS, IPAM, RD Connection Broker and WSUS. Will be removed later.",rep:"SQL Server (Express or full)"},
  {n:"WMIC",c:"Management",e:{2025:"d,f",2028:"r"},x:"A Feature on Demand in 2025 and removed in 2028. WMI itself stays.",rep:"PowerShell CIM cmdlets"},
  {n:"VBScript",c:"Management",e:{2025:"d,f",2028:"r"},x:'Inventory every .vbs script your servers run, including scheduled tasks and setup scripts. Port each one you still need to a native Windows tool or PowerShell before upgrading. For licensing automation that calls slmgr.vbs, use the <a href="https://learn.microsoft.com/en-us/powershell/module/oslicense/">OSLicense module</a> where available. For example, Get-OSLicenseInfo reads Windows licensing information. The module requires Windows PowerShell 5.1.',rep:"Native Windows tools or PowerShell; JavaScript for web pages"},
- {n:"WSUS",c:"Management",e:{2025:"d",2028:"r"},x:"No longer developed in 2025. The role is removed from 2028, but WSUS on earlier releases can still patch 2028.",rep:"Azure Update Manager, Intune or Autopatch"},
+ {n:"WSUS",c:"Management",e:{2025:"d",2028:"r"},x:"No longer developed in 2025. The role is removed from 2028, but WSUS on earlier releases can still patch 2028.",rep:"Keep a supported WSUS host, or evaluate Azure Update Manager, Intune or Autopatch",migration:{
+   steps:["List the WSUS hosts, the clients they serve, and which networks are disconnected or require explicit update approvals.",
+     "Separate the host upgrade from the client upgrade. The 2028 preview removes the server role. A WSUS host on an earlier supported release, including Server 2025, remains supported for that release's lifecycle and can deliver updates to Server 2028.",
+     "Pilot an approved update on a representative client. Confirm it installs and reports success through the intended patching path before retiring a WSUS host."],
+   note:"For disconnected environments, Microsoft is investing in this scenario and directs customers to the <a href='https://aka.ms/WSTAP'>Windows Server TAP team</a> about previews of disconnected server patching technologies. These previews are not a generally available WSUS replacement.",
+   guide:"https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server?tabs=ws28-preview",label:"Microsoft: Windows Server 2028 preview removals"}},
  {n:"RC4 in Kerberos",c:"Security",e:{2025:"d"},x:"Kerberos tickets that use RC4 have weaker protection than tickets that use AES. Check domain controller logs for accounts and devices still using RC4, and confirm they can use AES before disabling RC4.",securitySource:"https://learn.microsoft.com/en-us/windows-server/security/kerberos/detect-remediate-rc4-kerberos",rep:"AES-SHA1"},
  {n:"DES",c:"Security",e:{2025:"r"},x:"Disabled since 2008 R2 and removed from 2025.",rep:"AES"},
  {n:"Internet Explorer 11",c:"Web",e:{2025:"r"},x:"Retired in June 2022 and removed from 2025.",rep:"IE mode in Microsoft Edge"},
@@ -90,7 +95,11 @@ const GY=[
  // 2028
  {n:"BranchCache",c:"Networking",e:{2028:"d"},x:"Deprecated beginning with 2028.",rep:"Plan a transition"},
  {n:"Windows Deployment Services role",c:"Deployment",e:{2028:"d"},x:"The whole WDS role, including PXE, is deprecated.",rep:"Configuration Manager PXE responder without WDS"},
- {n:"Windows PowerShell 5.1",c:"Management",e:{2028:"d"},x:"Still installed alongside PowerShell 7 in the 2028 preview, but no longer in active development.",rep:"PowerShell 7"},
+ {n:"Windows PowerShell 5.1",c:"Management",e:{2028:"d"},x:"Still installed alongside PowerShell 7 in the 2028 preview, but no longer in active development.",rep:"PowerShell 7",migration:{
+   steps:["Inventory scripts, owners, execution accounts and launchers. Scheduled tasks and CI jobs that call powershell.exe still run 5.1 after PowerShell 7 is installed alongside it.",
+     "Record the module versions each critical script actually loads. Identify 5.1-only dependencies and use that list to choose which jobs to migrate first.",
+     "Run one low-risk job with pwsh under the same account and with the same inputs. Compare output, exit status and side effects before switching its launcher."],
+   guide:"https://learn.microsoft.com/en-us/powershell/scripting/whats-new/migrating-from-windows-powershell-51-to-powershell-7",label:"Microsoft: Migrate from Windows PowerShell 5.1 to PowerShell 7"}},
  {n:"Windows Sockets Direct",c:"Networking",e:{2028:"d,o"},x:"SAN endpoint creation is disabled by default. NetworkDirect and SMB Direct are not affected.",rep:"NetworkDirect / RDMA"},
  {n:"DirectAccess",c:"Networking",e:{2028:"r"},x:"Removed in 2028.",rep:"Always On VPN"},
  {n:"PPTP and L2TP remote access",c:"Networking",e:{2028:"r"},x:"Removed in 2028.",rep:"IKEv2 or SSTP"},

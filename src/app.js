@@ -119,7 +119,9 @@ function renderGY(){
       const missing=g.rep==="–"||g.rep==="None";
       const guidance=g.rep==="–"?"Not documented":g.rep==="None"?"No replacement":g.rep;
       const detail=`<span aria-hidden="true">${g.securitySource?"🛡️":"💡"}</span><div><b>${g.securitySource?"Security context":"Field note"}</b> · ${g.c}<br>${g.x}${g.securitySource?` <a href="${g.securitySource}">Source</a>`:""}</div>`;
-      return `<details class="gyentry" id="gy-${slug(g.n)}"><summary><strong>${g.n}</strong><span>${events}</span><span class="gyrep${missing?" missing":""}"><span class="gyreplabel">Next step: </span>${guidance}</span></summary><div class="gynote">${detail}</div></details>`;
+      const row=`<details class="gyentry" id="gy-${slug(g.n)}"><summary><strong>${g.n}</strong><span>${events}</span><span class="gyrep${missing?" missing":""}"><span class="gyreplabel">Next step: </span>${guidance}</span></summary><div class="gynote">${detail}</div></details>`;
+      const m=g.migration;
+      return m?`<article class="gymigration">${row}<div class="gyplan"><h4>Plan your migration</h4><ol>${m.steps.map(step=>`<li>${step}</li>`).join("")}</ol>${m.note?`<p>${m.note}</p>`:""}<a href="${m.guide}">${m.label}</a></div></article>`:row;
     }).join("");
   }).join("")||`<p>No matches. Try another release, status or search term.</p>`;
 }

@@ -9,6 +9,7 @@ All notable changes to The Server Almanac. The format follows [Keep a Changelog]
 - Simplified Home with an open-book favicon and a direct link to the feature catalog; removed duplicate buttons, stats and the lifecycle chart. The release cards now link to the full chart on Support.
 - Moved “Did you know?” below the quiz on Trivia. Search and slideshow links point there, and existing homepage bookmarks redirect.
 - Added a link from the vNext introduction to Microsoft's guide for trying Server Insider builds in a lab.
+- PowerShell 5.1 and WSUS entries now show migration checklists and Microsoft guidance without expanding the row.
 
 ## [0.9.2] - 2026-12-04
 
