@@ -43,20 +43,8 @@ const prevName=v=>({2019:"Windows Server 2016",2022:"Windows Server 2019",2025:"
 const nD=GY.filter(g=>Object.values(g.e).some(t=>t.includes("d"))).length, nR=GY.filter(g=>Object.values(g.e).some(t=>t.includes("r"))).length;
 $("#feature-count").textContent=`${ALL.length} `;
 
-/* releases + gantt */
+/* releases */
 $("#rel").innerHTML=REL.filter(r=>!r.hidden).map(r=>`<div class="vc-${r.v}" onclick="location.href='features.html#${r.v}'"><div class="yr">${r.v}</div><b>${r.tag}</b><dl>${lcOf(r.v)?`<dt>Status</dt><dd>${spill(supState(lcOf(r.v)))}${LS&&LS.v===r.v?` <span class="lsbadge">LATEST</span>`:""}</dd>`:""}<dt>GA</dt><dd>${r.ga}</dd><dt>Build</dt><dd>${r.build}${r.ver?` (${r.ver})`:""}</dd>${r.ms?`<dt>Mainstream</dt><dd>until ${r.ms}</dd><dt>Extended</dt><dd>until ${r.es}</dd>`:`<dt>Preview</dt><dd>expires ${r.pv}</dd>`}</dl><p>${r.blurb}</p>${r.v===2028?`<a class="tag" href="vnext.html" onclick="event.stopPropagation()" style="margin-top:8px;display:inline-block">🧪 ${PV.length} preview builds · build log →</a>`:""}</div>`).join("");
-(function(){
-  const y0=2016,y1=2036,P=d=>((new Date(d)-new Date(y0+"-01-01"))/(new Date(y1+"-01-01")-new Date(y0+"-01-01"))*100).toFixed(2)+"%";
-  const now=P(new Date().toISOString().slice(0,10));
-  let h=REL.map(r=>{
-    let bars;
-    if(r.ms)bars=`<div class="gbar ms" style="left:${P(r.ga)};width:calc(${P(r.ms)} - ${P(r.ga)})">Mainstream</div><div class="gbar es" style="left:${P(r.ms)};width:calc(${P(r.es)} - ${P(r.ms)})">Extended → ${r.es.slice(0,4)}</div>`;
-    else bars=`<div class="gbar pv" style="left:${P("2026-01-15")};width:calc(${P(r.pv)} - ${P("2026-01-15")})">Preview</div><div class="gbar es" style="left:${P(r.pv)};width:calc(${P("2035-12-31")} - ${P(r.pv)});opacity:.35">GA TBA…</div>`;
-    return `<div class="grow vc-${r.v}"><b>${r.v===2028?`2028<small style="display:block;font-weight:500;font-size:11px;color:var(--mut)">vNext · preview</small>`:r.v}</b><div class="gtrack">${bars}<div class="gnow" style="left:${now}"></div></div></div>`;
-  }).join("");
-  h+=`<div class="gaxis">${Array.from({length:(y1-y0)/2+1},(_,i)=>y0+i*2).map(y=>`<span style="left:${P(y+"-01-01")}">${y}</span>`).join("")}</div>`;
-  $("#gantt").innerHTML=h;
-})();
 
 /* features */
 let curV=LS?String(LS.v):"all",cur="All",q="";
