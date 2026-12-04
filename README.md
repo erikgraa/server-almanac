@@ -8,14 +8,14 @@
 
 | Page | |
 |---|---|
-| 🏠 **Home** | Release headlines, "Did you know?" facts and a slideshow |
+| 🏠 **Home** | Release headlines and an overview of the Almanac |
 | 🧩 **Features** | Every feature by release, with its significance, the before/after and PowerShell to enable or disable it. Shows the ✅ latest supported release |
 | 🧪 **vNext log** | Each 2028 preview build with highlights, the features it introduced and tracked data changes between builds |
 | 🗓️ **Timeline** | Releases, support milestones, preview builds, feature waves and removals in date order |
 | 🛟 **Support** | End-of-support countdowns, mainstream/extended/ESU dates, the latest update per release and a build checker |
 | 🪦 **Graveyard** | Filter by status or release to see each item's milestones and replacement, then expand the row for migration guidance |
 | 🌳 **Lineage** | Compare capabilities release by release, with introductions, updates and removals labelled |
-| 🎲 **Trivia** | A quiz and fun facts |
+| 🎲 **Trivia** | A quiz and the “Did you know?” fact collection |
 | 🔌 **API** | Static JSON, RSS and JSON Feed |
 
 🌗 Light and dark themes follow your system setting. Use the nav toggle or <kbd>t</kbd> to switch. Every page also has its own link preview image.
