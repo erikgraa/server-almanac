@@ -48,7 +48,7 @@ const PAGES = [
 ];
 const TABS = [{ f: "index.html", ic: "🏠", nav: "Home" }, ...PAGES];
 const navHtml = cur => `<nav><div class="wrap">${pick(/<div class="logo">[\s\S]*?<\/div>/).replace(/^<div class="logo">([\s\S]*)<\/div>$/, '<a class="logo" href="index.html">$1</a>')}<span class="tagline">Windows Server, from shipped to vNext.</span><span class="nsp"></span><button class="sbtn" onclick="openSearch()" title="Search (/ or Ctrl+K)" aria-label="Search">🔍<kbd>/</kbd></button><button class="sbtn tbtn" onclick="toggleTheme()" title="Light or dark theme (t)" aria-label="Toggle light or dark theme"><span class="t-dk">🌙</span><span class="t-lt">☀️</span></button>${pick(/<button class="btn" onclick="openShow[\s\S]*?<\/button>/)}</div><div class="pnav"><div class="wrap" role="navigation" aria-label="Pages">${TABS.map(p => `<a href="${p.f}"${p.f === cur ? ` class="on" aria-current="page"` : ""}><span class="pi" aria-hidden="true">${p.ic}</span>${p.nav}</a>`).join("")}</div></div></nav>`;
-const footer = `<footer><div class="wrap"><div class="fnav">${TABS.map(p => `<a href="${p.f}">${p.ic} ${p.nav}</a>`).join("")}<a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a></div><p>The Server Almanac is an independent community project. It is not affiliated with or endorsed by Microsoft. Facts come from Microsoft Learn, Tech Community and Support (see <a href="api.html#sources">sources</a>). Windows Server 2028 is in preview and details can change.</p><p class="fver"><a href="${REPO}/blob/main/CHANGELOG.md" title="Changelog">v${VERSION}</a> · <a href="${REPO}">GitHub</a> · <a href="#" onclick="openKeys();return false">⌨️ Shortcuts</a></p></div></footer>`;
+const footer = `<footer><div class="wrap"><div class="fnav">${TABS.map(p => `<a href="${p.f}">${p.ic} ${p.nav}</a>`).join("")}<a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a></div><p>The Server Almanac is an independent community project. It is not affiliated with or endorsed by Microsoft. Facts come from Microsoft Learn, Tech Community and Support (see <a href="api.html#sources">sources</a>). Windows Server 2028 is in preview and details can change.</p><p class="fver"><a href="${REPO}/blob/main/CHANGELOG.md" title="Changelog">v${VERSION}</a> · <a href="${REPO}">GitHub</a> · <a href="https://blog.graa.dev">Erik’s blog</a> · <a href="#" onclick="openKeys();return false">⌨️ Shortcuts</a></p></div></footer>`;
 const tail = P1.slice(P1.indexOf('<div class="modal"'));
 const doc = (f, title, desc, main) => headTop.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("almanac-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
@@ -112,6 +112,7 @@ const vlabel = v => v === 2028 ? "Windows Server 2028 vNext (preview)" : `Window
 const feature = f => ({
   id: f.id, version: f.ver, name: f.name, icon: f.ic, category: f.cat,
   status: f.status, status_label: STATUS[f.status][0],
+  ...(f.available_from ? { available_from: f.available_from } : {}),
   ...(f.build && f.build !== "n/a" ? { build: f.build } : {}),
   summary: text(f.sum), summary_html: f.sum, why_html: f.why,
   before: { release: PREV[f.ver], html: f.prev }, after: { release: `Windows Server ${f.ver}`, html: f.now },
@@ -316,7 +317,7 @@ const items = [
     summary: r.blurb,
   })),
   ...FEATS.map(f => ({
-    id: `almanac:feature:${f.id}`, url: f.url, date: relDate(f.version),
+    id: `almanac:feature:${f.id}`, url: f.url, date: f.available_from || relDate(f.version),
     title: `${f.icon} ${f.name} · ${vlabel(f.version)}`, tags: ["feature", String(f.version), f.category, f.status_label],
     html: `<p>${f.summary_html}</p><h4>Why it matters</h4><p>${f.why_html}</p><h4>Before (${f.before.release})</h4><p>${f.before.html}</p><h4>Now (${f.after.release})</h4><p>${f.after.html}</p>${f.powershell.length ? `<h4>PowerShell</h4>${f.powershell.map(p => `<p><b>${esc(p.title)}</b>${p.verified ? "" : " (unverified)"}</p><pre><code>${esc(p.code)}</code></pre>`).join("")}` : ""}`,
     summary: f.summary,

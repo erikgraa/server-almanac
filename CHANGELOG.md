@@ -6,6 +6,10 @@ All notable changes to The Server Almanac. The format follows [Keep a Changelog]
 
 ### Changed
 
+- Linked Erik's blog in the footer and noted the reported PowerShell 7.6.9 LTS version for preview build 29706.
+- Added the Almanac author's firsthand report from the Ignite 2026 Windows Server pre-day on ACME for AD CS, distinct from Microsoft's public statement on automatic certificate management.
+- Added post-quantum certificate signing in AD CS under Server 2025 (May 2026 update), distinct from hybrid TLS key exchange in vNext.
+- Corrected the vMode release timeline: it reached GA in Windows Admin Center 2611, independently of Windows Server 2028.
 - Simplified Home with an open-book favicon and a direct link to the feature catalog; removed duplicate buttons, stats and the lifecycle chart. The release cards now link to the full chart on Support.
 - Added a compact “Did you know?” card above the homepage release overview. It opens with a random 2028 or general fact, then lets you browse all releases. Existing Trivia fact bookmarks redirect there.
 - Features and Sunset & Graveyard now open on the 2028 vNext preview. Other releases remain selectable.

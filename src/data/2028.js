@@ -19,7 +19,7 @@ const S={
   wds:"https://support.microsoft.com/servicing/os/windows/docs/2026/09/windows-deployment-services-deprecation-in-the-next-windows-server-release",
   ps7mig:"https://learn.microsoft.com/en-us/powershell/scripting/whats-new/migrating-from-windows-powershell-51-to-powershell-7"
 };
-const STATUS={shipped:["Shipped in preview","st-shipped"],partial:["Partial","st-partial"],roadmap:["Announced only","st-roadmap"],ea:["Early access","st-ea"]};
+const STATUS={shipped:["Shipped in preview","st-shipped"],partial:["Partial","st-partial"],roadmap:["Announced only","st-roadmap"],reported:["Reported · unconfirmed","st-roadmap"],ea:["Early access","st-ea"]};
 
 const F28=[
 {id:"hardened",ic:"🛡️",name:"Hardened Server Core",cat:"Security",status:"shipped",build:"29706",
@@ -116,7 +116,7 @@ Restart-Computer`},
 {id:"pqc",ic:"🧬",name:"Post-quantum TLS (hybrid ML-KEM)",cat:"Security",status:"partial",build:"≤29602",
  sum:"TLS can use hybrid key exchange groups: X25519_MLKEM768, SecP256r1_MLKEM768 and SecP384r1_MLKEM1024.",
  why:"It protects against \"harvest now, decrypt later\" attacks, where traffic recorded today could be decrypted by a future quantum computer.",
- v25:"Only classical ECDHE key exchange.",
+ v25:"For certificate signatures, AD CS already supports ML-DSA with the May 2026 update or later. Certificate signing and TLS key exchange are separate capabilities.",
  v28:"Hybrid post-quantum key exchange, included in the hardened Server Core cryptography layer. Microsoft has also announced automatic certificate management, with no details yet.",
  notes:["Known issue: a race condition can crash LSASS when a TLS server negotiates hybrid groups. The workaround is to disable the hybrid groups with TLS cmdlets or Group Policy (see the Microsoft Learn page on TLS supported groups)."],
  ps:[{t:"Inspect TLS groups",v:0,c:`# Not documented for 2028. Assumes the TLS module's curve cmdlets list the groups.
@@ -137,11 +137,11 @@ dsregcmd /status`}],
  sum:"PowerShell 7 ships with the OS. Windows PowerShell 5.1 stays installed alongside it.",
  why:"You no longer need to install PowerShell 7 yourself, and you can use it on day one. Windows PowerShell 5.1 is now deprecated, so this is the time to move.",
  v25:"Only Windows PowerShell 5.1 is included.",
- v28:"PowerShell 7 and 5.1 both ship. 5.1 is deprecated.",
+ v28:"Build 29706 is reported to include PowerShell 7.6.9 (LTS) alongside Windows PowerShell 5.1. The patch version may change in later builds.",
  notes:["See Microsoft's guide to migrating from Windows PowerShell 5.1 to PowerShell 7."],
- ps:[{t:"Check versions",v:0,c:`pwsh -NoLogo -Command '$PSVersionTable.PSVersion'
+ ps:[{t:"Check versions",v:1,c:`pwsh -NoLogo -Command '$PSVersionTable.PSVersion'
 powershell.exe -NoLogo -Command '$PSVersionTable.PSVersion'`}],
- src:["whatsnew","ps7mig"]},
+ src:["whatsnew","ps7mig","https://github.com/PowerShell/PowerShell/releases/tag/v7.6.9"]},
 
 {id:"smb",ic:"📂",name:"SMB Policy Controller",cat:"Storage",status:"shipped",build:"29706",
  sum:"Declare what a share is for, such as departmental files or app data, and pick a security or performance profile. The controller applies the settings and corrects drift.",
@@ -152,12 +152,19 @@ powershell.exe -NoLogo -Command '$PSVersionTable.PSVersion'`}],
  ps:[],src:["whatsnew"]},
 
 {id:"wac",ic:"🖥️",name:"WAC Virtualization Mode (GA)",cat:"Management",status:"shipped",build:"n/a",
- sum:"Windows Admin Center Virtualization Mode is generally available. It manages individual servers and virtualized infrastructure as a single fabric.",
+ sum:"Virtualization Mode became generally available in Windows Admin Center 2611 on November 16, 2026. It manages Hyper-V hosts and clusters together.",
  why:"It gives a modern, free alternative to SCVMM for managing Hyper-V at scale.",
- v25:"WAC in standard mode.",
- v28:"vMode is generally available alongside the 2028 launch.",
- notes:["Microsoft hasn't said whether it ships in the box or as a separate download. See aka.ms/WACvMode."],
- ps:[],src:["ignite","resources"]},
+ v25:"On Windows Server 2025, Windows Admin Center is a separate download, not a built-in server feature.",
+ v28:"vMode is available now; its release does not depend on Windows Server 2028 reaching general availability.",
+ notes:["Choose Virtualization Mode during Windows Admin Center setup. Administration Mode uses the same installer."],
+ ps:[],src:["https://techcommunity.microsoft.com/blog/windows-admin-center-blog/virtualization-mode-in-windows-admin-center-is-now-generally-available/4573651","https://learn.microsoft.com/windows-server/manage/windows-admin-center/deploy/install","ignite"]},
+
+{id:"acme",ic:"📜",name:"ACME for AD CS?",cat:"Identity",status:"reported",build:"n/a",
+ sum:`<a href="https://blog.graa.dev" onclick="event.stopPropagation()">Erik</a> heard ACME mentioned in connection with Active Directory Certificate Services at the Ignite 2026 Windows Server pre-day. Microsoft's public preview notes do not confirm ACME support.`,
+ why:"ACME (Automatic Certificate Management Environment) is a standard protocol clients can use to request and renew certificates. Native AD CS support would simplify renewals for applications that already use ACME.",
+ v25:"Existing AD CS deployments can use certificate autoenrollment. That mechanism is not ACME.",
+ v28:`Microsoft describes an investment in <a href="${S.ignite}#:~:text=automatic%20certificate%20management">automatic certificate management</a>, but does not name ACME, specify an AD CS integration, or identify a build to test.`,
+ notes:["Treat the pre-day report as a lead, not a rollout commitment."],ps:[],src:["ignite","whatsnew","https://www.rfc-editor.org/rfc/rfc8555"]},
 
 {id:"cvm",ic:"🧱",name:"Confidential VMs",cat:"Hyper-V",status:"roadmap",build:"n/a",
  sum:"Microsoft says Confidential VM support \"begins a journey to support integrity-protected runtimes on supported CVM hardware\".",
