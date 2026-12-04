@@ -1,0 +1,406 @@
+{
+  "build": "29706",
+  "release": {
+    "build": "29706",
+    "servicing_version": "vNext preview",
+    "preview_expires": "2027-10-15",
+    "tagline": "The hardened-by-default release (preview)",
+    "headlines": [
+      "🛡️ Hardened Server Core (CIS/STIG)",
+      "🔐 Trusted Launch for Hyper-V VMs",
+      "💾 ReFS boot volume",
+      "⚡ NVMe-over-Fabrics initiator",
+      "🐚 PowerShell 7 in-box",
+      "🪪 Entra ID join + Intune",
+      "🩺 Quick Machine Recovery",
+      "🧬 Post-quantum TLS (hybrid ML-KEM)"
+    ]
+  },
+  "features": [
+    {
+      "id": "hardened",
+      "name": "Hardened Server Core",
+      "status": "shipped",
+      "build": "29706",
+      "category": "Security",
+      "summary": "New Server Core installs boot with hundreds of security settings already on, aligned with the CIS and DISA STIG benchmarks.",
+      "now": "Secure by default from first boot, across six layers: identity and authentication, network exposure, cryptography (modern TLS and hybrid ML-KEM key exchange), privileged access, code integrity, and remote access and observability.",
+      "notes": [
+        "Applies to new Server Core installs only.",
+        "Legacy protocols, legacy authentication and some management tools or scripts may break.",
+        "Not hardened yet: NTLM blocking, Secure Boot and DMA requirements, kernel shadow stacks, print and RPC hardening, logon banner.",
+        "gpresult and RSOP report these settings as \"Not Configured\". Use MSHardenedPolicyEval to see what is in force.",
+        "Microsoft says the cmdlet names may change in a later preview flight."
+      ],
+      "powershell": [
+        {
+          "title": "Score and inspect",
+          "code": "# Show how well the server matches the hardened baseline\nGet-MSHardenedPolicyScore | Format-Table Name, PassingPolicyCount, PolicyCount, Score\n\n# List the policy categories\nGet-MSHardenedPolicyCategories",
+          "verified": true
+        },
+        {
+          "title": "Disable (revert) one category",
+          "code": "# Preview first, then revert the RemoteManagement category\nRestore-MSHardenedPolicy -Category RemoteManagement -WhatIf\nRestore-MSHardenedPolicy -Category RemoteManagement",
+          "verified": true
+        },
+        {
+          "title": "Enable (re-apply) one category",
+          "code": "Set-MSHardenedPolicy -Category RemoteManagement -WhatIf\nSet-MSHardenedPolicy -Category RemoteManagement",
+          "verified": true
+        },
+        {
+          "title": "CLI equivalent",
+          "code": "# Read-only evaluation (-v verbose, -ap apply, -rp revert, -l log)\n& \"$env:SystemRoot\\System32\\MSHardenedPolicyEval.exe\" -v",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "tl",
+      "name": "Trusted Launch for Hyper-V VMs",
+      "status": "partial",
+      "build": "29621",
+      "category": "Hyper-V",
+      "summary": "Gen 2 VMs can use Secure Boot, a virtual TPM and encrypted guest state together, in the same Trusted Launch model Azure uses.",
+      "now": "A new -GuestStateIsolationType TrustedLaunch option on New-VM, backed by the IGVmAgent service and the IsolatedGuestVm feature.",
+      "notes": [
+        "Not supported in this preview: moving the VM to another server, failover clusters, Hyper-V Replica, boot integrity verification, and Windows Admin Center."
+      ],
+      "powershell": [
+        {
+          "title": "Enable on the host",
+          "code": "Install-WindowsFeature -Name Hyper-V -IncludeManagementTools -Restart\n\nNew-Item -Path \"HKLM:\\SOFTWARE\\Microsoft\\AszIgvmAgent\" -Force\nNew-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\AszIgvmAgent\" -Name \"TvmWinServer\" -Value 1 -PropertyType DWord -Force\nEnable-WindowsOptionalFeature -Online -FeatureName \"IsolatedGuestVm\" -NoRestart\n\nGet-Service -Name \"IGVmAgent\"",
+          "verified": true
+        },
+        {
+          "title": "Create and verify a Trusted Launch VM",
+          "code": "New-VM -Name \"tl-vm01\" -Generation 2 -GuestStateIsolationType TrustedLaunch `\n  -SwitchName \"vSwitch\" -VHDPath \"D:\\VMs\\tl-vm01.vhdx\" -Path \"D:\\VMs\"\n\n(Get-VM -Name \"tl-vm01\").GuestStateIsolationType   # TrustedLaunch",
+          "verified": true
+        },
+        {
+          "title": "Disable on the host",
+          "code": "# Not documented. These are the reverse of the enable steps:\nDisable-WindowsOptionalFeature -Online -FeatureName \"IsolatedGuestVm\"\nRemove-ItemProperty -Path \"HKLM:\\SOFTWARE\\Microsoft\\AszIgvmAgent\" -Name \"TvmWinServer\"",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "refs",
+      "name": "ReFS Boot",
+      "status": "shipped",
+      "build": "29531",
+      "category": "Storage",
+      "summary": "You can install Windows on a ReFS-formatted system volume and boot from it, chosen in Setup.",
+      "now": "You can choose ReFS for C: in Setup.",
+      "notes": [
+        "Requires UEFI. Gen 1 VMs aren't supported.",
+        "Setup creates a WinRE partition of at least 2 GB. If you delete it and extend C: into the space, you can only recover with a clean install.",
+        "There is no switch to convert an existing volume. You choose ReFS at install time."
+      ],
+      "powershell": [
+        {
+          "title": "Check the file system of the boot volume",
+          "code": "fsutil fsinfo volumeInfo C:\n\n# Or with PowerShell\nGet-Volume -DriveLetter C | Select-Object DriveLetter, FileSystemType",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "nvmeof",
+      "name": "NVMe-over-Fabrics initiator",
+      "status": "partial",
+      "build": "29550",
+      "category": "Storage",
+      "summary": "A built-in initiator for NVMe/TCP and NVMe/RDMA (RoCE and iWARP) that shows remote NVMe namespaces as local Windows disks.",
+      "now": "A native NVMe-oF initiator, managed with nvmeofutil.exe.",
+      "notes": [
+        "Preview: command line only, no multipathing, and limited recovery from some network failures.",
+        "PowerShell cmdlets are not available yet."
+      ],
+      "powershell": [
+        {
+          "title": "Discover and connect (elevated)",
+          "code": "nvmeofutil.exe list -t ia                 # initiator adapters\nnvmeofutil.exe list -t hg -ia 1           # host gateways\n\nnvmeofutil.exe add -t sp -ia 1 -hg 1 -dy true -pi 0 `\n  -nq nqn.2014-08.org.example:subsys1 -ta 10.0.0.50 -ts 4420\n\nnvmeofutil.exe connect -ia 1 -sp 1\n\nGet-Disk   # the namespace appears as a disk",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "nvme",
+      "name": "Native NVMe storage, on by default",
+      "status": "partial",
+      "build": "n/a",
+      "category": "Storage",
+      "summary": "Microsoft's Ignite blog says Windows Server 2028 \"adds native NVMe storage enabled by default\".",
+      "now": "The native NVMe stack is enabled by default.",
+      "notes": [
+        "No dedicated documentation, build number or performance figures are published yet."
+      ],
+      "powershell": []
+    },
+    {
+      "id": "qmr",
+      "name": "Quick Machine Recovery",
+      "status": "shipped",
+      "build": "29574",
+      "category": "Resilience",
+      "summary": "After repeated boot failures, the server starts a network-connected WinRE, downloads a Microsoft-published fix from Windows Update, applies it and reboots.",
+      "now": "Built in from build 29574.",
+      "notes": [
+        "It only helps when Microsoft has published a fix for the problem.",
+        "GPO path: Computer Configuration → Administrative Templates → System → Quick Machine Recovery. Settings: Enable Cloud Remediation, Enable Auto Remediation, Recovery Retry Interval (0–4320 min) and Total Recovery Wait Time (1–4320 min, default 180)."
+      ],
+      "powershell": [
+        {
+          "title": "Test the recovery flow (elevated)",
+          "code": "reagentc.exe /SetRecoveryTestmode\nreagentc.exe /BootToRe\nRestart-Computer",
+          "verified": true
+        },
+        {
+          "title": "Check WinRE status",
+          "code": "reagentc.exe /info",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "pqc",
+      "name": "Post-quantum TLS (hybrid ML-KEM)",
+      "status": "partial",
+      "build": "≤29602",
+      "category": "Security",
+      "summary": "TLS can use hybrid key exchange groups: X25519_MLKEM768, SecP256r1_MLKEM768 and SecP384r1_MLKEM1024.",
+      "now": "Hybrid post-quantum key exchange, included in the hardened Server Core cryptography layer. Microsoft has also announced automatic certificate management, with no details yet.",
+      "notes": [
+        "Known issue: a race condition can crash LSASS when a TLS server negotiates hybrid groups. The workaround is to disable the hybrid groups with TLS cmdlets or Group Policy (see the Microsoft Learn page on TLS supported groups)."
+      ],
+      "powershell": [
+        {
+          "title": "Inspect TLS groups",
+          "code": "# Not documented for 2028. Assumes the TLS module's curve cmdlets list the groups.\nGet-TlsEccCurve",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "entra",
+      "name": "Entra ID join and Intune management",
+      "status": "shipped",
+      "build": "29706",
+      "category": "Identity",
+      "summary": "Join a server to Entra ID from Settings in the same way as a Windows 11 PC, sign in with Entra accounts, and manage it with Intune.",
+      "now": "Settings → Accounts → Access work or school. Entra-joined servers enroll in Intune automatically. Hybrid-joined servers enroll through Group Policy.",
+      "notes": [
+        "Intune server enrollment is off by default in the preview and meant for non-production evaluation.",
+        "It works alongside Azure Arc: Intune manages the endpoint, and Arc handles infrastructure, monitoring and governance."
+      ],
+      "powershell": [
+        {
+          "title": "Check join state",
+          "code": "# dsregcmd is the standard Windows join-status tool. Not documented for 2028.\ndsregcmd /status",
+          "verified": false
+        }
+      ]
+    },
+    {
+      "id": "ps7",
+      "name": "PowerShell 7 included",
+      "status": "shipped",
+      "build": "29706",
+      "category": "Management",
+      "summary": "PowerShell 7 ships with the OS. Windows PowerShell 5.1 stays installed alongside it.",
+      "now": "Build 29706 is reported to include PowerShell 7.6.9 (LTS) alongside Windows PowerShell 5.1. The patch version may change in later builds.",
+      "notes": [
+        "See Microsoft's guide to migrating from Windows PowerShell 5.1 to PowerShell 7."
+      ],
+      "powershell": [
+        {
+          "title": "Check versions",
+          "code": "pwsh -NoLogo -Command '$PSVersionTable.PSVersion'\npowershell.exe -NoLogo -Command '$PSVersionTable.PSVersion'",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "smb",
+      "name": "SMB Policy Controller",
+      "status": "shipped",
+      "build": "29706",
+      "category": "Storage",
+      "summary": "Declare what a share is for, such as departmental files or app data, and pick a security or performance profile. The controller applies the settings and corrects drift.",
+      "now": "Profiles for each share and for the whole server, with automatic drift reconciliation.",
+      "notes": [
+        "Microsoft Learn says it is configured \"by using PowerShell\" but doesn't name the cmdlets yet."
+      ],
+      "powershell": []
+    },
+    {
+      "id": "wac",
+      "name": "WAC Virtualization Mode (GA)",
+      "status": "shipped",
+      "build": "n/a",
+      "category": "Management",
+      "summary": "Virtualization Mode became generally available in Windows Admin Center 2611 on November 16, 2026. It manages Hyper-V hosts and clusters together.",
+      "now": "vMode is available now; its release does not depend on Windows Server 2028 reaching general availability.",
+      "notes": [
+        "Choose Virtualization Mode during Windows Admin Center setup. Administration Mode uses the same installer."
+      ],
+      "powershell": []
+    },
+    {
+      "id": "acme",
+      "name": "ACME for AD CS?",
+      "status": "reported",
+      "build": "n/a",
+      "category": "Identity",
+      "summary": "Erik heard ACME mentioned in connection with Active Directory Certificate Services at the Ignite 2026 Windows Server pre-day. Microsoft's public preview notes do not confirm ACME support.",
+      "now": "Microsoft describes an investment in automatic certificate management, but does not name ACME, specify an AD CS integration, or identify a build to test.",
+      "notes": [
+        "Treat the pre-day report as a lead, not a rollout commitment."
+      ],
+      "powershell": []
+    },
+    {
+      "id": "cvm",
+      "name": "Confidential VMs",
+      "status": "roadmap",
+      "build": "n/a",
+      "category": "Hyper-V",
+      "summary": "Microsoft says Confidential VM support \"begins a journey to support integrity-protected runtimes on supported CVM hardware\".",
+      "now": "Microsoft has announced the direction only. No build or commands yet.",
+      "notes": [
+        "Treat this as roadmap language."
+      ],
+      "powershell": []
+    },
+    {
+      "id": "ai",
+      "name": "AI inference and accelerators",
+      "status": "ea",
+      "build": "n/a",
+      "category": "AI",
+      "summary": "Tools to deploy inference environments and manage accelerators. Targeted runtimes are Foundry Local, Windows ML, vLLM and Llama.cpp. AMD Instinct MI350P support arrives in preview in the first half of 2027.",
+      "now": "Available through an early access program (aka.ms/WS28InferenceEarlyAccess) with hardware requirements. It is not in the general Insider preview.",
+      "notes": [
+        "The AMD Instinct MI350P PCIe card has 144 GB of HBM3E memory."
+      ],
+      "powershell": []
+    }
+  ],
+  "graveyard": [
+    {
+      "id": "multipoint-services",
+      "name": "MultiPoint Services",
+      "events": [
+        "removed"
+      ]
+    },
+    {
+      "id": "smbv1",
+      "name": "SMBv1",
+      "events": [
+        "removed"
+      ]
+    },
+    {
+      "id": "guarded-fabric-shielded-vms",
+      "name": "Guarded Fabric & Shielded VMs",
+      "events": [
+        "removed"
+      ]
+    },
+    {
+      "id": "wins",
+      "name": "WINS",
+      "events": [
+        "removed"
+      ]
+    },
+    {
+      "id": "wmic",
+      "name": "WMIC",
+      "events": [
+        "removed"
+      ]
+    },
+    {
+      "id": "vbscript",
+      "name": "VBScript",
+      "events": [
+        "removed"
+      ]
+    },
+    {
+      "id": "wsus",
+      "name": "WSUS",
+      "events": [
+        "removed"
+      ]
+    },
+    {
+      "id": "branchcache",
+      "name": "BranchCache",
+      "events": [
+        "deprecated"
+      ]
+    },
+    {
+      "id": "windows-deployment-services-role",
+      "name": "Windows Deployment Services role",
+      "events": [
+        "deprecated"
+      ]
+    },
+    {
+      "id": "windows-powershell-5-1",
+      "name": "Windows PowerShell 5.1",
+      "events": [
+        "deprecated"
+      ]
+    },
+    {
+      "id": "windows-sockets-direct",
+      "name": "Windows Sockets Direct",
+      "events": [
+        "deprecated",
+        "off-by-default"
+      ]
+    },
+    {
+      "id": "directaccess",
+      "name": "DirectAccess",
+      "events": [
+        "removed"
+      ]
+    },
+    {
+      "id": "pptp-and-l2tp-remote-access",
+      "name": "PPTP and L2TP remote access",
+      "events": [
+        "removed"
+      ]
+    },
+    {
+      "id": "legacy-bios-boot",
+      "name": "Legacy BIOS boot",
+      "events": [
+        "removed"
+      ]
+    },
+    {
+      "id": "at-service-at-exe",
+      "name": "AT service & at.exe",
+      "events": [
+        "removed"
+      ]
+    },
+    {
+      "id": "net-framework-3-5-component",
+      "name": ".NET Framework 3.5 component",
+      "events": [
+        "removed"
+      ]
+    }
+  ],
+  "captured": "2026-12-04T18:09:43.328Z"
+}
