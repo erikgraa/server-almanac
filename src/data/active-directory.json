@@ -1,0 +1,7 @@
+{
+  "2016": {"schema_version": 87, "highest_domain_level": 2016, "highest_forest_level": 2016},
+  "2019": {"schema_version": 88, "highest_domain_level": 2016, "highest_forest_level": 2016},
+  "2022": {"schema_version": 88, "highest_domain_level": 2016, "highest_forest_level": 2016},
+  "2025": {"schema_version": 91, "highest_domain_level": 2025, "highest_forest_level": 2025},
+  "2028": {"schema_version": null, "highest_domain_level": null, "highest_forest_level": null}
+}

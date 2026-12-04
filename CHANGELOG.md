@@ -4,8 +4,17 @@ All notable changes to The Server Almanac. The format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+## [0.9.3] - 2026-12-04
+
+### Added
+
+- Active Directory chapter and release API fields for schema versions and the highest domain and forest functional levels. The 2028 values remain unverified.
+- Light and dark README screenshots, six new trivia questions, the full collection of landing-page facts on Trivia, and left/right arrow keys for chapter navigation.
+
 ### Changed
 
+- Feature categories stay in alphabetical order and carry across releases when they still match. The chapter menu fits on one line, and the footer keeps utility links instead of repeating the menu.
+- The vNext log summarizes tracked changes in one row per feature per snapshot; the JSON API retains the individual changes.
 - Global and Features search recognize acronyms such as PQC and ADCS directly in the browser.
 - Added a WoW64 watch note to vNext, explicitly distinguishing the Ignite pre-day report from confirmed release changes.
 - Linked Erik's blog in the footer and noted the reported PowerShell 7.6.9 LTS version for preview build 29706.
@@ -13,7 +22,7 @@ All notable changes to The Server Almanac. The format follows [Keep a Changelog]
 - Added post-quantum certificate signing in AD CS under Server 2025 (May 2026 update), distinct from hybrid TLS key exchange in vNext.
 - Corrected the vMode release timeline: it reached GA in Windows Admin Center 2611, independently of Windows Server 2028.
 - Simplified Home with an open-book favicon and a direct link to the feature catalog; removed duplicate buttons, stats and the lifecycle chart. The release cards now link to the full chart on Support.
-- Added a compact “Did you know?” card above the homepage release overview. It opens with a random 2028 or general fact, then lets you browse all releases. Existing Trivia fact bookmarks redirect there.
+- Added a compact “Did you know?” card above the homepage release overview. It opens with a random 2028 or general fact, then lets you browse all releases.
 - Features and Sunset & Graveyard now open on the 2028 vNext preview. Other releases remain selectable.
 - Marked the Server 2022 Azure Edition introductions of Hotpatch and SMB over QUIC in Lineage, distinct from their broader availability in 2025.
 - Added the “Windows Server, from shipped to vNext” tagline and clarified early-access requirements for on-premises AI inference on 2028.
@@ -97,7 +106,8 @@ First public release.
 - 🔌 Static JSON API, RSS and JSON Feed.
 - 🧪 vNext build log with snapshots for each build and tracked changes between preview builds.
 
-[Unreleased]: https://github.com/erikgraa/server-almanac/compare/v0.9.2...HEAD
+[Unreleased]: https://github.com/erikgraa/server-almanac/compare/v0.9.3...HEAD
+[0.9.3]: https://github.com/erikgraa/server-almanac/compare/v0.9.2...v0.9.3
 [0.9.2]: https://github.com/erikgraa/server-almanac/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/erikgraa/server-almanac/compare/v0.9.0...v0.9.1
 [0.9.0]: https://github.com/erikgraa/server-almanac/compare/v0.8.0...v0.9.0

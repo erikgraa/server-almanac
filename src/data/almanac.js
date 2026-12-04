@@ -110,6 +110,12 @@ const GY=[
 const GYV=[2016,2019,2022,2025,2028];
 
 const QUIZ2=[
+ ["A file server is being retired. Which Server 2019 tool can transfer its files, shares and server identity to its replacement?",["Storage Migration Service","Storage Replica","System Insights","Storage Spaces Direct"],0,"Storage Migration Service can hand the old server's name and IP address to the destination so clients keep using the same paths."],
+ ["Which Server 2019 feature uses local performance history to forecast capacity needs?",["Failover Clustering","System Insights","Storage Replica","Windows Event Forwarding"],1,"System Insights runs predictive models on the server itself; it does not need a cloud connection."],
+ ["A large, compressible file must cross a slow link between two Server 2022 machines. Which feature can reduce the bytes sent?",["SMB signing","SMB Multichannel","SMB encryption","SMB compression"],3,"SMB compression shrinks the data in transit without requiring a ZIP file at either end."],
+ ["Hotpatch first shipped on Server 2022 Azure Edition. What does it let an admin do?",["Skip all future reboots","Roll back a domain functional level","Install eligible security updates without rebooting","Upgrade to the next server release in place"],2,"Hotpatch updates running code. Baseline updates still require a restart."],
+ ["An AD forest has schema version 88. Which two Windows Server releases share that value?",["2016 and 2019","2019 and 2022","2022 and 2025","2016 and 2025"],1,"Both 2019 and 2022 use schema version 88, so that number alone cannot identify a domain controller's operating system."],
+ ["Which Server 2025 feature lets several virtual machines share one physical GPU?",["GPU partitioning","Live migration","Discrete Device Assignment","Nested virtualization"],0,"GPU partitioning gives each VM a portion of the GPU. Discrete Device Assignment hands a whole device to one VM instead."],
  ["Which build number is Windows Server 2019?",["14393","17763","20348","26100"],1,"Windows Server 2019 is version 1809, build 17763."],
  ["SMB over QUIC first shipped in which edition?",["Essentials","Standard 2019","Datacenter: Azure Edition 2022","All editions of 2025"],2,"It debuted in Datacenter: Azure Edition in 2022 and reached every edition in 2025."],
  ["Which release made TLS 1.3 the default?",["2019","2022","2025","2028"],1,"Windows Server 2022 enabled TLS 1.3 by default."],
@@ -129,6 +135,7 @@ const QUIZ2=[
    Features are matched to builds automatically from each 2028 feature's "build" field. */
 /* Did you know? [version (0 = general), html] */
 const DYK2=[
+ [0,"<b>Two releases, one AD schema:</b> Windows Server 2019 and 2022 both use schema version 88. The schema number alone can't tell you which of the two a domain controller runs."],
  [0,"<b>Every LTSC release</b> gets five years of mainstream support followed by five years of extended support."],
  [2019,"<b>Windows Server 2019</b> was re-released on 13 November 2018 after its first release was pulled."],
  [2019,"<b>Windows Server 2019</b> is version 1809 and shares build 17763 with the Windows 10 October 2018 Update."],
@@ -158,8 +165,6 @@ function DYKC(){
   if(longest.length)out.push([0,`<b>Longest goodbye:</b> ${list(longest.map(w=>`${w.n} (deprecated ${w.d})`))} ${longest.length>1?"were":"was"} removed ${["","one","two","three","four"][top]||top} releases later, in ${longest[0].r}.`]);
   const per=GYV.map(v=>[v,GY.filter(g=>(g.e[v]||"").includes("r")).map(g=>g.n)]).sort((a,b)=>b[1].length-a[1].length)[0];
   out.push([+per[0],`<b>Biggest funeral:</b> Windows Server ${per[0]} removes ${per[1].length} roles and features, more than any other release: ${list(per[1])}.`]);
-  const sudden=GY.filter(g=>ev(g,"r")&&!ev(g,"d"));
-  if(sudden.length)out.push([0,`<b>No warning:</b> ${sudden.length} of the ${GY.length} Graveyard entries went straight to removal, with no earlier deprecation notice in Microsoft's list.`]);
   const alive=GY.filter(g=>ev(g,"d")&&!ev(g,"r"));
   out.push([0,`<b>Still sunsetting:</b> ${alive.length} roles and features are deprecated but not yet removed. Deprecated means "no new work", not "gone".`]);
   const early=REL.filter(r=>/^\d{4}/.test(r.ga)&&+r.ga.slice(0,4)<r.v);

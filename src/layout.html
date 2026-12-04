@@ -7,6 +7,20 @@
 .logo svg{display:block}
 
 /* releases */
+.ad-kicker{margin:0 0 4px;color:var(--acc);font:700 12px var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.ad-compare{display:grid;grid-template-columns:minmax(0,3fr) minmax(190px,1fr);gap:14px;align-items:stretch}
+.ad-table,.ad-insight,.ad-shell{border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+.ad-table{overflow-x:auto}.ad-table table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}
+.ad-table th,.ad-table td{padding:8px 12px}.ad-table thead{background:var(--card2);color:var(--mut);font-size:13px}
+.ad-table tbody th{border-left:3px solid var(--vc)}.ad-table tbody tr+tr>*{border-top:1px solid var(--line)}
+.ad-table tr.vc-2028 td{font-size:13px;color:var(--mut)}
+.ad-insight{padding:16px;background:linear-gradient(145deg,color-mix(in srgb,var(--acc) 14%,var(--card)),var(--card) 80%)}
+.ad-insight strong{display:block;font:700 clamp(34px,5vw,52px)/1.15 var(--mono);color:var(--acc)}.ad-insight p{margin:6px 0 0}
+#active-directory dl{display:grid;grid-template-columns:minmax(150px,1fr) 4fr;gap:0;margin:12px 0 18px}
+#active-directory dt,#active-directory dd{border-top:1px solid var(--line);padding:8px 10px;margin:0}#active-directory dt{border-left:3px solid var(--vc);background:var(--card)}
+.ad-shell{padding:10px 14px;margin-bottom:12px}.ad-shell summary{font-weight:650;cursor:pointer}.ad-shell pre{overflow:auto}
+@media(max-width:700px){.ad-compare{grid-template-columns:minmax(0,1fr)}.ad-insight strong{float:left;margin-right:14px}.ad-table th,.ad-table td{padding:6px}.ad-table table{font-size:14px}#active-directory dl{grid-template-columns:minmax(90px,1fr) 3fr}}
+
 .rel{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
 .rel>div{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-top:4px solid var(--vc);border-radius:var(--r);padding:20px;cursor:pointer;transition:transform .18s}
 .rel>div:hover{transform:translateY(-3px)}
@@ -123,7 +137,6 @@ nav .logo{color:var(--tx);text-decoration:none}
 .pager a:hover{border-color:var(--acc)}.pager a small{display:block;color:var(--mut);font-size:12px;margin-bottom:2px}.pager a.nx{text-align:right;margin-left:auto}
 @media(max-width:1100px){nav .bt{display:none}}
 @media(max-width:1020px){nav .logo{white-space:nowrap}}
-.fnav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}.fnav a{color:var(--mut)}
 @media(max-width:700px){nav .logo{font-size:0}nav .wrap{gap:8px}nav .btn{padding:8px 12px;font-size:13px}}
 #didyouknow{padding:16px 0}
 .dykx h2{font-size:18px;margin:0 0 6px}
@@ -185,7 +198,9 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
 .sn{color:var(--mut);padding:14px;margin:0;font-size:14px}
 .sft{display:flex;gap:16px;flex-wrap:wrap;padding:9px 16px;border-top:1px solid var(--line);color:var(--mut);font-size:12px}.sft kbd{margin-right:3px}
 .kbox{padding:20px 24px}.kbox h3{margin:0 0 12px}.kbox table{width:100%;border-collapse:collapse}.kbox td{padding:7px 4px;border-bottom:1px solid var(--line);font-size:14px}.kbox td:first-child{white-space:nowrap;padding-right:16px}.kbox td span{color:var(--mut);font-size:12px}
-.fver{font-size:13px;color:var(--mut)}.fver a{color:var(--mut)}
+.fver{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px;font-size:13px}.fver a{color:var(--mut)}
+.fver .version-badge{padding:3px 10px;border:1px solid currentColor;border-radius:999px;background:var(--card);color:var(--acc);font:700 14px/1.5 var(--mono);text-decoration:none}
+.fver .version-badge:hover{text-decoration:underline}.repo-link{display:inline-flex;align-items:center;gap:6px}.repo-link svg{display:block;fill:currentColor}
 @media(max-width:700px){.sbtn kbd{display:none}}
 /* support */
 .vc-old{--vc:var(--v2016)}
@@ -295,6 +310,11 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
       <li>Enroll a non-production server in <a href="features.html#f-entra">Intune</a>. Assign one policy and check what the admin center reports before expanding the pilot.</li>
     </ul>
   </aside>
+  <aside class="pvprep" id="wow64-watch" aria-labelledby="wow64-title">
+    <h3 id="wow64-title">WoW64 on x64: could 32-bit app support become opt-in?</h3>
+    <p><strong>Reported, not confirmed.</strong> At the Ignite 2026 Windows Server pre-day, Erik heard that WoW64 might become a Feature on Demand rather than being installed by default. No public Microsoft source cited in the <a href="https://github.com/erikgraa/server-almanac/issues/8">firsthand report</a> confirms a release, edition or installation option.</p>
+    <p>The rationale given was to reduce the default attack surface. If the change ships as described, admins could still install WoW64 for 32-bit x86 applications. This is not a removal notice or a reason to change production systems now.</p>
+  </aside>
   <div class="pvstrip" id="pvstrip"></div>
   <div class="pvlog" id="pvlog"></div>
   <h2 style="margin-top:50px;font-size:24px">🗄️ Data snapshots</h2>
@@ -303,11 +323,6 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
 </div></section>
 
 <section id="lineage"><div class="wrap">
-  <aside class="pvprep" id="wow64-watch" aria-labelledby="wow64-title">
-    <h3 id="wow64-title">WoW64 on x64: could 32-bit app support become opt-in?</h3>
-    <p><strong>Reported, not confirmed.</strong> At the Ignite 2026 Windows Server pre-day, Erik heard that WoW64 might become a Feature on Demand rather than being installed by default. No public Microsoft source cited in the <a href="https://github.com/erikgraa/server-almanac/issues/8">firsthand report</a> confirms a release, edition or installation option.</p>
-    <p>The rationale given was to reduce the default attack surface. If the change ships as described, admins could still install WoW64 for 32-bit x86 applications. This is not a removal notice or a reason to change production systems now.</p>
-  </aside>
   <h2>Feature lineage</h2>
   <p class="sub">Read across a row to follow one capability. Baseline describes 2019; Introduced marks a capability's first release. Continues repeats the previous release. A dash means no notable change was documented, not that the capability was absent.</p>
   <div class="linwrap" tabindex="0" role="region" aria-label="Capability comparison, scroll to see more releases and capabilities"><table class="lin" aria-label="Capability changes by release"><thead><tr><th>Capability</th><th class="vc-2019">2019</th><th class="vc-2022">2022</th><th class="vc-2025">2025</th><th class="vc-2028">2028 vNext <i class="pvb">preview</i></th></tr></thead><tbody id="lin"></tbody></table></div>
@@ -345,9 +360,40 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
   <div class="tlv" id="tl"></div>
 </div></section>
 
+<section id="active-directory"><div class="wrap">
+    <p class="ad-kicker">AD DS / Field guide</p>
+    <h2>Active Directory across releases</h2>
+    <p class="sub">The schema defines what the directory can store. Functional levels govern what a domain or forest can do. Upgrading a domain controller doesn't automatically raise either level.</p>
+    <div class="ad-compare"><div class="ad-table">
+    <table aria-label="Schema versions and highest supported functional levels by release">
+      <thead><tr><th>Domain controller OS</th><th>Schema version</th><th>Highest domain level</th><th>Highest forest level</th></tr></thead>
+      <tbody>
+        <!-- AD release rows -->
+      </tbody>
+    </table></div>
+    <aside class="ad-insight"><small class="ad-kicker">Schema spotlight</small><strong>88</strong><b>Two releases, one schema</b><p>Both 2019 and 2022 use version 88. Check the domain controller's OS, not just <code>objectVersion</code>, to tell them apart.</p></aside></div>
+    <h3 class="h3s">What changes when you raise the level?</h3>
+    <dl>
+      <dt class="vc-2016"><b>2016 · Domain</b></dt><dd>Domain controllers can roll password-based secrets for accounts that require a smart card for interactive logon.</dd>
+      <dt class="vc-2016"><b>2016 · Forest</b></dt><dd>Enables privileged access management with Microsoft Identity Manager. Raising the level does not deploy PAM by itself.</dd>
+      <dt class="vc-2022"><b>2019 / 2022 · No new level</b></dt><dd>Both releases still top out at the 2016 functional levels.</dd>
+      <dt class="vc-2025"><b>2025 · Domain and forest</b></dt><dd>Raising both levels to 2025 is a prerequisite for the optional <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/32k-pages-optional-feature">32 KB AD database page feature</a>. It is a separate forest-wide opt-in, not a side effect of raising the levels.</dd>
+    </dl>
+    <details class="ad-shell" id="forest-check"><summary>Check my forest with PowerShell</summary><pre># Forest schema version
+(Get-ADObject (Get-ADRootDSE).schemaNamingContext -Properties objectVersion).objectVersion
+
+# Current domain functional level
+(Get-ADDomain).DomainMode
+
+# Current forest functional level
+(Get-ADForest).ForestMode</pre></details>
+    <small>Microsoft Learn: <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/find-active-directory-schema">Schema versions</a> · <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/active-directory-functional-levels">Functional levels</a></small>
+</div></section>
+
 <section id="support"><div class="wrap">
   <h2>🛟 Support &amp; lifecycle</h2>
   <p class="sub">Which Windows Server releases still get updates, and for how long. Dates come from Microsoft Lifecycle and the latest updates from Windows Server release information. A pipeline checks both every week, and each release's status is calculated for today's date.</p>
+  <p id="ad-reference">Looking for schema versions or functional levels? <a href="active-directory.html">Compare Active Directory releases →</a></p>
   <div class="supban" id="supban"></div>
   <div class="supcards" id="supcards"></div>
   <h3 class="h3s" id="lifecycle-chart" style="scroll-margin-top:115px">📅 Lifecycle at a glance</h3>
