@@ -38,10 +38,16 @@
 .vgroup span{color:var(--mut);font-size:14px}
 
 /* lineage */
-.lin td{font-size:13.5px!important;color:var(--tx)!important;white-space:normal!important}
-.lin td:first-child{min-width:160px}
+.linwrap{max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:var(--r)}
+.lin{width:100%;min-width:800px;border-spacing:0;table-layout:fixed;background:var(--card)}
+.lin th,.lin td{padding:14px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line);line-height:1.5}
+.lin thead th{position:sticky;top:0;z-index:2;background:var(--card2)}
+.lin th:first-child{position:sticky;left:0;width:clamp(115px,17vw,185px);background:var(--card2);border-right:1px solid var(--line)}
+.lin thead th:first-child{z-index:3}
 .lin th:nth-child(n+2){color:var(--vc)}
-.lin td.na{color:#45537a!important}
+.linstate{display:block;color:var(--mut);font-size:12px;font-weight:600;margin-bottom:4px}
+.linstate.update{color:var(--acc)}.linstate.new{color:var(--ok)}.linstate.removed{color:var(--bad)}
+.lin .quiet,.lin td:has(.continues),#tlcount{color:var(--mut)}
 
 /* graveyard */
 .ico{display:inline-block;vertical-align:-3px}
@@ -50,33 +56,34 @@
 .ev.r{background:#2a1218;color:#ffb3b3;border:1px solid var(--bad)}
 .ev.o{background:#0d2440;color:#7fc4ff;border:1px solid #3b9eff}
 .ev.f{background:#22183f;color:#c2a8ff;border:1px solid var(--acc2)}
-.gylegend{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 18px;align-items:center}
-.gybars{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:26px}
-.gyb{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 10px;text-align:center}
-.gyb .cols{display:flex;align-items:flex-end;justify-content:center;gap:12px;height:110px;margin:16px 0 8px}
-.gyb .col{width:34px;border-radius:6px 6px 0 0;position:relative;min-height:3px}
-.gyb .col span{position:absolute;top:-19px;left:-10px;right:-10px;font-size:12px;font-weight:700}
-.gyb .col.d{background:linear-gradient(180deg,var(--warn),#8a5a12)}.gyb .col.r{background:linear-gradient(180deg,var(--bad),#6b2020)}
-.gyb .col.d span{color:var(--warn)}.gyb .col.r span{color:var(--bad)}
-.gyb b{color:var(--vc);font-size:17px}
-.gyw{overflow-x:auto}
-.gy{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:820px}
-.gyh,.gyr{display:grid;grid-template-columns:minmax(220px,1.5fr) repeat(5,minmax(100px,1fr));align-items:center}
-.gyh{background:var(--card2);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
-.gyh>div{padding:11px 10px;text-align:center;color:var(--vc,var(--mut))}
-.gyh>div:first-child{text-align:left;padding-left:16px;color:var(--mut)}
-.gyr{border-top:1px solid var(--line);cursor:pointer}
-.gyr:hover{background:rgba(59,158,255,.05)}
-.gyr>div{padding:9px 6px;text-align:center;position:relative;min-height:40px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center}
-.gyr>div:first-child{text-align:left;padding-left:16px;font-size:14px;display:block}
-.gyr>div:first-child small{display:block;color:var(--mut);font-size:11.5px}
-.ln{position:absolute;top:50%;height:2px;background:#6b5a35}
-.ln.l{left:0;right:50%}.ln.r{left:50%;right:0}.ln.a{left:0;right:0}
-.ln.fade{background:linear-gradient(90deg,#6b5a35,transparent)}
-.gyr .gyx{display:none;grid-column:1/-1;padding:4px 16px 16px;font-size:14px;color:#c4d2ec;text-align:left;justify-content:flex-start}
-.gyr.open .gyx{display:block}
-.gyx b{color:var(--tx)}
-.gyempty{padding:20px;color:var(--mut)}
+#gyf{display:flex;flex-wrap:wrap;align-items:end;gap:8px 16px;margin:16px 0}
+#gyf fieldset{border:0;padding:0;margin:0;min-width:0}
+#gyf legend{color:var(--mut);font-size:13px}
+.gychoices{display:flex;flex-wrap:wrap;gap:4px}
+.gychoices label{position:relative;cursor:pointer}
+.gychoices input{position:absolute;opacity:0;width:1px;height:1px}
+.gychoices span{display:block;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mut);font-size:14px}
+.gychoices input:checked+span{border-color:var(--acc);background:var(--card2);color:var(--tx);font-weight:600}
+.gychoices input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
+#gyrelease label[class^="vc-"] span{border-color:color-mix(in srgb,var(--vc) 55%,var(--line));background:color-mix(in srgb,var(--vc) 9%,var(--card));color:var(--tx);font-weight:600}
+#gyrelease label[class^="vc-"] span:before{content:"";display:inline-block;width:7px;height:7px;margin-right:5px;border-radius:50%;background:var(--vc)}
+#gyrelease small{font-weight:normal}
+#gyrelease input:checked+span{box-shadow:inset 0 0 0 1px currentColor}
+#gyf .search{min-width:min(180px,100%);max-width:340px;margin:0}
+#gy h3{margin:20px 0 6px}#gy h3 small{color:var(--mut);font-weight:normal}
+.gyentry{border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.gyentry summary,.gyhead{display:grid;grid-template-columns:12px minmax(0,1fr) minmax(0,1fr) minmax(0,1.3fr);align-items:center;gap:4px 10px;padding:7px 4px}
+.gyentry summary{cursor:pointer;font-size:14px}
+.gyhead{background:var(--card2);color:var(--mut);font-size:12px}.gyhead>span:first-child{grid-column:2}
+.gyhead b{color:var(--tx);padding-left:10px}
+.gyrep{border-left:2px solid var(--ok);padding-left:8px;font-weight:600}
+.gyrep.missing{border-color:var(--line);color:var(--mut);font-weight:normal}
+.gyreplabel{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+.gyentry summary::-webkit-details-marker{display:none}
+.gyentry summary:before{content:"▸";color:var(--mut)}.gyentry[open] summary:before{content:"▾"}
+.gyentry summary:hover,.gyentry[open]{background:var(--card)}
+.gynote{display:flex;align-items:baseline;gap:8px;margin:2px 4px 10px 26px;padding:8px 12px;border-left:2px solid var(--acc);background:var(--card2);font-size:14px}
+@media(max-width:600px){.gyhead{display:none}.gyentry summary{grid-template-columns:12px 1fr}.gyentry summary>span{grid-column:2}.gyreplabel{position:static;clip-path:none;width:auto;height:auto;color:var(--mut);font-size:12px;font-weight:normal}}
 
 /* slides */
 .slide .hlv{font-size:clamp(90px,16vw,190px);font-weight:900;letter-spacing:-.06em;line-height:.9;color:var(--vc);text-shadow:0 0 60px color-mix(in srgb,var(--vc) 40%,transparent)}
@@ -92,7 +99,7 @@
 .chap{display:flex;gap:6px}
 .chap button{background:transparent;border:1px solid var(--line);color:var(--mut);padding:3px 10px;border-radius:7px;cursor:pointer;font-size:12px}
 .chap button.on{color:#06101f;background:var(--vc,var(--acc));border-color:var(--vc,var(--acc))}
-@media(max-width:700px){.gybars{grid-template-columns:repeat(2,1fr)}.chap{display:none}.slide .gcol{grid-template-columns:1fr}}
+@media(max-width:700px){.chap{display:none}.slide .gcol{grid-template-columns:1fr}}
 .feeds{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:18px 0 22px}
 .feeds a{display:flex;gap:12px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--tx);text-decoration:none;transition:.2s}
 .feeds a:hover{border-color:var(--acc);transform:translateY(-2px)}
@@ -133,6 +140,9 @@ nav .logo{color:var(--tx);text-decoration:none}
 .pvb{font-style:normal;font-size:.62em;font-weight:700;letter-spacing:.07em;text-transform:uppercase;padding:1px 6px;border-radius:999px;border:1px solid currentColor;opacity:.8;vertical-align:middle;margin-left:3px;white-space:nowrap}
 .vtab .pvb{font-size:.55em}
 .pvstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:6px 0 26px}
+.pvprep{scroll-margin-top:115px;margin-bottom:24px;padding:16px 20px;border:1px solid var(--line);border-left:3px solid var(--v2028);border-radius:12px;background:var(--card)}
+.pvprep h3,.pvprep p{margin:0 0 6px}.pvprep small{color:var(--mut)}
+.pvprep ul{margin:12px 0 0;padding:0;list-style:none}.pvprep li{padding:8px 0;border-top:1px solid var(--line)}
 .pvstats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px}.pvstats b{display:block;font-size:22px;line-height:1.25;color:var(--v2028);white-space:nowrap}.pvstats span{color:var(--mut);font-size:13px;line-height:1.35;display:block}
 .pvstrip{display:flex;gap:0;overflow-x:auto;padding:16px 4px 8px;margin-bottom:26px;position:relative;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
 .pvch a.tag{text-decoration:none}.pvch a.tag:hover{border-color:var(--v2028);color:var(--tx)}
@@ -269,8 +279,26 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
 
 <section id="vnext"><div class="wrap">
   <h2>🧪 vNext build log</h2>
-  <p class="sub">Windows Server 2028 is still <b>vNext</b>, a preview from the Windows Server Insider program. This log records every preview build and what it brought. It also shows how the Almanac's own data changes between builds, so no data point is lost when a feature changes or disappears.</p>
+  <p class="sub"><b>vNext</b> means the next Windows Server release in development. It isn't a version number. This log currently follows <b>Windows Server 2028</b> through its Insider previews. Once 2028 reaches general availability (GA), its preview history still belongs to 2028. A public preview of its successor need not start on GA day.</p>
   <div class="pvstats" id="pvstats"></div>
+  <aside class="pvprep" id="top-of-mind" aria-labelledby="prep-title">
+    <h3 id="prep-title">vNext top of mind: what to test before GA</h3>
+    <small>Based on <a href="#b29706">preview build 29706</a>. Plans can change before general availability.</small>
+    <ul>
+      <li><b>Check what can boot.</b> Inventory <a href="graveyard.html#gy-legacy-bios-boot">legacy BIOS hosts and Generation 1 VMs</a>. Test a representative workload with UEFI before scheduling its upgrade.</li>
+      <li><b>Find scripts that will stop running.</b> Check scheduled tasks and setup scripts for <a href="graveyard.html#gy-vbscript">.vbs files</a> and <a href="graveyard.html#gy-wmic">wmic.exe</a>. Port one end-to-end workflow and run it on a preview host.</li>
+      <li><b>Separate the patch server from its clients.</b> If you host <a href="graveyard.html#gy-wsus">WSUS</a>, plan where that role will run. An earlier WSUS host can still patch 2028 clients; test that path before upgrading the host itself.</li>
+      <li><b>Plan ahead, not an upgrade blocker:</b> <a href="graveyard.html#gy-windows-powershell-5-1">Windows PowerShell 5.1</a> still ships alongside 7 in the preview. Test critical modules under 7 before switching production jobs.</li>
+    </ul>
+    <h4>Worth piloting</h4>
+    <ul id="pvpilots">
+      <li>Compare the defaults on a fresh <a href="features.html#f-hardened">Hardened Server Core</a> install with your security baseline. Check whether your management tools still connect.</li>
+      <li>Apply an <a href="features.html#f-smb">SMB Policy Controller</a> profile to a test share. Change one managed setting and check whether the controller restores it.</li>
+      <li>Try <a href="features.html#f-tl">Trusted Launch</a> on a standalone Generation 2 lab VM. Verify that your guest boots with Secure Boot and a virtual TPM before considering it for a workload.</li>
+      <li>Install a test VM with <a href="features.html#f-refs">ReFS Boot</a>. Run your usual backup and restore procedure, then confirm the restored VM boots.</li>
+      <li>Enroll a non-production server in <a href="features.html#f-entra">Intune</a>. Assign one policy and check what the admin center reports before expanding the pilot.</li>
+    </ul>
+  </aside>
   <div class="pvstrip" id="pvstrip"></div>
   <div class="pvlog" id="pvlog"></div>
   <h2 style="margin-top:50px;font-size:24px">🗄️ Data snapshots</h2>
@@ -280,18 +308,16 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
 
 <section id="lineage"><div class="wrap">
   <h2>Feature lineage</h2>
-  <p class="sub">How the same capability evolved, or died, across releases. A dash means nothing notable changed or we found no documented change.</p>
-  <div class="tblw"><table class="tbl lin"><thead><tr><th>Capability</th><th class="vc-2019">2019</th><th class="vc-2022">2022</th><th class="vc-2025">2025</th><th class="vc-2028">2028 vNext <i class="pvb">preview</i></th></tr></thead><tbody id="lin"></tbody></table></div>
+  <p class="sub">Read across a row to follow one capability. Baseline describes 2019; New marks an introduction. Continues repeats the previous release. A dash means no notable change was documented, not that the capability was absent.</p>
+  <div class="linwrap" tabindex="0" role="region" aria-label="Capability comparison, scroll to see more releases and capabilities"><table class="lin" aria-label="Capability changes by release"><thead><tr><th>Capability</th><th class="vc-2019">2019</th><th class="vc-2022">2022</th><th class="vc-2025">2025</th><th class="vc-2028">2028 vNext <i class="pvb">preview</i></th></tr></thead><tbody id="lin"></tbody></table></div>
 </div></section>
 
 <section id="graveyard"><div class="wrap">
   <h2>🌅 Sunset &amp; 🪦 Graveyard</h2>
-  <p class="sub">Every role and feature Microsoft has listed as no longer developed or removed, from 2016 to the 2028 vNext preview. <b>Sunsetting</b> (deprecated) features still ship, are supported and get security updates. <b>R.I.P.</b> (removed) features are gone from that release onward. Click a row for details and the replacement.</p>
-  <div class="note">Windows Server 2028 is in preview. Microsoft says its deprecations and removals don't mean the features are missing from current preview builds, and the plans can change before release.</div>
-  <div class="gybars" id="gybars"></div>
-  <div class="gylegend" id="gylegend"></div>
-  <div class="filters" id="gyf"></div>
-  <div class="gyw"><div class="gy" id="gy"></div></div>
+  <p class="sub"><b>Deprecated</b> means active development has stopped, not that support has ended. While the feature ships in a supported release, it still receives security and quality updates under that release's lifecycle. <b>Removed</b> means the feature is gone from the named release. <b>Off by default</b> does not, by itself, mean deprecated.</p>
+  <div class="note"><b>What about 2028 vNext?</b> A feature that ships as deprecated could remain available for the full LTSC lifecycle: 5 years of mainstream support plus 5 years of extended support. That's a support window for the release, not a guaranteed removal date for the feature. Windows Server 2028 is still in preview; plans can change. <a href="https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server#features-no-longer-in-development">Microsoft's deprecation guidance</a></div>
+  <form id="gyf" onsubmit="return false"><fieldset><legend>Latest status</legend><div class="gychoices" id="gystatus"></div></fieldset><fieldset><legend>Milestone release</legend><div class="gychoices" id="gyrelease"></div></fieldset><input type="search" class="search" id="gysearch" aria-label="Search roles, features or replacements" placeholder="Find a role or feature…"></form>
+  <div id="gy"></div>
 </div></section>
 
 <section id="quiz"><div class="wrap">
@@ -315,6 +341,7 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
   <h2>🗓️ Timeline</h2>
   <p class="sub">Every Windows Server release, support milestone, vNext preview build, feature wave and Graveyard entry in date order, from 2008 to the 2028 preview. Upcoming events have dashed outlines. Click an event to open it.</p>
   <div class="tlbar"><div class="filters" id="tlf" style="margin:0"></div><span class="sp"></span><button class="chip" id="tlo" onclick="tlFlip()"></button></div>
+  <p id="tlcount" role="status"></p>
   <div class="tlv" id="tl"></div>
 </div></section>
 

@@ -4,6 +4,14 @@ All notable changes to The Server Almanac. The format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+## [0.9.2] - 2026-12-04
+
+### Changed
+
+- Sunset & Graveyard now separates still-shipping and removed features, with release filters, visible replacements and expandable migration notes.
+- Lineage keeps release and capability labels in view, identifies changes and links related Graveyard entries. Timeline shows a single filtered event count.
+- The vNext page now includes a build-specific GA preparation checklist and rotating pilot suggestions.
+
 ## [0.9.1] - 2026-12-03
 
 ### Changed
