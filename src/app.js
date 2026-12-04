@@ -211,7 +211,7 @@ VERS.forEach(v=>{
   SL.push(()=>wrap(v,`<div class="ic">🌅🪦</div><h2>Sunset &amp; Graveyard · ${v}</h2><p class="big">${d.length} feature${d.length===1?"":"s"} started sunsetting, ${x.length} ${x.length===1?"was":"were"} laid to rest.</p><div class="gcol"><div><h4 style="color:var(--warn)">${SUN(26)} Sunsetting</h4><ul>${d.map(g=>`<li>${g.n}<small>→ ${g.rep}</small></li>`).join("")||"<li>None</li>"}</ul></div><div><h4 style="color:var(--bad)">${RIP(26)} R.I.P.</h4><ul>${x.map(g=>`<li>${g.n}<small>→ ${g.rep}</small></li>`).join("")||"<li>None</li>"}</ul></div></div>`));
 });
 CH.push(["Did you know?",SL.length,""]);
-SL.push(()=>{const [v,t,c]=DYK[Math.floor(Math.random()*DYK.length)];return wrap(v,`<div class="ic">💡</div><h2>Did you know?</h2><p class="big">${t}</p><div class="meta">${dkLbl(v,c)}</div><div class="cta" style="display:flex;gap:12px;margin-top:20px"><button class="btn" onclick="renderS()">🔀 Another one</button><button class="btn ghost" onclick="location.href='index.html#did-you-know'">💡 All ${DYK.length} facts</button></div>`)});
+SL.push(()=>{const [v,t,c]=DYK[Math.floor(Math.random()*DYK.length)];return wrap(v,`<div class="ic">💡</div><h2>Did you know?</h2><p class="big">${t}</p><div class="meta">${dkLbl(v,c)}</div><div class="cta" style="display:flex;gap:12px;margin-top:20px"><button class="btn" onclick="renderS()">🔀 Another one</button><button class="btn ghost" onclick="location.href='trivia.html#did-you-know'">💡 All ${DYK.length} facts</button></div>`)});
 CH.push(["End",SL.length,""]);
 SL.push(()=>wrap(0,`<div class="ic">🎓</div><h2>That's the Almanac</h2><p class="big">Four releases, ${ALL.length} features, ${nR} removals and ${nD} sunsets. Test yourself with the quiz, or browse the full Graveyard.</p><div class="cta" style="display:flex;gap:12px;margin-top:20px"><button class="btn" onclick="location.href='trivia.html'">🧠 Take the quiz</button><button class="btn ghost" onclick="location.href='graveyard.html'">🌅🪦 Open the Graveyard</button></div>`));
 $("#chap").innerHTML=CH.map(([l,i,v])=>`<button class="${v?"vc-"+v:""}" data-s="${i}">${l}</button>`).join("");
@@ -337,7 +337,7 @@ const SIDX=[
   ...LC.map(l=>{const s=supState(l);return{k:"Support",i:SUPK[s.k][0],t:`${l.name} support`,s:`${s.label}${s.until?" · "+(s.k==="eos"?"ended ":"until ")+s.until:""}`,x:`lifecycle end of support eol mainstream extended esu ${l.latest_update||""} ${l.latest_build||""}`,u:`support.html#${lcId(l)}`}}),
   ...PV.map(p=>({k:"vNext build",i:"🧪",t:`Build ${p.b}`,s:`${p.d}${p.m?" · milestone":""}`,x:strip(p.h.join(" ")),u:`vnext.html#b${p.b}`})),
   ...LIN.map(r=>({k:"Lineage",i:"🧬",t:strip(r[0]),s:"",x:strip(r.slice(1).join(" ")),u:"lineage.html"})),
-  ...DYK.map(([v,t])=>({k:"Did you know",i:"💡",t:strip(t).slice(0,90)+(strip(t).length>90?"…":""),s:v?String(v):"",x:strip(t),u:"index.html#did-you-know"})),
+  ...DYK.map(([v,t])=>({k:"Did you know",i:"💡",t:strip(t).slice(0,90)+(strip(t).length>90?"…":""),s:v?String(v):"",x:strip(t),u:"trivia.html#did-you-know"})),
 ].map(e=>({...e,h:(e.t+" "+e.s+" "+e.k).toLowerCase(),b:(e.x||"").toLowerCase()}));
 let sRes=[],sSel=0;
 function sScore(e,ws){let n=0;for(const w of ws){const a=e.h.indexOf(w);if(a>=0)n+=a===0||e.t.toLowerCase().startsWith(w)?10:6;else if(e.b.includes(w))n+=1;else return 0}return n+(e.k==="Page"?2:e.k==="Feature"?1:0)}
@@ -385,6 +385,7 @@ document.addEventListener("keydown",e=>{
 /* deep links: #f-<feature id> opens a feature, #gy-<slug> opens a graveyard row */
 function deep(){
   const h=decodeURIComponent(location.hash.slice(1));
+  if((h==="did-you-know"||h==="didyouknow")&&document.querySelector("header.hero")){location.replace("trivia.html#did-you-know");return}
   if((VERS.includes(+h)||h==="all")&&document.getElementById("vtabs"))pickVer(h);
   else if(h.startsWith("f-")&&ALL.some(f=>f.id===h.slice(2)))openModal(h.slice(2));
   else if(h.startsWith("ws-")){if(!document.getElementById(h)&&document.getElementById("vtabs"))pickVer("all");document.getElementById(h)?.scrollIntoView({block:"center"})}

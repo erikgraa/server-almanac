@@ -42,7 +42,7 @@ const PAGES = [
   { f: "support.html", ic: "🛟", nav: "Support", t: "Support & lifecycle", d: "Which Windows Server releases are still supported, when mainstream, extended and ESU support end, and the latest cumulative update for each.", body: () => sec("support") },
   { f: "graveyard.html", ic: "🪦", nav: "Sunset &amp; Graveyard", t: "Sunset & Graveyard", d: "Every deprecated (sunsetting) and removed Windows Server role and feature, 2016 to 2028 vNext (preview).", body: () => sec("graveyard") },
   { f: "lineage.html", ic: "🌳", nav: "Lineage", t: "Lineage", d: "How Windows Server capabilities evolved from 2019 to 2028 vNext (preview).", body: () => sec("lineage") },
-  { f: "trivia.html", ic: "🎲", nav: "Trivia", t: "Trivia", d: "Test your Windows Server knowledge, 2016 to 2028.", body: () => sec("quiz") },
+  { f: "trivia.html", ic: "🎲", nav: "Trivia", t: "Trivia", d: "Test your Windows Server knowledge, 2016 to 2028.", body: () => sec("quiz") + "\n" + sec("didyouknow") },
   { f: "api.html", ic: "🔌", nav: "API &amp; data", t: "API & data", d: "JSON API, RSS and JSON Feed for The Server Almanac, plus sources.", body: () => sec("api") +
     `<section id="sources"><div class="wrap"><h2>Sources</h2><p class="sub">Facts come from Microsoft Learn, Microsoft Tech Community and Microsoft Support. Windows Server 2028 is in preview and details can change.</p><ol class="srcl" id="src"></ol></div></section>` },
 ];
@@ -60,7 +60,7 @@ const doc = (f, title, desc, main) => headTop.replace(/<title>[\s\S]*?<\/title>/
 <link rel="alternate" type="application/json" title="The Server Almanac API" href="api/v1/index.json">`) +
   `</head>\n<body>\n${navHtml(f)}\n${main}\n${footer}\n${tail}\n<script src="assets/almanac.js"></script>\n</body>\n</html>\n`;
 const home = pick(/<header class="hero">[\s\S]*?<\/header>/) +
-  "\n" + sec("releases") + "\n" + sec("didyouknow") +
+  "\n" + sec("releases") +
   `\n<section id="explore"><div class="wrap"><h2>Explore the Almanac</h2><p class="sub">Pick a chapter, or press ▶ Slideshow for the guided tour.</p><div class="tiles" id="tiles"></div></div></section>`;
 const SITE = [["index.html", "The Server Almanac · Windows Server 2019 → 2028", "Every Windows Server release since 2019: what's new, why it matters, how to enable it, and what was deprecated or removed.", home],
   ...PAGES.map((p, i) => [p.f, `${p.t} · The Server Almanac`, p.d,
