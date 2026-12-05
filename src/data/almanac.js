@@ -81,11 +81,14 @@ const GY=[
  {n:"Windows Internal Database (WID)",c:"Other",e:{2025:"d"},x:"Used by AD FS, IPAM, RD Connection Broker and WSUS. Will be removed later.",rep:"SQL Server (Express or full)"},
  {n:"WMIC",c:"Management",e:{2025:"d,f",2028:"r"},x:"A Feature on Demand in 2025 and removed in 2028. WMI itself stays.",rep:"PowerShell CIM cmdlets"},
  {n:"VBScript",c:"Management",e:{2025:"d,f",2028:"r"},x:'Inventory every .vbs script your servers run, including scheduled tasks and setup scripts. Port each one you still need to a native Windows tool or PowerShell before upgrading. For licensing automation that calls slmgr.vbs, use the <a href="https://learn.microsoft.com/en-us/powershell/module/oslicense/">OSLicense module</a> where available. For example, Get-OSLicenseInfo reads Windows licensing information. The module requires Windows PowerShell 5.1.',rep:"Native Windows tools or PowerShell; JavaScript for web pages"},
- {n:"WSUS",c:"Management",e:{2025:"d",2028:"r"},x:"No longer developed in 2025. The role is removed from 2028, but WSUS on earlier releases can still patch 2028.",rep:"Keep a supported WSUS host, or evaluate Azure Update Manager, Intune or Autopatch",migration:{
+ {n:"WSUS",c:"Management",e:{2025:"d",2028:"r"},x:"No longer developed in 2025. The role is removed from 2028, but WSUS on earlier releases can still patch 2028.",rep:"Keep a supported WSUS host, or evaluate cloud tools by device type",migration:{
+   recommendations:["<b>For servers:</b> Evaluate Azure Update Manager for server update management.",
+     "<b>For Windows clients:</b> Evaluate Microsoft Intune or Windows Autopatch for client update management."],
+   recommendationSource:"https://techcommunity.microsoft.com/blog/windows-itpro-blog/windows-server-update-services-wsus-deprecation/4250436",
    steps:["List the WSUS hosts, the clients they serve, and which networks are disconnected or require explicit update approvals.",
      "Separate the host upgrade from the client upgrade. The 2028 preview removes the server role. A WSUS host on an earlier supported release, including Server 2025, remains supported for that release's lifecycle and can deliver updates to Server 2028.",
      "Pilot an approved update on a representative client. Confirm it installs and reports success through the intended patching path before retiring a WSUS host."],
-   note:"For disconnected environments, Microsoft is investing in this scenario and directs customers to the <a href='https://aka.ms/WSTAP'>Windows Server TAP team</a> about previews of disconnected server patching technologies. These previews are not a generally available WSUS replacement.",
+   preview:"If your servers cannot reach cloud services, a supported WSUS host remains an option. Microsoft is developing disconnected server patching technology; contact the <a href='https://aka.ms/WSTAP'>Windows Server TAP team</a> about previews. It is not a generally available replacement.",
    guide:"https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server?tabs=ws28-preview",label:"Microsoft: Windows Server 2028 preview removals"}},
  {n:"RC4 in Kerberos",c:"Security",e:{2025:"d"},x:"Kerberos tickets that use RC4 have weaker protection than tickets that use AES. Check domain controller logs for accounts and devices still using RC4, and confirm they can use AES before disabling RC4.",securitySource:"https://learn.microsoft.com/en-us/windows-server/security/kerberos/detect-remediate-rc4-kerberos",rep:"AES-SHA1"},
  {n:"DES",c:"Security",e:{2025:"r"},x:"Disabled since 2008 R2 and removed from 2025.",rep:"AES"},
@@ -135,6 +138,8 @@ const QUIZ2=[
    Features are matched to builds automatically from each 2028 feature's "build" field. */
 /* Did you know? [version (0 = general), html] */
 const DYK2=[
+ [2019,"<b>Project Honolulu</b> was the preview name for the standalone Windows Admin Center download. It reached general availability under its current name in April 2018, before Windows Server 2019 shipped."],
+ [0,"<b>Viridian</b> was the development codename for Hyper-V. Its first production release was for Windows Server 2008, not Windows Server 2008 R2."],
  [0,"<b>Two releases, one AD schema:</b> Windows Server 2019 and 2022 both use schema version 88. The schema number alone can't tell you which of the two a domain controller runs."],
  [0,"<b>Every LTSC release</b> gets five years of mainstream support followed by five years of extended support."],
  [2019,"<b>Windows Server 2019</b> was re-released on 13 November 2018 after its first release was pulled."],

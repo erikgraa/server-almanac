@@ -25,7 +25,7 @@ jobs:
       - id: facts
         name: Commit lifecycle data and watch baselines
         run: |
-          paths="src/data/lifecycle.json history/lifecycle-log.json history/watch-state.json"
+          paths="src/data/lifecycle.json history/lifecycle-log.json history/watch-state.json history/kb-observed.json"
           if [ -n "$(git status --porcelain -- $paths)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
@@ -56,6 +56,7 @@ jobs:
           add-paths: |
             src/data/vnext-builds.json
             history/vnext/**
+            history/kb-watch.json
             CHANGELOG.md
       - name: Summary
         run: cat .update/pr-body.md >> "$GITHUB_STEP_SUMMARY"

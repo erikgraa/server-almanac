@@ -40,7 +40,7 @@ function codeBlock(p){const id=CODES.push(p.c)-1;const badge=p.v==null?"":` &nbs
 const forestCommands=document.querySelector("#forest-check pre");
 if(forestCommands)forestCommands.outerHTML=codeBlock({t:"PowerShell · ActiveDirectory module",c:forestCommands.textContent});
 function cp(b,i){navigator.clipboard.writeText(CODES[i]).then(()=>{b.textContent="Copied ✓";b.classList.add("done");setTimeout(()=>{b.textContent="Copy";b.classList.remove("done")},1500)})}
-const tag=f=>`<span class="vtag vc-${f.ver}">${VL(f.ver)}</span><span class="tag ${STATUS[f.status][1]}">${STATUS[f.status][0]}</span><span class="tag">${f.cat}</span>${f.build&&f.build!=="n/a"?(f.ver===2028&&/\d{5}/.test(f.build)?`<a class="tag" href="vnext.html#b${f.build.match(/\d{5}/)[0]}" onclick="event.stopPropagation()" title="Open in the vNext build log">Build ${f.build}</a>`:`<span class="tag">Build ${f.build}</span>`):""}`;
+const tag=f=>`<span class="vtag vc-${f.ver}">${f.afterLabel||VL(f.ver)}</span><span class="tag ${STATUS[f.status][1]}">${STATUS[f.status][0]}</span><span class="tag">${f.cat}</span>${f.build&&f.build!=="n/a"?(f.ver===2028&&/\d{5}/.test(f.build)?`<a class="tag" href="vnext.html#b${f.build.match(/\d{5}/)[0]}" onclick="event.stopPropagation()" title="Open in the vNext build log">Build ${f.build}</a>`:`<span class="tag">Build ${f.build}</span>`):""}`;
 const prevName=v=>({2019:"Windows Server 2016",2022:"Windows Server 2019",2025:"Windows Server 2022",2028:"Windows Server 2025"})[v];
 
 /* stats */
@@ -87,7 +87,7 @@ function detail(f,inSlide){
   ${inSlide?`<div class="ic">${f.ic}</div><h2>${f.name}</h2>`:`<h3>${f.ic} ${f.name}</h3>`}
   <p class="${inSlide?"big":""}">${f.sum}</p>
   <h5>Why it matters</h5><p>${f.why}</p>
-  <div class="kv"><div class="v25"><h4>Before · ${prevName(f.ver)}</h4>${f.prev}</div><div class="v28"><h4 style="color:var(--v${f.ver})">Now · Windows Server ${f.ver}</h4>${f.now}</div></div>
+  <div class="kv"><div class="v25"><h4>Before · ${f.beforeLabel||prevName(f.ver)}</h4>${f.prev}</div><div class="v28"><h4 style="color:var(--v${f.ver})">Now · ${f.afterLabel||"Windows Server "+f.ver}</h4>${f.now}</div></div>
   ${f.notes.length&&!inSlide?`<h5>Caveats &amp; notes</h5><ul class="clean">${f.notes.map(n=>`<li>${n}</li>`).join("")}</ul>`:""}
   ${f.ps.length?`<h5>PowerShell</h5>${(inSlide?f.ps.slice(0,1):f.ps).map(codeBlock).join("")}`:(inSlide?"":`<h5>PowerShell</h5><p class="sub" style="margin:0">No feature-specific commands are documented.</p>`)}
   ${inSlide?"":`<h5>Sources</h5><ul class="clean">${f.src.map(s=>`<li><a href="${su(s)}" target="_blank" rel="noopener">${su(s).replace(/^https:\/\//,"").slice(0,90)}…</a></li>`).join("")}</ul>`}`;
@@ -107,7 +107,7 @@ $("#lin").innerHTML=LIN.map(([name,...cells])=>`<tr><th scope="row">${name}</th>
 /* graveyard */
 const has=(g,t)=>Object.values(g.e).some(x=>x.includes(t));
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const gyGroups=[["alive","Still shipping (deprecated)"],["optional","Still shipping (optional)"],["r","Removed"]];
+const gyGroups=[["alive",`<span aria-hidden="true">${SUN()}</span> Still shipping (deprecated)`],["optional",'<span aria-hidden="true">🧩</span> Still shipping (optional)'],["r",`<span aria-hidden="true">${RIP()}</span> Removed`]];
 const gyGroup=g=>has(g,"r")?"r":has(g,"d")?"alive":"optional";
 const gyChoices=(name,choices)=>choices.map(([v,label,cls=""])=>`<label class="${cls}"><input type="radio" name="${name}" value="${v}" ${v===""?"checked":""}><span>${label}</span></label>`).join("");
 $("#gyrelease").innerHTML=gyChoices("release",[["","All"],...GYV.map(v=>{
@@ -133,7 +133,8 @@ function renderGY(){
       const guidance=g.rep==="–"?"Not documented":g.rep==="None"?"No replacement":g.rep;
       const detail=`<span aria-hidden="true">${g.securitySource?"🛡️":"💡"}</span><div><b>${g.securitySource?"Security context":"Field note"}</b> · ${g.c}<br>${g.x}${g.securitySource?` <a href="${g.securitySource}">Source</a>`:""}</div>`;
       const m=g.migration;
-      const plan=m?`<div class="gyplan"><h4>Plan your migration</h4><ol>${m.steps.map(step=>`<li>${step}</li>`).join("")}</ol>${m.note?`<p>${m.note}</p>`:""}<a href="${m.guide}">${m.label}</a></div>`:"";
+      const recommendations=m?.recommendations?`<h4><span aria-hidden="true">☑️</span> Microsoft recommends</h4><ol class="gyoptions">${m.recommendations.map((text,i)=>`<li><span aria-hidden="true">${i+1}</span><div>${text}</div></li>`).join("")}</ol><a href="${m.recommendationSource}">Microsoft’s WSUS deprecation guidance</a>`:"";
+      const plan=m?`<div class="gyplan">${recommendations}<h4>Plan your migration</h4><ol>${m.steps.map(step=>`<li>${step}</li>`).join("")}</ol>${m.preview?`<p class="gypreview"><b><span aria-hidden="true">🧪</span> In development: disconnected patching</b><br>${m.preview}</p>`:""}<a href="${m.guide}">${m.label}</a></div>`:"";
       return `<details class="gyentry" id="gy-${slug(g.n)}"><summary><strong>${g.n}</strong><span>${events}</span><span class="gyrep${missing?" missing":""}"><span class="gyreplabel">Next step: </span>${guidance}</span></summary>${plan}<div class="gynote">${detail}</div></details>`;
     }).join("");
   }).join("")||`<p>No matches. Try another release, status or search term.</p>`;
@@ -243,6 +244,7 @@ function closeShow(){$("#show").classList.remove("open");document.body.style.ove
 function go(d){si=Math.max(0,Math.min(SL.length-1,si+d));renderS()}
 function toggleFS(){document.fullscreenElement?document.exitFullscreen():$("#show").requestFullscreen?.()}
 document.addEventListener("keydown",e=>{
+  if(document.querySelector("#kb-detail[open]"))return;
   if($("#show").classList.contains("open")){
     if(["ArrowRight"," ","PageDown"].includes(e.key)){e.preventDefault();go(1)}
     else if(["ArrowLeft","PageUp"].includes(e.key)){e.preventDefault();go(-1)}
@@ -254,12 +256,122 @@ document.addEventListener("keydown",e=>{
       e.target.isContentEditable||e.target.closest?.("input,textarea,select,[role=slider],[role=tablist]")||
       document.querySelector(".modal.open,.smodal.open"))return;
     const here=document.querySelector('.pnav a[aria-current="page"]');
-    const dest=e.key==="ArrowLeft"?here?.previousElementSibling:here?.nextElementSibling;
+    const dest=e.key==="ArrowLeft"?(here&&(here.previousElementSibling||document.querySelector("nav .logo"))):(here?here.nextElementSibling:document.querySelector("#explore")&&document.querySelector(".pnav a"));
     if(dest){e.preventDefault();dest.click()}
   }
 });
 let tx=0;$("#show").addEventListener("touchstart",e=>tx=e.touches[0].clientX);$("#show").addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(d<0?1:-1)});
 /* support page */
+const kbIndex=KB.items.flatMap(issue=>issue.releases.map(release=>({issue,release,entry:kbSearchEntry(issue,release,KB.fixes)})));
+(function(){
+  const query=document.getElementById("kb-query");if(!query)return;
+  const dialog=$("#kb-detail");
+  const params=new URLSearchParams(location.search);
+  const versions=[...new Set(kbIndex.map(r=>String(r.release.version)))].sort().reverse();
+  const groups={release:["Release",["All",...versions],"kb-releases"],status:["Status",["All","Unfixed","Fixed","Not affected","Historical listing","Preview listing","Guide"],"kb-status"],kind:["Cause",["All","Update regression","Other cause"],"kb-kind"],source:["Source",["All","Release Health","Support KB","Insider notes","Learn guide"],"kb-source"]};
+  const selected=Object.fromEntries(Object.entries(groups).map(([key,[,options]])=>[key,options.includes(params.get(key))?params.get(key):"All"]));
+  const status=i=>({"Confirmed":"Unfixed","Resolved":"Fixed","Troubleshooting guide":"Guide"}[i.status]||i.status);
+  const kind=(i,r)=>i.cause?"Other cause":i.regression||r.origin?"Update regression":null;
+  const primarySource=i=>i.source.startsWith("https://techcommunity.microsoft.com/")?"Insider notes":i.source.startsWith("https://support.microsoft.com/")?"Support KB":i.status==="Troubleshooting guide"?"Learn guide":"Release Health";
+  const icons={Release:"📦",Status:"🚦",Cause:"🔎",Source:"🔗","Release Health":"📡","Support KB":"🧾","Learn guide":"📖","Insider notes":"🧪","Preview listing":"🧪","Historical listing":"🗃️",All:"▦",Unfixed:"⚠️",Fixed:"✓","Not affected":"🛡️",Guide:"📖","Update regression":"↩","Other cause":"◇"};
+  const icon=label=>icons[label]?`<span aria-hidden="true">${icons[label]}</span> `:"";
+  const badge=(label,tone="")=>`<span class="kb-badge ${tone}">${icon(label)}${esc(label)}</span>`;
+  query.value=params.get("q")||"";
+  const sourceLink=(url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener" title="Opens in a new tab">${label}</a>`;
+  const link=(k,label=esc(k))=>sourceLink(`https://support.microsoft.com/help/${k.slice(2)}`,label);
+  const field=(label,value)=>`<dt>${label}</dt><dd>${value}</dd>`;
+  const fixLine=k=>{
+    const {build,date,type}=KB.fixes[k],timing={OOB:"Out-of-band",B:"Monthly security"}[type];
+    return `${link(k)} · <code>${esc(build)}</code> <small>${fmtD(date)}${timing?" · "+timing:""}</small>`;
+  };
+  const batchSize=10,more=document.getElementById("kb-more");
+  let limit=batchSize;
+  function render(){
+    const words=searchWords(query.value);
+    const accepts=(key,v)=>selected[key]==="All"||selected[key]===v;
+    const candidates=kbIndex.filter(r=>accepts("release",String(r.release.version))&&accepts("status",status(r.issue))&&accepts("kind",kind(r.issue,r.release))&&(accepts("source",primarySource(r.issue))||(selected.source==="Support KB"&&r.release.reportedIn)));
+    const matches=words.length?candidates.map(r=>({...r,...kbMatch(r.entry,words)})).filter(r=>r.score).sort((a,b)=>b.score-a.score):candidates;
+    const issues=[...new Set(matches.map(r=>r.issue))];
+    const dateOf=i=>i.firstSeenOn||i.earliestKbOn||"";
+    if(!words.length)issues.sort((a,b)=>dateOf(b).localeCompare(dateOf(a))||a.title.localeCompare(b.title));
+    const target=issues.findIndex(i=>"#"+i.id===location.hash);
+    if(target>=limit)limit=batchSize*Math.ceil((target+1)/batchSize);
+    const visible=issues.slice(0,limit),remaining=issues.length-visible.length;
+    more.hidden=!remaining;
+    more.textContent=`Show ${Math.min(remaining,batchSize)} more`;
+    for(const [key,[label,options,id]] of Object.entries(groups)){
+      $("#"+id).innerHTML=`<strong>${icon(label)}${label}</strong>`+options.map(v=>`<button data-filter="${key}" data-v="${v}" class="chip ${key==="release"&&v!=="All"?"kb-os vc-"+v:""} ${v===selected[key]?"on":""}" aria-pressed="${v===selected[key]}">${icon(v)}${v}</button>`).join("");
+    }
+    $("#kb-count").textContent=`${remaining?"Showing "+visible.length+" of ":""}${issues.length} ${issues.length===1?"match":"matches"} · Reviewed ${fmtD(KB.reviewed)}`;
+    $("#kb-results").innerHTML=visible.map(i=>{
+      const rows=matches.filter(r=>r.issue===i).map(r=>r.release);
+      const state=status(i),tone=state==="Fixed"?"fixed":state==="Unfixed"?"unfixed":"info";
+      const cause=kind(i,rows[0])==="Update regression"?"Update regression":i.cause;
+      const causeBadge=cause?badge(cause,`kb-cause ${cause==="Update regression"?"regression":"other"}`):"";
+      const dates=`${i.firstSeenOn?"First seen":i.earliestKbOn?"Earliest KB":"First seen"}: ${dateOf(i)?`<time datetime="${dateOf(i)}">${fmtD(dateOf(i))}</time>`:"Not documented"}`;
+      const releaseTags=[...new Set(rows.map(r=>r.version))].map(v=>`<span class="vtag vc-${v}">${v}${v===2028?" Preview":""}</span>`).join("");
+      const trail=rows.map(r=>{
+        const start=r.build||i.firstSeen;
+        const fields=[
+          start||r.origin?field("First seen",[r.origin&&link(r.origin),start&&esc(start)].filter(Boolean).join(" · ")):!["Guide","Not affected"].includes(state)?field("First seen","Build not listed"):"",
+          r.fix?field(r.hotpatch?"Standard fix":"Fixed in",fixLine(r.fix)):i.resolution?field("Resolution",esc(i.resolution)):state==="Unfixed"?field("Fix","No fixing build listed"):"",
+          r.hotpatch?field("Hotpatch fix",fixLine(r.hotpatch)):"",
+          r.guidance?field("Guidance",link(r.guidance)):""
+        ].join("");
+        return `<div class="kb-release vc-${r.version}"><b class="vtag">Server ${r.version}${r.version===2028?" Preview":""}</b>${r.role?` · ${esc(r.role)}`:""}${fields?`<dl>${fields}</dl>`:""}</div>`;
+      }).join("");
+      const primary=primarySource(i),reported=[...new Set(rows.map(r=>r.reportedIn).filter(Boolean))];
+      const articleKb=primary==="Support KB"&&i.source.match(/(?:kb|\/help\/)(\d{6,8})\b/i)?.[1];
+      const revision=articleKb&&KB.articleRevisions["KB"+articleKb];
+      const enrichment=i.searchAliases?.length?`<small class="kb-enriched" title="Reviewed symptom phrases added for search">✦ Search enriched</small>`:"";
+      const reason=matches.find(r=>r.issue===i).reason;
+      return `<button type="button" class="kb-hit ${tone}" id="${i.id}" aria-haspopup="dialog">${badge(state,tone)}<span class="kb-item"><b>${esc(i.title)}</b><small>${dates} ${releaseTags}</small></span>${causeBadge}<span aria-hidden="true">›</span></button><template>
+        <div class="kb-labels">${badge(state,tone)}${causeBadge}</div>
+        <div class="kb-labels">${dates}${i.updatedOn?` · Issue updated: <time datetime="${i.updatedOn}">${fmtD(i.updatedOn)}</time>`:""}</div>
+        ${primary==="Support KB"?`<small>${revision?`KB${articleKb} published ${fmtD(revision.published)} · Article updated ${fmtD(revision.updated)}`:"KB revision date not documented"}</small>`:""}
+        <p class="kb-symptom"><b>Symptom</b> ${esc(i.symptoms)}</p><p class="kb-action"><b>Next step</b> ${esc(i.action)}</p>
+        ${trail}<div class="kb-labels"><b>Sources</b>${sourceLink(i.source,badge(primary,primary==="Support KB"?"support-source":""))}${primary!=="Support KB"?reported.map(k=>link(k,badge("Support KB · "+k,"support-source"))).join(""):""}${enrichment}</div>${reason?`<small>${esc(reason)}</small>`:""}</template>`;
+    }).join("")||"<p>No match in this collection. Try a shorter symptom or another release. This does not rule out a known issue.</p>";
+  }
+  function change(){
+    limit=batchSize;
+    const url=new URL(location.href);url.hash="";
+    for(const [k,v] of [["q",query.value.trim()],...Object.entries(selected)]){if(v&&(k==="q"||v!=="All"))url.searchParams.set(k,v);else url.searchParams.delete(k)}
+    history.replaceState(null,"",url);render();
+  }
+  query.addEventListener("input",change);
+  more.addEventListener("click",()=>{
+    const firstNew=limit;limit+=batchSize;render();
+    document.querySelectorAll("#kb-results .kb-hit")[firstNew]?.focus();
+  });
+  function showItem(button){
+    $("#kb-detail-title").textContent=button.querySelector("b").textContent;
+    $("#kb-detail-body").replaceChildren(button.nextElementSibling.content.cloneNode(true));
+    if(!dialog.open){button.focus({preventScroll:true});dialog.showModal()}
+    dialog.scrollTop=0;
+  }
+  $("#kb-results").addEventListener("click",e=>{
+    const button=e.target.closest(".kb-hit");if(!button)return;
+    history.replaceState(null,"","#"+button.id);showItem(button);
+  });
+  dialog.querySelector("button").addEventListener("click",()=>dialog.close());
+  dialog.addEventListener("click",e=>{
+    if(e.target!==dialog)return;
+    const r=dialog.getBoundingClientRect();
+    if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();
+  });
+  dialog.addEventListener("close",()=>{
+    if(document.getElementById(location.hash.slice(1))?.matches(".kb-hit"))history.replaceState(null,"",location.pathname+location.search);
+  });
+  function syncItem(){
+    if(location.hash&&!document.getElementById(location.hash.slice(1)))render();
+    const button=document.getElementById(location.hash.slice(1));
+    if(button?.matches(".kb-hit"))showItem(button);else if(dialog.open)dialog.close();
+  }
+  $("#kb-controls").addEventListener("click",e=>{const button=e.target.closest("button[data-filter]");if(!button)return;const {filter,v}=button.dataset;selected[filter]=v;change();$("#"+groups[filter][2]+" .on").focus()});
+  render();
+  addEventListener("hashchange",syncItem);syncItem();
+})();
 (function(){
   if(!document.getElementById("supcards"))return;
   const t=TODAY(),L=[...LC].sort((a,b)=>b.v-a.v),r28=R(2028);
@@ -308,7 +420,7 @@ let tx=0;$("#show").addEventListener("touchstart",e=>tx=e.touches[0].clientX);$(
   $("#bq").addEventListener("input",chk);
   $("#bex").innerHTML=[...L.filter(l=>l.latest_build).map(l=>l.latest_build),"17763.1","9600.21620",PV.at(-1).b].map(b=>`<button data-b="${b}">${b}</button>`).join("");
   $("#bex").addEventListener("click",e=>{const b=e.target.dataset.b;if(b){$("#bq").value=b;chk()}});
-  $("#supps").innerHTML=codeBlock({t:"What am I running, and is it supported?",c:`$cv = Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion'\n"$($cv.ProductName) build $($cv.CurrentBuild).$($cv.UBR)"\n\n# Support status and latest update from the Almanac API\n$s = Invoke-RestMethod ${BASE}api/v1/support.json\n$s.items | Where-Object { $_.latest_update.build -like "$($cv.CurrentBuild).*" } |\n  Select-Object name, state_label, state_until, @{ n = 'latest'; e = { $_.latest_update.build } }`,v:0});
+  $("#supps").innerHTML=codeBlock({t:"What am I running, and is it supported?",c:`$cv = Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion'\n"$($cv.ProductName) build $($cv.CurrentBuild).$($cv.UBR)"\n\n# Support status and latest update from the Almanac API\n$s = Invoke-RestMethod ${BASE}api/v1/support.json\n$s.items | Where-Object { $_.latest_update.build -like "$($cv.CurrentBuild).*" } |\n  Select-Object name, state_label, state_until, @{ n = 'latest'; e = { $_.latest_update.build } }`,v:1});
   $("#suplog").innerHTML=LCLOG.length?[...LCLOG].reverse().flatMap(x=>x.changes.map(c=>`<li><time>${x.date}</time>${esc(c.detail)}</li>`)).join(""):`<li>No changes recorded yet. The weekly pipeline adds them here.</li>`;
 })();
 
@@ -335,9 +447,10 @@ $("#tlf").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!
 renderTL();
 
 /* home tiles */
-$("#tiles").innerHTML=[["features.html","✨","Features",`${ALL.length} features across ${VERS.length} releases, each with before and after, caveats and PowerShell`],["vnext.html","🧪","vNext log",`${PV.length} Windows Server 2028 preview builds, with what changed in each`],["timeline.html","🗓️","Timeline",`${TLE.length} releases, support milestones, builds and removals in date order`],["support.html","🛟","Support",`${LS?LS.name+" is the latest supported release. ":""}End-of-support dates and latest updates for ${LC.filter(l=>l.published).length} releases`],["graveyard.html",SUN(30)+RIP(30),"Sunset &amp; Graveyard",`${GY.length} roles and features that were deprecated or removed, 2016 → 2028`],["lineage.html","🧬","Lineage",`${LIN.length} capabilities traced release by release`],["trivia.html","🧠","Trivia",`${QUIZ2.length} questions across every release, plus the Graveyard`],["api.html","📡","API &amp; data","JSON endpoints, RSS and JSON Feed, sources"]]
+$("#tiles").innerHTML=[["features.html","✨","Features",`${ALL.length} features across ${VERS.length} releases, each with before and after, caveats and PowerShell`],["vnext.html","🧪","vNext log",`${PV.length} Windows Server 2028 preview builds, with what changed in each`],["timeline.html","🗓️","Timeline",`${TLE.length} releases, support milestones, builds and removals in date order`],["support.html","🛟","Support",`${LS?LS.name+" is the latest supported release. ":""}End-of-support dates and latest updates for ${LC.filter(l=>l.published).length} releases`],["graveyard.html",SUN(30)+RIP(30),"Sunset &amp; Graveyard",`${GY.length} roles and features that were deprecated or removed, 2016 → 2028`],["lineage.html","🧬","Lineage",`${LIN.length} capabilities traced release by release`],["trivia.html","🧠","Trivia",`${QUIZ2.length} questions across every release, plus the Graveyard`]]
  .map(([h,i,t,d])=>`<a href="${h}"><span class="ti">${i}</span><b>${t}</b><small>${d}</small><span class="go">Open →</span></a>`).join("");
 $("#tiles").insertAdjacentHTML("beforeend",'<a href="active-directory.html"><span class="ti">🌐</span><b>Active Directory</b><small>Schema versions, domain and forest functional levels, and what they enable</small><span class="go">Open →</span></a>');
+$("#tiles").insertAdjacentHTML("beforeend",'<a href="kb.html"><span class="ti">🩺</span><b>Known Issues &amp; Fixes</b><small>Find a reported symptom, affected build or fixing update</small><span class="go">Open →</span></a>');
 
 /* api & feeds */
 const API=BASE+"api/v1/";
@@ -354,6 +467,8 @@ $("#apiex").innerHTML=[
 
 /* search: / or Ctrl+K opens, ↑↓ moves, Enter opens, Esc closes. ? lists every shortcut */
 const SIDX=[
+  {k:"Page",i:"🔎",t:"Known Issues & Fixes",s:"Troubleshooting search",x:"KB errors symptoms release health",u:"kb.html"},
+  ...kbIndex.map(r=>r.entry),
   {k:"Page",i:"🌐",t:"Active Directory",s:"Schema versions and functional levels",x:"AD DS objectVersion domain forest PAM 32 KB pages",u:"active-directory.html"},
   ...[["index.html","🏠","Home"],["features.html","✨","Features"],["vnext.html","🧪","vNext build log"],["timeline.html","🗓️","Timeline"],["support.html","🛟","Support & lifecycle"],["graveyard.html","🪦","Sunset & Graveyard"],["lineage.html","🧬","Lineage"],["trivia.html","🧠","Trivia"],["api.html","📡","API & data"]].map(([u,i,t])=>({k:"Page",i,t,s:"",u})),
   ...REL.filter(r=>!r.hidden).map(r=>({k:"Release",i:"📦",t:`Windows Server ${r.v}${r.v===2028?" vNext (preview)":""}`,s:strip(r.tag),x:strip(r.blurb+" "+(r.head||[]).join(" ")),u:`features.html#${r.v}`})),
@@ -366,10 +481,10 @@ const SIDX=[
 let sRes=[],sSel=0;
 function sRender(){
   const q=$("#sq").value.trim().toLowerCase(),ws=searchWords(q);
-  sRes=ws.length?SIDX.map(e=>[searchScore(e,ws),e]).filter(([n])=>n).sort((a,b)=>b[0]-a[0]).slice(0,40).map(x=>x[1]):SIDX.filter(e=>e.k==="Page"||e.k==="Release");
+  sRes=ws.length?SIDX.map(e=>({...e,...(e.identifiers?kbMatch(e,ws):{score:searchScore(e,ws)})})).filter(e=>e.score).sort((a,b)=>b.score-a.score).slice(0,40):SIDX.filter(e=>e.k==="Page"||e.k==="Release");
   sSel=Math.min(sSel,Math.max(0,sRes.length-1));
   const mark=t=>ws.reduce((s,w)=>s.replace(new RegExp(`(${w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")})`,"ig"),"<mark>$1</mark>"),esc(t));
-  $("#sres").innerHTML=sRes.length?sRes.map((e,i)=>`<a href="${e.u}" class="${i===sSel?"on":""}" data-i="${i}"><span class="si">${e.i}</span><span class="st"><b>${mark(e.t)}</b><small>${esc(e.k)}${e.s?" · "+esc(e.s):""}</small></span></a>`).join(""):`<p class="sn">No matches for “${esc(q)}”.</p>`;
+  $("#sres").innerHTML=sRes.length?sRes.map((e,i)=>`<a href="${e.u}" class="${i===sSel?"on":""}" data-i="${i}"><span class="si">${e.i}</span><span class="st"><b>${mark(e.t)}</b><small>${[e.k,e.s,e.reason].filter(Boolean).map(esc).join(" · ")}</small></span></a>`).join(""):`<p class="sn">No matches for “${esc(q)}”.</p>`;
   $("#sres .on")?.scrollIntoView({block:"nearest"});
 }
 function sGo(e){if(!e)return;closeSearch();const [p,h]=e.u.split("#"),here=location.pathname.split("/").pop()||"index.html";if(p===here&&h){location.hash="";location.hash=h}else location.href=e.u}
@@ -392,6 +507,7 @@ $("#sq").addEventListener("keydown",e=>{
 $("#sres").addEventListener("click",e=>{const a=e.target.closest("[data-i]");if(a){e.preventDefault();sGo(sRes[+a.dataset.i])}});
 let gPend=0;
 document.addEventListener("keydown",e=>{
+  if(document.querySelector("#kb-detail[open]"))return;
   const typing=/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)||e.target.isContentEditable;
   if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();$("#search").classList.contains("open")?closeSearch():openSearch();return}
   if($("#search").classList.contains("open"))return;

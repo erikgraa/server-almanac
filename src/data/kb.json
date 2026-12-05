@@ -1,0 +1,213 @@
+{
+  "reviewed": "2026-12-04",
+  "articleRevisions":{
+    "KB5131080":{"published":"2026-11-10","updated":"2026-11-20"}
+  },
+  "fixes": {
+    "KB5099538":{"build":"17763.9020","date":"2026-07-14","type":"B"},
+    "KB5091573":{"build":"17763.8647","date":"2026-04-19","type":"OOB"},
+    "KB5075904":{"build":"17763.8389","date":"2026-02-10","type":"B"},
+    "KB5078131":{"build":"17763.8281","date":"2026-01-24","type":"OOB"},
+    "KB5077795":{"build":"17763.8280","date":"2026-01-17","type":"OOB"},
+    "KB5074975":{"build":"17763.8148","date":"2025-12-18","type":"OOB"},
+    "KB5136489":{"build":"26100.33828","date":"2026-11-13","type":"OOB"},
+    "KB5094125":{"build":"26100.32995","date":"2026-06-09","type":"B"},
+    "KB5082142":{"build":"20348.5020","date":"2026-04-14","type":"B"},
+    "KB5082063":{"build":"26100.32690","date":"2026-04-14","type":"B"},
+    "KB5091157":{"build":"26100.32698","date":"2026-04-19","type":"OOB"},
+    "KB5077793":{"build":"26100.32234","date":"2026-01-17","type":"OOB"},
+    "KB5078135":{"build":"26100.32236","date":"2026-01-24","type":"OOB"},
+    "KB5091470":{"build":"26100.32704","date":"2026-04-19","type":"OOB"},
+    "KB5082123":{"build":"17763.8644","date":"2026-04-14","type":"B"},
+    "KB5099536":{"build":"26100.33158","date":"2026-07-14","type":"B"},
+    "KB5068861":{"build":"26100.7171","date":"2025-11-11","type":"B"},
+    "KB5129237":{"build":"20348.5631","date":"2026-09-14","type":"OOB"},
+    "KB5120233":{"build":"26100.33296","date":"2026-08-11","type":"B"},
+    "KB5129235":{"build":"26100.33451","date":"2026-09-14","type":"OOB"},
+    "KB5131090":{"build":"20348.5870","date":"2026-11-10","type":"B"},
+    "KB5131080":{"build":"26100.33822","date":"2026-11-10","type":"B"},
+    "KB5129238":{"build":"17763.9247","date":"2026-09-14","type":"OOB"},
+    "KB5131085":{"build":"17763.9487","date":"2026-11-10","type":"B"}
+  },
+  "items": [
+    {
+      "id": "sql-linked-connections", "title": "SQL linked-server connections stay open after queries finish", "status": "Confirmed",
+      "firstSeenOn":"2026-11-11","updatedOn":"2026-11-23",
+      "symptoms": "Idle OLE DB connections to Oracle or PostgreSQL accumulate and SQL Server performance degrades over time.",
+      "action": "Compare the open connection count with the number of running linked-server queries. Microsoft directs affected enterprises to Support for a mitigation; no fixing KB is listed in the reviewed guidance.",
+      "source": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-server-2025#3721msgdesc",
+      "releases": [
+        {"version": 2025, "build": "26100.33650", "origin": "KB5126646", "reportedIn":"KB5131080"},
+        {"version": 2022, "build": "20348.5761", "origin": "KB5126655"},
+        {"version": 2019, "build": "17763.9376", "origin": "KB5126651"}
+      ]
+    },
+    {
+      "id": "slmgr-invalid-parameter", "title": "Windows activation and licensing commands fail with 0x80041008", "status": "Resolved",
+      "firstSeenOn":"2026-11-11","updatedOn":"2026-11-13",
+      "searchAliases":["can't install product key","KMS activation fails after patching"],
+      "symptoms": "Slmgr.vbs can return “Invalid parameter” (SWbemObjectEx, 0x80041008) when setting the KMS domain or installing a product key. An already activated server stays activated. In a firsthand report, the OSLicense PowerShell module also returned 0x80041008, so the failure was not limited to VBScript.",
+      "action": "Check the build on the machine running the licensing command. In the reported PowerShell case, switching tools did not help; installing the November 13 out-of-band update (KB5136489) did. Later cumulative updates include the fix.",
+      "source": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/11/kb5131080-windows-server-2025-security-update",
+      "releases": [{"version":2025,"origin":"KB5131080","build":"26100.33822","fix":"KB5136489"}]
+    },
+    {
+      "id": "wsus-sync-error-details", "title": "WSUS synchronization errors no longer show error details", "status": "Confirmed",
+      "searchAliases":["WSUS won't show me the error details","missing WSUS error message"],
+      "cause":"Intentional security change",
+      "symptoms": "WSUS error reporting omits synchronization error details after KB5070881 or later. This is different from a slow or timed-out synchronization.",
+      "action": "Microsoft describes the missing detail as a deliberate security change. The November article still lists the limitation and does not identify an update restoring the details.",
+      "source": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/11/kb5131080-windows-server-2025-security-update",
+      "releases": [{"version":2025,"origin":"KB5070881","build":"26100.6905","reportedIn":"KB5131080"}]
+    },
+    {
+      "id": "exchange-owa-outbox", "title": "Exchange OWA sign-in fails or sent mail stays in the Outbox", "status": "Resolved",
+      "firstSeenOn":"2026-11-09",
+      "searchAliases":["mail gets stuck after patching","email sits in outbox","can't log into webmail"],
+      "symptoms": "On-premises Exchange may log Event ID 1006, MapiExceptionMdbOffline or 0x80004005 (ec=1142). Mail queues may grow.",
+      "action": "Compare the Windows update on the Exchange host with the fixing update for its OS. Microsoft recommends the November 10, 2026 update or a later cumulative update.",
+      "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#5047msgdesc",
+      "releases": [
+        {"version": 2025, "build": "26100.33650", "origin": "KB5126646", "fix": "KB5131080"},
+        {"version": 2022, "build": "20348.5761", "origin": "KB5126655", "fix": "KB5131090"},
+        {"version": 2019, "build": "17763.9376", "origin": "KB5126651", "fix": "KB5131085"}
+      ]
+    },
+    {
+      "id": "rds-september-update", "title": "Remote Desktop Services stops responding after the September 2026 update", "status": "Resolved",
+      "firstSeenOn":"2026-09-11",
+      "symptoms": "RDP sessions or the RDS service become unresponsive on a server with Remote Desktop enabled.",
+      "action": "Check whether the installed build matches the September 8 update. Microsoft issued an out-of-band fix on September 14; use the fixing KB for the host's release or a later cumulative update.",
+      "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#4981msgdesc",
+      "releases": [
+        {"version": 2025, "build": "26100.33438", "origin": "KB5122871", "fix": "KB5129235"},
+        {"version": 2022, "build": "20348.5622", "origin": "KB5122882", "fix": "KB5129237"},
+        {"version": 2019, "build": "17763.9245", "origin": "KB5122876", "fix": "KB5129238"}
+      ]
+    },
+    {
+      "id": "usb-audio-code-10", "title": "USB audio has no sound or shows Code 10", "status": "Resolved",
+      "firstSeenOn":"2026-11-09",
+      "symptoms": "USB Audio Class 1.0 devices may fail to start, lose volume control or play stereo but not multichannel audio.",
+      "action": "The September out-of-band update addressed multichannel playback only. Use the November fixing update for the affected release or a later cumulative update for the remaining symptoms.",
+      "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#4984msgdesc",
+      "releases": [{"version": 2025, "build": "26100.33438", "origin": "KB5122871", "fix": "KB5131080"},{"version":2019,"build":"17763.9245","origin":"KB5122876","fix":"KB5131085"}]
+    },
+    {
+      "id": "defender-off-notification", "title": "Defender reports that antivirus is off while protection is active", "status": "Resolved",
+      "firstSeenOn":"2026-08-28",
+      "regression": true, "firstSeen":"Defender 4.18.26070.9", "resolution":"Defender 4.18.26080.4 · 17 Sep 2026",
+      "symptoms": "A false notification can appear at startup or later with Defender platform version 4.18.26070.9.",
+      "action": "Verify the protection state separately from the notification. Microsoft fixed this in Defender platform update 4.18.26080.4, not a Windows cumulative update.",
+      "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#4956msgdesc",
+      "releases": [{"version": 2025},{"version":2019}]
+    },
+    {
+      "id": "emoji-gif-provider", "title": "The emoji panel says the GIF service is unavailable", "status": "Resolved",
+      "firstSeenOn":"2026-06-29",
+      "cause":"Provider retirement", "firstSeen":"30 Jun 2026",
+      "symptoms": "The GIF picker stopped working after the Tenor provider retired in June 2026.",
+      "action": "The August 2026 update switched the picker to GIPHY. No originating Windows update was identified.",
+      "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#4891msgdesc",
+      "releases": [{"version": 2025, "fix": "KB5120233"}]
+    },
+    {
+      "id": "wsus-sync-timeout", "title": "WSUS synchronization is slow or times out", "status": "Resolved",
+      "firstSeenOn":"2026-07-17",
+      "searchAliases":["WSUS sync times out","update synchronization takes forever"],
+      "cause":"Service degradation", "firstSeen":"July 2026", "resolution":"Service mitigation · 18 Jul 2026",
+      "symptoms": "Long sync times in July 2026 were linked to accumulated publishing metadata on existing WSUS installations and in the service.",
+      "action": "Microsoft mitigated the service issue on July 18 for new or rebuilt hosts. For existing hosts that still time out, follow the metadata cleanup guidance in KB5121986; it is an instruction article, not a patch.",
+      "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#3549msgdesc",
+      "releases": [{"version": 2025, "guidance": "KB5121986"},{"version":2019,"guidance":"KB5121986"}]
+    },
+    {
+      "id": "recycle-bin-internal-name", "title": "Recycle Bin deletion prompt shows the internal filename", "status": "Resolved",
+      "firstSeenOn":"2026-06-18",
+      "symptoms": "The confirmation dialog for one file shows a name like $Rxxxxx.ext. The original filename is still visible in the bin and survives a restore.",
+      "action": "Use the July 2026 cumulative update or later to correct the confirmation dialog.",
+      "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#4875msgdesc",
+      "releases": [{"version": 2025, "build": "26100.32995", "origin": "KB5094125", "fix": "KB5099536"},{"version":2019,"build":"17763.8880","origin":"KB5094123","fix":"KB5099538"}]
+    },
+    {
+      "id": "wusa-network-share", "title": "WUSA fails with ERROR_BAD_PATHNAME on a network share", "status": "Resolved",
+      "firstSeenOn":"2025-08-15",
+      "symptoms": "Installing an MSU from a shared folder containing several .msu files fails. A local copy or a share with only one MSU is not affected.",
+      "action": "If blocked before the fix, copy the intended package locally. The June 2026 cumulative update resolves the shared-folder failure.",
+      "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#3630msgdesc",
+      "releases": [{"version": 2025, "build": "26100.4349", "origin": "KB5060842", "fix": "KB5094125"}]
+    },
+    {
+      "id": "pam-dc-restart", "title": "Domain controllers restart repeatedly in a multidomain PAM forest", "status": "Resolved",
+      "firstSeenOn":"2026-04-16",
+      "symptoms": "After the April 2026 update and restart, LSASS can crash during startup on DCs in multidomain forests using Privileged Access Management. Authentication may become unavailable.",
+      "action": "Use the out-of-band fix for the domain controller’s release and servicing channel. The Server 2025 hotpatch package is separate from its standard cumulative update.",
+      "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#4833msgdesc",
+      "releases": [{"version": 2025, "build": "26100.32690", "origin": "KB5082063", "fix": "KB5091157", "hotpatch": "KB5091470"},{"version":2019,"build":"17763.8644","origin":"KB5082123","fix":"KB5091573"}]
+    },
+    {
+      "id": "unexpected-server-upgrade", "title": "A 2019 or 2022 host unexpectedly upgrades to Server 2025", "status": "Resolved",
+      "firstSeenOn":"2024-11-09",
+      "cause":"Deployment behavior",
+      "symptoms": "Third-party patch management could deploy the optional Server 2025 feature update (KB5044284) unexpectedly. A Windows Update offer banner is a separate symptom.",
+      "action": "Check how the update manager interprets optional feature upgrades. Server 2025 is the destination, not the affected starting OS. Microsoft lists the April 2026 resolution by release.",
+      "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#3404msgdesc",
+      "releases": [{"version": 2025, "role": "Upgrade destination", "fix": "KB5082063"}, {"version": 2022, "fix": "KB5082142"}, {"version": 2019, "fix": "KB5082123"}]
+    },
+    {
+      "id": "cloud-storage-app-hang", "title": "Applications freeze when opening or saving cloud-backed files", "status": "Resolved",
+      "firstSeenOn":"2026-01-20",
+      "symptoms": "OneDrive or Dropbox files may hang on access. Classic Outlook with a PST on OneDrive may not reopen or may download messages again.",
+      "action": "Check the Windows build on the device accessing the files. The January out-of-band update or later resolves this issue.",
+      "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#2738msgdesc",
+      "releases": [{"version": 2025, "build": "26100.32230", "origin": "KB5073379", "fix": "KB5078135"},{"version":2019,"build":"17763.8276","origin":"KB5073723","fix":"KB5078131"}]
+    },
+    {
+      "id": "windows-app-credentials", "title": "Windows App credential prompts fail for remote connections", "status": "Resolved",
+      "firstSeenOn":"2026-01-14",
+      "symptoms": "Sign-in to Azure Virtual Desktop or Windows 365 may fail after the January 2026 update. Microsoft also reported failures in other remote connection applications.",
+      "action": "Check the build of the device running the connection app. Microsoft published a January 17 out-of-band update for this failure.",
+      "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#3760msgdesc",
+      "releases": [{"version": 2025, "build": "26100.32230", "origin": "KB5073379", "fix": "KB5077793"},{"version":2019,"build":"17763.8276","origin":"KB5073723","fix":"KB5077795"}]
+    },
+    {
+      "id":"vsm-shutdown-restart","title":"Shutdown or hibernate restarts a Secure Launch device","status":"Resolved",
+      "firstSeenOn":"2026-01-15",
+      "symptoms":"Some Secure Launch-capable systems with Virtual Secure Mode enabled reboot instead of powering off. Microsoft excludes AMD and ARM64 processors.",
+      "action":"Check the OS build and the VSM configuration. The February 2026 cumulative update or later fixes this behavior.",
+      "source":"https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-10-1809-and-windows-server-2019#3764msgdesc",
+      "releases":[{"version":2019,"build":"17763.8276","origin":"KB5073723","fix":"KB5075904"}]
+    },
+    {
+      "id":"msmq-december-permissions","title":"Message Queuing stops accepting messages after the December update","status":"Resolved",
+      "firstSeenOn":"2025-12-12",
+      "symptoms":"MSMQ queues can become inactive or report insufficient disk space or memory despite free capacity. Clustered queues and IIS applications using MSMQ can also be affected.",
+      "action":"Check the update on the queue host. Microsoft issued a December 18 out-of-band fix; later cumulative updates also include it.",
+      "source":"https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-10-1809-and-windows-server-2019#3751msgdesc",
+      "releases":[{"version":2019,"build":"17763.8146","origin":"KB5071544","fix":"KB5074975"}]
+    },
+    {
+      "id": "iis-http-sys-correction", "title": "IIS connection resets: Server 2025 was ruled out", "status": "Not affected",
+      "firstSeenOn":"2025-10-16",
+      "symptoms": "Microsoft initially investigated IIS and HTTP.sys failures with ERR_CONNECTION_RESET after KB5066835 (26100.6899).",
+      "action": "Do not diagnose a Server 2025 IIS outage from this advisory. Microsoft corrected the affected platforms to Windows 11 versions 24H2 and 25H2 only; KB5068861 is not a prescribed server fix for this symptom.",
+      "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#3592msgdesc",
+      "releases": [{"version": 2025}]
+    },
+    {
+      "id": "dirsync-large-groups", "title": "DirSync misses members of large Active Directory groups", "status": "Resolved",
+      "firstSeenOn":"2025-10-14",
+      "symptoms": "Groups with more than 10,000 members can synchronize incompletely through the AD DirSync control, including with Microsoft Entra Connect Sync.",
+      "action": "Check the build on the Server 2025 domain controller. The November 2025 cumulative update or later resolves the directory synchronization issue.",
+      "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#3692msgdesc",
+      "releases": [{"version": 2025, "build": "26100.6584", "origin": "KB5065426", "fix": "KB5068861"}]
+    },
+    {
+      "id": "rdp-connectivity", "title": "A Remote Desktop client cannot connect", "status": "Troubleshooting guide",
+      "symptoms": "RDP connection failure without a useful error message or a clear link to a recent update.",
+      "action": "Start by checking whether Remote Desktop is enabled and whether Group Policy overrides that setting. Follow the Microsoft guide to distinguish a listener problem from a network connectivity problem.",
+      "source": "https://learn.microsoft.com/en-us/troubleshoot/windows-server/remote/rdp-error-general-troubleshooting",
+      "releases": [{"version": 2025}, {"version": 2022}, {"version": 2019}]
+    }
+  ]
+}

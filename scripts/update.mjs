@@ -12,6 +12,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { refreshLifecycle, LC_FILE } from "./lib/lifecycle.mjs";
+import { watchKb } from "./lib/kb-watch.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DRY = process.argv.includes("--dry-run");
@@ -40,7 +41,7 @@ const unxml = s => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;
 
 async function get(url) {
   const r = await fetch(url, { headers: { "user-agent": "server-almanac-watcher (+https://github.com/erikgraa/server-almanac)" } });
-  if (!r.ok) throw new Error(`${r.status} ${url}`);
+  if (!r.ok) throw Object.assign(new Error(`${r.status} ${url}`),{status:r.status});
   return r.text();
 }
 
@@ -148,7 +149,18 @@ try {
 } catch (e) { report.notes.push(`Lifecycle check failed: ${e.message}`); console.warn(e.message); }
 
 /* ---------- write ---------- */
-const changed = report.builds.length || report.learn.length;
+const kbState=path.join(ROOT,"history/kb-watch.json");
+const kbObserved=path.join(ROOT,"history/kb-observed.json");
+const reviewedKb=readJson(kbState,{});
+const kbWatch=await watchKb(readJson(kbObserved,reviewedKb),get);
+const newObservations=kbWatch.changes.length;
+kbWatch.changes=Object.entries(kbWatch.records).filter(([key,r])=>JSON.stringify(r)!==JSON.stringify(reviewedKb[key])).map(([key,r])=>({key,...r}));
+const proposalTitles=[...new Set(kbWatch.changes.filter(r=>!r.noLongerListed).flatMap(r=>r.titles))];
+let kbDraft=null;
+if(TOKEN&&proposalTitles.length){
+  kbDraft=await ask("Suggest plain-language search phrases for the supplied Microsoft issue titles. Return JSON {\"items\":[{\"title\":\"exact supplied title\",\"aliases\":[\"short admin symptom phrase\"]}]}. Only rephrase the observed symptom or use familiar product names. Do not introduce causes, fixes, KB numbers, release versions, commands or status. This is a search-only draft for human review.",JSON.stringify(proposalTitles));
+}
+const changed = report.builds.length || report.learn.length || kbWatch.changes.length;
 const md = [];
 md.push(`## 🔄 Automated data update`, ``, `Found by the weekly watcher on ${new Date().toISOString().slice(0, 10)}. ${TOKEN ? `Drafted with GitHub Models (\`${MODEL}\`).` : "No model token, so entries use the post's headings."} **Review before merging.** Entries marked \`ai: true\` show an "AI-drafted" badge on the site until you remove the flag.`, ``);
 if (report.lifecycle.length) md.push(`### 🛟 Support lifecycle (already applied)`, ``, `From [Microsoft Lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/?terms=windows%20server) and [Windows Server release information](https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info). These are facts, so they were committed straight to \`main\` and the site was redeployed.`, ``, ...report.lifecycle.map(c => `- ${c.detail}`), ``);
@@ -164,9 +176,18 @@ for (const l of report.learn) {
   md.push(`<details><summary>Raw diff (+${l.added.length} −${l.removed.length})</summary>`, ``, "```diff", ...l.removed.slice(0, 60).map(x => `- ${x}`), ...l.added.slice(0, 60).map(x => `+ ${x}`), "```", `</details>`, ``);
 }
 if (report.notes.length) md.push(`### ⚠️ Notes`, ``, ...report.notes.map(n => `- ${n}`), ``);
+if (kbWatch.changes.length) md.push("### Troubleshooting sources to review","",
+  "Check new or revised known issues against `src/data/kb.json`. Merge duplicate reports, record the source, and verify the fixing update and its servicing channel before publishing.","",
+  ...kbWatch.changes.map(r=>`- [${r.key}](${r.url})${r.noLongerListed?" · No longer listed; prior observation retained":""}${r.channel?` · ${r.channel} · ${r.build}`:""}: ${r.titles.join("; ")||"Review the known-issues section."}`),"");
+if(Array.isArray(kbDraft?.items)){
+  const suggestions=kbDraft.items.filter(x=>proposalTitles.includes(x?.title)&&Array.isArray(x.aliases)&&x.aliases.every(a=>typeof a==="string"&&a.length<=150));
+  if(suggestions.length)md.push("### Draft search enrichment (not published)","","Review the phrases for each symptom. Add only accepted phrases to the corresponding `searchAliases` in `src/data/kb.json`.","","```json",JSON.stringify(suggestions,null,2),"```","");
+}
 md.push(`---`, `Proposals are not applied automatically. Edit \`src/data/*.js\` to accept them, or assign this PR to Copilot.`);
 
 if (!DRY) {
+  if(newObservations)fs.writeFileSync(kbObserved,JSON.stringify(kbWatch.records,null,2)+"\n");
+  if (kbWatch.changes.length) fs.writeFileSync(kbState,JSON.stringify(kbWatch.records,null,2)+"\n");
   fs.writeFileSync(BUILDS, JSON.stringify(builds, null, 2) + "\n");
   fs.writeFileSync(STATE, JSON.stringify(state, null, 2) + "\n");
   if (lifecycle) {
@@ -176,7 +197,7 @@ if (!DRY) {
     fs.mkdirSync(path.dirname(LCLOG), { recursive: true });
     fs.writeFileSync(LCLOG, JSON.stringify(log, null, 2) + "\n");
   }
-  if (changed && fs.existsSync(CHANGELOG)) {
+  if ((report.builds.length||report.learn.length) && fs.existsSync(CHANGELOG)) {
     const lines = [...report.builds.map(b => `- 🧪 vNext preview build ${b.b} (${b.d}) added to the build log.`),
       ...report.learn.map(l => `- 📘 Microsoft Learn \`${l.key}\` changed; see the update PR for proposals.`)];
     let c = fs.readFileSync(CHANGELOG, "utf8");
@@ -187,7 +208,7 @@ if (!DRY) {
 }
 fs.mkdirSync(OUTDIR, { recursive: true });
 fs.writeFileSync(path.join(OUTDIR, "pr-body.md"), md.join("\n") + "\n");
-const title = [report.builds.length && `vNext build${report.builds.length > 1 ? "s" : ""} ${report.builds.map(b => b.b).join(", ")}`, report.learn.length && `Learn changes (${report.learn.map(l => l.key).join(", ")})`].filter(Boolean).join(" + ");
+const title = [report.builds.length && `vNext build${report.builds.length > 1 ? "s" : ""} ${report.builds.map(b => b.b).join(", ")}`, report.learn.length && `Learn changes (${report.learn.map(l => l.key).join(", ")})`,kbWatch.changes.length&&"Troubleshooting sources"].filter(Boolean).join(" + ");
 if (process.env.GITHUB_OUTPUT) fs.appendFileSync(process.env.GITHUB_OUTPUT, `changed=${changed ? "true" : "false"}\nlifecycle=${report.lifecycle.length ? "true" : "false"}\ntitle=🔄 Data update: ${title || "no changes"}\n`);
 console.log(changed ? `Update ready: ${title}` : "Nothing new for review.");
 if (report.lifecycle.length) console.log(`${report.lifecycle.length} lifecycle change(s) applied.`);

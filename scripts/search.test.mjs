@@ -4,9 +4,24 @@ import { runInNewContext } from "node:vm";
 import test from "node:test";
 
 const source=readFileSync(new URL("../src/search.js",import.meta.url),"utf8");
-const {featureSearchEntry,searchScore,searchWords}=runInNewContext(source+"\n;({featureSearchEntry,searchScore,searchWords})");
+const {featureSearchEntry,kbSearchEntry,searchScore,searchWords}=runInNewContext(source+"\n;({featureSearchEntry,kbSearchEntry,searchScore,searchWords})");
 const entry=(name,sum,aliases=[])=>featureSearchEntry({name,sum,aliases,ver:2028,cat:"Security",ps:[]});
 const score=(item,q)=>searchScore(item,searchWords(q));
+test("symptom aliases distinguish mail getting stuck and two different WSUS failures",()=>{
+  const kb=JSON.parse(readFileSync(new URL("../src/data/kb.json",import.meta.url)));
+  const items=kb.items.map(i=>[i.id,kbSearchEntry(i,i.releases[0],kb.fixes)]);
+  for(const [query,id] of [["mail stuck after patching","exchange-owa-outbox"],["WSUS sync times out","wsus-sync-timeout"],["WSUS won’t show me the error details","wsus-sync-error-details"]]){
+    assert.deepEqual(items.filter(([,e])=>score(e,query)).map(([key])=>key),[id]);
+  }
+  assert.equal(items.some(([,e])=>score(e,"KB513108")),false);
+});
+test("an error matches across releases, but a fixing KB matches only its own release",()=>{
+  const issue={id:"mail",title:"Mail delivery",symptoms:"Exchange reports 0x80004005",action:"Check the update on the host.",status:"Resolved"};
+  const a=kbSearchEntry(issue,{version:2022,origin:"KB5126655",fix:"KB5131090",build:"20348.5761"},{"KB5131090":{build:"20348.5870"}});
+  const b=kbSearchEntry(issue,{version:2025,origin:"KB5126646",fix:"KB5131080",build:"26100.33650"});
+  assert.ok(score(a,"0x80004005") && score(b,"0x80004005"));
+  for(const q of ["KB5131090","kb5126655","20348.5761","20348.5870"]){assert.ok(score(a,q));assert.equal(score(b,q),0)}
+});
 
 test("new records inherit broader topics without conflating specific algorithms",()=>{
   const signing=entry("ML-DSA enrollment",""),tls=entry("Hybrid TLS","Negotiates ML-KEM"),other=entry("Storage update","");
