@@ -374,9 +374,14 @@ const kbIndex=KB.items.flatMap(issue=>issue.releases.map(release=>({issue,releas
 })();
 (function(){
   if(!document.getElementById("supcards"))return;
-  const t=TODAY(),L=[...LC].sort((a,b)=>b.v-a.v),r28=R(2028);
-  const nx=lcEvents().find(e=>e.date>=t&&e.kind!=="ga");
-  $("#supban").innerHTML=(LS?`<div class="${vcl(LS)}"><small>✅ Latest supported release</small><b>${LS.name}</b><p>${spill(supState(LS))} until ${fmtD(LS.mainstream_end)} · security updates until ${fmtD(LS.extended_end)}</p></div>`:"")+
+  const t=TODAY(),releases=[...LC].sort((a,b)=>b.v-a.v),r28=R(2028),toggle=$("#all-support");
+  const current=l=>l.v>2016&&["mainstream","extended","esu","esu-azure"].includes(supState(l,t).k);
+  function renderReleases(showAll=false){
+  toggle.setAttribute("aria-expanded",String(showAll));
+  toggle.textContent=showAll?"Show fewer releases":"Show all releases";
+  const L=showAll?releases:releases.filter(current);
+  const nx=lcEvents().find(e=>L.includes(e.l)&&e.date>=t&&e.kind!=="ga");
+  $("#supban").innerHTML=(LS&&L.includes(LS)?`<div class="${vcl(LS)}"><small>✅ Latest supported release</small><b>${LS.name}</b><p>${spill(supState(LS))} until ${fmtD(LS.mainstream_end)} · security updates until ${fmtD(LS.extended_end)}</p></div>`:"")+
     (nx?`<div class="${vcl(nx.l)}"><small>⏳ Next end of support</small><div class="cd">${dDays(nx.date)} <span>day${dDays(nx.date)===1?"":"s"}</span></div><p><b style="font-size:15px;display:inline;color:var(--tx)">${nx.t}</b> on ${fmtD(nx.date)}</p></div>`:"");
   $("#supcards").innerHTML=L.map(l=>{
     const s=supState(l,t),r=R(l.v);
@@ -398,7 +403,7 @@ const kbIndex=KB.items.flatMap(issue=>issue.releases.map(release=>({issue,releas
     const until=s.k==="eos"?`Ended ${fmtD(s.until)} <small>(${rel2(dDays(s.until))})</small>`:s.k==="preview"?`Preview, not supported in production`:`${s.label} until ${fmtD(s.until)} <small>(${rel2(dDays(s.until))})</small>`;
     return `<div class="supc ${vcl(l)} k-${s.k}" id="${lcId(l)}"><div class="sh"><h3>${l.v===2028?`2028 <i class="pvb">vNext · preview</i>`:LCN(l)}</h3>${spill(s)}</div><div class="until">${until}</div>${bar}<dl>${dl}</dl>${lu}<div class="srcs">${src}</div></div>`;
   }).join("");
-  const y0=2008,y1=2036,P=d=>((new Date(d)-new Date(y0+"-01-01"))/(new Date(y1+"-01-01")-new Date(y0+"-01-01"))*100).toFixed(2)+"%",W=(a,b)=>`left:${P(a)};width:calc(${P(b)} - ${P(a)})`;
+  const y0=Math.min(2034,...L.filter(l=>l.ga).map(l=>Number(l.ga.slice(0,4)))),y1=2036,P=d=>((new Date(d)-new Date(y0+"-01-01"))/(new Date(y1+"-01-01")-new Date(y0+"-01-01"))*100).toFixed(2)+"%",W=(a,b)=>`left:${P(a)};width:calc(${P(b)} - ${P(a)})`;
   let g=[...L].reverse().map(l=>{
     let b;
     if(l.published){
@@ -409,6 +414,17 @@ const kbIndex=KB.items.flatMap(issue=>issue.releases.map(release=>({issue,releas
   }).join("");
   g+=`<div class="gaxis">${Array.from({length:(y1-y0)/2+1},(_,i)=>y0+i*2).map(y=>`<span style="left:${P(y+"-01-01")}">${y}</span>`).join("")}</div>`;
   $("#supgantt").innerHTML=g;
+  $("#bex").innerHTML=[...L.filter(l=>l.latest_build).map(l=>l.latest_build),...(L.some(l=>l.v===2019)?["17763.1"]:[]),...(showAll?["9600.21620",PV.at(-1).b]:[])].map(b=>`<button data-b="${b}">${b}</button>`).join("");
+  const tabs=[...document.querySelectorAll("#patch-history [data-os]")];
+  tabs.forEach(b=>{b.hidden=!L.some(l=>l.v===Number(b.textContent))});
+  $("#patch-history").hidden=!tabs.some(b=>!b.hidden);
+  if(tabs.some(b=>b.hidden&&b.getAttribute("aria-pressed")==="true"))tabs.filter(b=>!b.hidden).at(-1)?.click();
+  }
+  function revealLinkedRelease(){
+    if(toggle.getAttribute("aria-expanded")==="false"&&releases.some(l=>!current(l)&&location.hash==="#"+lcId(l)))renderReleases(true);
+  }
+  toggle.addEventListener("click",()=>renderReleases(toggle.getAttribute("aria-expanded")==="false"));
+  renderReleases();revealLinkedRelease();addEventListener("hashchange",revealLinkedRelease);
   const chk=()=>{
     const q=$("#bq").value.trim();if(!q){$("#bres").innerHTML="";return}
     const m=buildToRelease(q);if(!m){$("#bres").innerHTML=`<span class="bad">That isn't a Windows Server build the Almanac knows.</span>`;return}
@@ -418,7 +434,6 @@ const kbIndex=KB.items.flatMap(issue=>issue.releases.map(release=>({issue,releas
     $("#bres").innerHTML=`<b>${l.name}</b> ${spill(s)}<br>${s.k==="eos"?`<span class="bad">Out of support since ${fmtD(s.until)}.</span> `:s.k==="preview"?"":`Supported until ${fmtD(s.until)}. `}${up}`;
   };
   $("#bq").addEventListener("input",chk);
-  $("#bex").innerHTML=[...L.filter(l=>l.latest_build).map(l=>l.latest_build),"17763.1","9600.21620",PV.at(-1).b].map(b=>`<button data-b="${b}">${b}</button>`).join("");
   $("#bex").addEventListener("click",e=>{const b=e.target.dataset.b;if(b){$("#bq").value=b;chk()}});
   $("#supps").innerHTML=codeBlock({t:"What am I running, and is it supported?",c:`$cv = Get-ItemProperty 'HKLM:\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion'\n"$($cv.ProductName) build $($cv.CurrentBuild).$($cv.UBR)"\n\n# Support status and latest update from the Almanac API\n$s = Invoke-RestMethod ${BASE}api/v1/support.json\n$s.items | Where-Object { $_.latest_update.build -like "$($cv.CurrentBuild).*" } |\n  Select-Object name, state_label, state_until, @{ n = 'latest'; e = { $_.latest_update.build } }`,v:1});
   $("#suplog").innerHTML=LCLOG.length?[...LCLOG].reverse().flatMap(x=>x.changes.map(c=>`<li><time>${x.date}</time>${esc(c.detail)}</li>`)).join(""):`<li>No changes recorded yet. The weekly pipeline adds them here.</li>`;

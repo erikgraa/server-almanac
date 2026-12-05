@@ -220,6 +220,7 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
 .supban b{font-size:clamp(22px,3vw,30px);display:block;margin:6px 0 4px;color:var(--vc);letter-spacing:-.01em}
 .supban p{margin:0;color:var(--mut);font-size:14.5px}.supban .cd{font-size:clamp(30px,4vw,44px);font-weight:800;color:var(--tx);line-height:1.1}.supban .cd span{font-size:15px;color:var(--mut);font-weight:600}
 .supcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+#all-support{display:block;margin-top:14px}
 .supc{border:1px solid var(--line);border-top:3px solid var(--vc);border-radius:14px;padding:16px 18px;background:var(--card);scroll-margin-top:80px;display:flex;flex-direction:column;gap:10px}
 .supc:target{box-shadow:0 0 0 2px var(--vc)}.supc.k-eos{opacity:.62}.supc.k-eos:hover,.supc.k-eos:target{opacity:1}
 .supc .sh{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.supc h3{margin:0;font-size:19px;color:var(--vc)}
@@ -232,6 +233,9 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
 .supc .srcs{font-size:12.5px;margin-top:auto}.supc .srcs a{color:var(--mut);margin-right:10px}
 .gbar.esu{background:repeating-linear-gradient(45deg,#ff8a5c66 0 6px,transparent 6px 12px);border:1px dashed #ff8a5c;color:var(--tx)}.gbar.esu.az{opacity:.55}
 .supgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}.supgrid>*{min-width:0}
+.support-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:8px;margin:12px 0}
+.support-links p{display:flex;align-items:baseline;gap:8px;margin:0;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:.9rem}
+.support-links [aria-hidden]{color:var(--acc)}
 .supbox{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--card)}.supbox h3{margin:0 0 6px}.supbox>p{margin:0 0 12px;color:var(--mut);font-size:14px}
 .supbox input{width:100%;box-sizing:border-box;background:var(--inset);border:1px solid var(--line);color:var(--tx);padding:11px 14px;border-radius:10px;font:inherit;font-family:var(--mono)}
 .supbox input:focus{outline:none;border-color:var(--acc)}
@@ -438,10 +442,13 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
 <section id="support"><div class="wrap">
   <h2>🛟 Support &amp; lifecycle</h2>
   <p class="sub">Which Windows Server releases still get updates, and for how long. Dates come from Microsoft Lifecycle and the latest updates from Windows Server release information. A pipeline checks both every week, and each release's status is calculated for today's date.</p>
-  <p id="ad-reference">Looking for schema versions or functional levels? <a href="active-directory.html">Compare Active Directory releases →</a></p>
-  <p>Investigating an error after an update? <a href="kb.html">Known Issues &amp; Fixes →</a></p>
+  <div class="support-links">
+    <p id="ad-reference"><span aria-hidden="true">ⓘ</span><span>Looking for schema versions or functional levels? <a href="active-directory.html">Compare Active Directory releases →</a></span></p>
+    <p><span aria-hidden="true">ⓘ</span><span>Investigating an error after an update? <a href="kb.html">Known Issues &amp; Fixes →</a></span></p>
+  </div>
   <div class="supban" id="supban"></div>
   <div class="supcards" id="supcards"></div>
+  <button type="button" class="chip" id="all-support" aria-expanded="false" aria-controls="supban supcards supgantt patch-history bex">Show all releases</button>
   <h3 class="h3s" id="lifecycle-chart" style="scroll-margin-top:115px">📅 Lifecycle at a glance</h3>
   <div class="gantt" style="margin-top:14px"><div class="gi" id="supgantt"></div>
     <div class="glegend"><span><i style="background:var(--acc)"></i>Mainstream</span><span><i style="background:#26406b"></i>Extended</span><span><i style="background:repeating-linear-gradient(45deg,#ff8a5c 0 3px,transparent 3px 6px)"></i>Extended Security Updates (paid)</span><span><i style="background:repeating-linear-gradient(45deg,#ff8a5c 0 3px,transparent 3px 6px);opacity:.5"></i>ESU on Azure only</span><span><i style="background:repeating-linear-gradient(45deg,#a48bff 0 4px,transparent 4px 8px)"></i>Preview</span><span><i style="background:var(--bad)"></i>Today</span></div>
