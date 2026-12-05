@@ -18,12 +18,20 @@ function featureSearchEntry(f){
 }
 function kbSearchEntry(issue,release,fixes={}){
   const fixTypes=[release.fix,release.hotpatch].map(k=>({OOB:"out-of-band OOB",B:"monthly security update"}[fixes[k]?.type]));
-  const identifiers=[release.origin,release.fix,release.reportedIn,release.guidance,release.hotpatch,release.build,fixes[release.fix]?.build,fixes[release.hotpatch]?.build].filter(Boolean).map(s=>s.toLowerCase());
+  const identifiers=[release.origin,release.fix,release.partialFix,release.reportedIn,release.guidance,release.hotpatch,release.build,fixes[release.fix]?.build,fixes[release.partialFix]?.build,fixes[release.hotpatch]?.build].filter(Boolean).map(s=>s.toLowerCase());
   return indexSearch({k:"Known Issues & Fixes",i:"🔎",t:issue.title,s:`Server ${release.version} · ${issue.status}`,identifiers,searchAliases:issue.searchAliases||[],
-    x:[issue.symptoms,issue.action,release.origin,release.fix,release.hotpatch,release.guidance,release.reportedIn,release.build,issue.firstSeen,issue.resolution,fixes[release.fix]?.build,fixes[release.hotpatch]?.build,...fixTypes].filter(Boolean).join(" "),
+    x:[issue.symptoms,issue.action,release.resolution,release.partialScope,...identifiers,issue.firstSeen,issue.resolution,...fixTypes].filter(Boolean).join(" "),
     u:`kb.html?release=${release.version}#${issue.id}`});
 }
 
+const updateTypeLabel=t=>({B:"Monthly security (B)",C:"Preview (C)",D:"Preview (D)",OOB:"Out-of-band (OOB)"}[t]||t);
+function updateSearchEntry(u){
+  const title=u.id.startsWith("preview-")?`Insider build ${u.build}`:u.id;
+  const month=u.date?new Date(u.date).toLocaleDateString("en-US",{month:"long",year:"numeric",timeZone:"UTC"}):"";
+  return indexSearch({k:"Update",i:"📦",t:title,s:`Server ${u.version} · ${updateTypeLabel(u.type)}`,updateDate:u.date,
+    identifiers:[u.id,u.build].filter(Boolean).map(s=>String(s).toLowerCase()),searchAliases:[],
+    x:[u.build,u.date,month,...u.channels].filter(Boolean).join(" "),u:`kb.html?view=updates#${u.id}`});
+}
 function searchScore(e,words){
   if(e.identifiers)return kbMatch(e,words).score;
   return literalScore(e,words);
@@ -45,6 +53,16 @@ function literalScore(e,words){
 const kbTokens=s=>s.toLowerCase().replace(/[’']/g,"").match(/[\p{L}\d]+(?:\.\d+)*/gu)||[];
 const kbNoise=new Set("a an the in on after for to of me my is are gets".split(" "));
 function kbMatch(e,words){
+  if(e.updateDate){
+    const query=words.join(" ");
+    const iso=query.match(/\b\d{4}-\d{2}(?:-\d{2})?\b/);
+    if(iso&&!e.updateDate.startsWith(iso[0]))return {score:0};
+    const named=query.match(/\b(jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|jun(?:e)?|jul(?:y)?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\s+(\d{4})\b/i);
+    if(named){
+      const month="jan feb mar apr may jun jul aug sep oct nov dec".split(" ").indexOf(named[1].slice(0,3).toLowerCase())+1;
+      if(!e.updateDate.startsWith(`${named[2]}-${String(month).padStart(2,"0")}`))return {score:0};
+    }
+  }
   const tokens=kbTokens(words.join(" ")).filter(w=>!kbNoise.has(w));
   if(!tokens.length)return {score:0};
   const exact=tokens.filter(w=>/^(?:kb\d+|0x[\da-f]+|\d{5}\.\d+)$/.test(w));

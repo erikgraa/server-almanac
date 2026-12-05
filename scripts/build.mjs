@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
+import { buildUpdates } from "./lib/kb-updates.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, "..");
@@ -36,7 +37,8 @@ for (const [id, rows] of Object.entries(servicingKb.curatedReleases)) {
   }
 }
 kb.items.push(...servicingKb.items);
-kb.fixes = {...servicingKb.fixes,...kb.fixes};
+kb.fixes = Object.fromEntries([...new Set([...Object.keys(servicingKb.fixes),...Object.keys(kb.fixes)])]
+  .map(id => [id,{...servicingKb.fixes[id],...kb.fixes[id]}]));
 for (const row of servicingKb.coverage.ledger) {
   for (const observation of row.observations || []) {
     const i = kb.items.find(item => item.id === observation.id);
@@ -86,7 +88,8 @@ const PAGES = [
 ];
 const TABS = PAGES.filter(p => p.f !== "api.html");
 const navHtml = cur => `<nav><div class="wrap">${pick(/<div class="logo">[\s\S]*?<\/div>/).replace(/^<div class="logo">([\s\S]*)<\/div>$/, '<a class="logo" href="index.html">$1</a>')}<span class="tagline">Windows Server, from shipped to vNext.</span><span class="nsp"></span><button class="sbtn" onclick="openSearch()" title="Search (/ or Ctrl+K)" aria-label="Search">🔍<kbd>/</kbd></button><button class="sbtn tbtn" onclick="toggleTheme()" title="Light or dark theme (t)" aria-label="Toggle light or dark theme"><span class="t-dk">🌙</span><span class="t-lt">☀️</span></button>${pick(/<button class="btn" onclick="openShow[\s\S]*?<\/button>/)}</div><div class="pnav"><div class="wrap" role="navigation" aria-label="Pages">${TABS.map(p => `<a href="${p.f}" title="${p.nav}"${p.f === cur ? ` class="on" aria-current="page"` : ""}><span class="pi" aria-hidden="true">${p.ic}</span><span class="nav-label">${p.nav}</span></a>`).join("")}</div></div></nav>`;
-const footer = `<footer><div class="wrap"><p>The Server Almanac is an independent community project. It is not affiliated with or endorsed by Microsoft. Facts come from Microsoft Learn, Tech Community and Support (see <a href="api.html#sources">sources</a>). Windows Server 2028 is in preview and details can change.</p>
+const kbUpdated = [kb.reviewed, previewKb.reviewed, servicingKb.reviewed].sort().at(-1);
+const footer = f => `<footer><div class="wrap">${f === "kb.html" ? `<p class="kb-update">KB index updated <time datetime="${kbUpdated}">${new Date(kbUpdated).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}</time></p>` : ""}<p>The Server Almanac is an independent community project. It is not affiliated with or endorsed by Microsoft. Facts come from Microsoft Learn, Tech Community and Support (see <a href="api.html#sources">sources</a>). Windows Server 2028 is in preview and details can change.</p>
 <p class="fver"><a class="version-badge" href="${REPO}/blob/main/CHANGELOG.md" title="View changelog" aria-label="Version ${VERSION}: view changelog">v${VERSION}</a>
 <a class="repo-link" href="${REPO}"><span aria-hidden="true">${rd("icons/mark-github.svg")}</span>${REPO.replace("https://","")}</a>
 <a href="https://blog.graa.dev">Erik’s blog</a><span><span aria-hidden="true">🔌</span> <a href="api.html">API &amp; data</a></span><a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a><a href="#" onclick="openKeys();return false">⌨️ Shortcuts</a></p></div></footer>`;
@@ -99,7 +102,7 @@ const doc = (f, title, desc, main) => headTop.replace(/<title>[\s\S]*?<\/title>/
 <link rel="alternate" type="application/rss+xml" title="The Server Almanac (RSS)" href="feed.xml">
 <link rel="alternate" type="application/feed+json" title="The Server Almanac (JSON Feed)" href="feed.json">
 <link rel="alternate" type="application/json" title="The Server Almanac API" href="api/v1/index.json">`) +
-  `</head>\n<body>\n${navHtml(f)}\n${main}\n${footer}\n${tail}\n<script src="assets/almanac.js"></script>\n</body>\n</html>\n`;
+  `</head>\n<body>\n${navHtml(f)}\n${main}\n${footer(f)}\n${tail}\n<script src="assets/${f === "kb.html" ? "kb-updates" : "kb-update-search"}.js"></script>\n<script src="assets/almanac.js"></script>\n</body>\n</html>\n`;
 const home = pick(/<header class="hero">[\s\S]*?<\/header>/) +
   "\n" + sec("didyouknow") +
   "\n" + sec("releases") +
@@ -299,6 +302,23 @@ const VNEXT = PV.map(p => ({
   tracked_changes: PVDIFF.filter(d => d.build === p.b),
   sources: p.src.map(su).filter(Boolean), ai_drafted: !!p.ai, url: `${BASE}vnext.html#b${p.b}`,
 }));
+const inventoryFile = "data/kb-update-inventory.json";
+const reviewedBuilds = previewKb.coverage.builds;
+const builds = [...reviewedBuilds];
+for (const {build,date,sources} of VNEXT) {
+  if (builds.some(b => b.build === build)) continue;
+  const source = sources.find(s => /^https:\/\/techcommunity\.microsoft\.com\/[^?#]*announcing-[^?#]*build-/i.test(s));
+  if (source) builds.push({build,date,source}); // Announcement only; not an issue review.
+}
+const updates = buildUpdates({ledger:servicingKb.coverage.ledger,
+  inventory:fs.existsSync(path.join(SRC,inventoryFile)) ? JSON.parse(rd(inventoryFile)) : [],
+  supplements:JSON.parse(rd("data/kb-update-supplements.json")), builds, issues:kb.items, fixes:kb.fixes});
+// A Server advisory can prescribe a package not listed as a Server OS update.
+const updateIds = new Set(updates.map(u => u.id));
+const referencedFixes = Object.entries(kb.fixes).filter(([id,f]) => !updateIds.has(id) && f.provenance && f.url)
+  .map(([id,f]) => ({id,source:f.url,provenance:f.provenance,issues:kb.items.flatMap(i =>
+    i.releases.filter(r => r.fix === id || r.partialFix === id || r.hotpatch === id)
+      .map(r => ({id:i.id,version:r.version,relation:r.partialFix === id ? "partial" : "fixed"})))}));
 
 /* ---------- write ---------- */
 fs.rmSync(OUT, { recursive: true, force: true });
@@ -313,6 +333,10 @@ if (!/github\.io$|^localhost$|^127\./.test(host) && process.env.ALMANAC_CNAME !=
 w(".nojekyll", "");
 w("version.json", JSON.stringify({ version: VERSION, generated: NOW, latest_vnext_build: PV.at(-1).b }) + "\n");
 w("assets/almanac.js", `const PVD=${JSON.stringify(PVD)};\n` + JS);
+w("assets/kb-updates.js", `const KB_UPDATES=${JSON.stringify(updates)};\n`);
+// Other pages need only identifiers and labels for global search. Avoid shipping the evidence graph twice.
+const searchUpdates = updates.map(u => [u.id,u.version,u.date,u.build,u.type,u.channels]);
+w("assets/kb-update-search.js", `const KB_UPDATES=${JSON.stringify(searchUpdates)}.map(([id,version,date,build,type,channels])=>({id,version,date,build,type,channels}));\n`);
 wj("api/v1/vnext.json", wrap({
   release: 2028, aliases: ["vNext", "Windows Server vNext", "Windows Server 2028 (preview)"], state: "preview",
   count: VNEXT.length, latest_build: PV.at(-1).b, builds: [...VNEXT].reverse(),
@@ -323,6 +347,8 @@ for (const s of SNAPS) wj(`api/v1/vnext/snapshots/${s.file}`, wrap({ ...s, file:
 wj("api/v1/almanac.json", wrap({ releases: RELS, features: FEATS, graveyard: GRAVE, lineage: lineage(), trivia: trivia(), support: SUPPORT, timeline: TL }));
 wj("api/v1/support.json", wrap(SUPPORT));
 wj("api/v1/kb.json", wrap(kb));
+wj("api/kb.json", wrap(kb));
+wj("api/v1/updates.json", wrap({count:updates.length, items:updates, referencedFixes}));
 wj("api/v1/timeline.json", wrap({ count: TL.length, kinds: Object.keys(TLK), items: TL,
   conventions: "Oldest first. date is null and date_tba true when Microsoft has announced something without a date. upcoming is relative to the build date." }));
 wj("api/v1/releases.json", wrap({ count: RELS.length, items: RELS }));
@@ -344,7 +370,7 @@ wj("api/v1/index.json", wrap({
     features: API + "features.json", feature: API + "features/{id}.json",
     graveyard: API + "graveyard.json", graveyard_events: API + "graveyard/events.json",
     lineage: API + "lineage.json", trivia: API + "trivia.json",
-    support: API + "support.json", kb: API + "kb.json", timeline: API + "timeline.json",
+    support: API + "support.json", kb: API + "kb.json", updates: API + "updates.json", timeline: API + "timeline.json",
     vnext: API + "vnext.json", vnext_release: API + "releases/vnext.json", vnext_snapshot: API + "vnext/snapshots/{file}",
   },
   versions: RELS.map(r => r.version), feature_ids: FEATS.map(f => f.id),
@@ -355,6 +381,12 @@ function trivia() { return { quiz: QUIZ2.map(([q, o, a, ex]) => ({ question: tex
 
 /* ---------- feeds ---------- */
 const items = [
+  ...kb.items.filter(i => i.firstSeenOn || i.earliestKbOn).map(i => ({
+    id:`almanac:issue:${i.id}`, url:`${BASE}kb.html#${i.id}`, date:i.firstSeenOn || i.earliestKbOn,
+    title:`Known issues: ${i.title}`, tags:["known-issue",i.status,...new Set(i.releases.map(r => String(r.version)))],
+    html:`<p>${esc(i.symptoms)}</p><p>${esc(i.action)}</p><p><a href="${attr(i.source)}">Microsoft guidance</a></p>`,
+    summary:i.symptoms,
+  })),
   ...RELS.filter(r => VERS.includes(r.version)).map(r => ({
     id: `almanac:release:${r.version}`, url: `${BASE}features.html#${r.version}`, date: relDate(r.version),
     title: `${vlabel(r.version)}: ${r.tagline}`, tags: ["release", String(r.version)],

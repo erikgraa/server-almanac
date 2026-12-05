@@ -263,12 +263,17 @@ document.addEventListener("keydown",e=>{
 let tx=0;$("#show").addEventListener("touchstart",e=>tx=e.touches[0].clientX);$("#show").addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)go(d<0?1:-1)});
 /* support page */
 const kbIndex=KB.items.flatMap(issue=>issue.releases.map(release=>({issue,release,entry:kbSearchEntry(issue,release,KB.fixes)})));
+const updateIndex=KB_UPDATES.map(update=>({update,entry:updateSearchEntry(update)}));
+const updateById=new Map(KB_UPDATES.map(u=>[u.id,u]));
 (function(){
   const query=document.getElementById("kb-query");if(!query)return;
   const dialog=$("#kb-detail");
   const params=new URLSearchParams(location.search);
   const versions=[...new Set(kbIndex.map(r=>String(r.release.version)))].sort().reverse();
-  const groups={release:["Release",["All",...versions],"kb-releases"],status:["Status",["All","Unfixed","Fixed","Not affected","Historical listing","Preview listing","Guide"],"kb-status"],kind:["Cause",["All","Update regression","Other cause"],"kb-kind"],source:["Source",["All","Release Health","Support KB","Insider notes","Learn guide"],"kb-source"]};
+  const dateOf=i=>i.firstSeenOn||i.earliestKbOn||"";
+  const years=[...new Set([...KB.items.map(dateOf),...KB_UPDATES.map(u=>u.date)].filter(Boolean).map(d=>d.slice(0,4)))].sort().reverse();
+  const groups={release:["Release",["All",...versions],"kb-releases"],status:["Status",["All","Unfixed","Fixed","Not affected","Historical listing","Preview listing","Guide"],"kb-status"],kind:["Cause",["All","Update regression","Other cause"],"kb-kind"],source:["Source",["All","Release Health","Support KB","Insider notes","Learn guide"],"kb-source"],type:["Type",["All",...new Set(KB_UPDATES.map(u=>u.type))],"kb-type"],year:["Year",["All",...years],"kb-year"]};
+  let view=updateById.has(location.hash.slice(1))||params.get("view")==="updates"?"updates":"issues";
   const selected=Object.fromEntries(Object.entries(groups).map(([key,[,options]])=>[key,options.includes(params.get(key))?params.get(key):"All"]));
   const status=i=>({"Confirmed":"Unfixed","Resolved":"Fixed","Troubleshooting guide":"Guide"}[i.status]||i.status);
   const kind=(i,r)=>i.cause?"Other cause":i.regression||r.origin?"Update regression":null;
@@ -278,32 +283,71 @@ const kbIndex=KB.items.flatMap(issue=>issue.releases.map(release=>({issue,releas
   const badge=(label,tone="")=>`<span class="kb-badge ${tone}">${icon(label)}${esc(label)}</span>`;
   query.value=params.get("q")||"";
   const sourceLink=(url,label)=>`<a href="${esc(url)}" target="_blank" rel="noopener" title="Opens in a new tab">${label}</a>`;
-  const link=(k,label=esc(k))=>sourceLink(`https://support.microsoft.com/help/${k.slice(2)}`,label);
+  const updateHref=id=>`kb.html?view=updates#${encodeURIComponent(id)}`;
+  const link=(k,label=esc(k))=>updateById.has(k)?`<a href="${updateHref(k)}">${label}</a>`:sourceLink(`https://support.microsoft.com/help/${k.slice(2)}`,label);
   const field=(label,value)=>`<dt>${label}</dt><dd>${value}</dd>`;
   const fixLine=k=>{
     const {build,date,type}=KB.fixes[k],timing={OOB:"Out-of-band",B:"Monthly security"}[type];
-    return `${link(k)} · <code>${esc(build)}</code> <small>${fmtD(date)}${timing?" · "+timing:""}</small>`;
+    const details=[date&&fmtD(date),timing].filter(Boolean).join(" · ");
+    return `${link(k)}${build?` · <code>${esc(build)}</code>`:""}${details?` <small>${details}</small>`:""}`;
   };
   const batchSize=10,more=document.getElementById("kb-more");
   let limit=batchSize;
+  function page(items,noun){
+    const target=items.findIndex(i=>"#"+i.id===location.hash);
+    if(target>=limit)limit=batchSize*Math.ceil((target+1)/batchSize);
+    const visible=items.slice(0,limit),remaining=items.length-visible.length;
+    more.hidden=!remaining;
+    more.textContent=`Show ${Math.min(remaining,batchSize)} more`;
+    $("#kb-count").textContent=`${remaining?"Showing "+visible.length+" of ":""}${items.length} ${noun}${items.length===1?"":noun==="match"?"es":"s"}`;
+    return visible;
+  }
+  const issuesById=new Map(KB.items.map(i=>[i.id,i]));
+  function updateRow(u){
+    const preview=u.id.startsWith("preview-"),title=preview?`Insider build ${u.build}`:u.id;
+    const labels={reported:"Reported in this update",introduced:"Introduced by this update",fixed:"Fixed by this update",partial:"Partially fixed",guidance:"Guidance","not affected":"Server not affected","upgrade offer":"Upgrade offer"};
+    const related=new Map();
+    for(const {id,relation} of u.issues){
+      if(!related.has(id))related.set(id,[]);
+      related.get(id).push(labels[relation]||relation);
+    }
+    const relations=[...related].map(([id,roles])=>`<li><strong>${esc(roles.join(" / "))}</strong> · <a href="kb.html?release=${u.version}#${encodeURIComponent(id)}">${esc(issuesById.get(id).title)}</a></li>`).join("");
+    const metadata=[u.date&&fmtD(u.date),u.build&&!preview&&`Build ${u.build}`].filter(Boolean).join(" · ");
+    return `<button type="button" class="kb-hit" id="${u.id}" aria-haspopup="dialog"><span class="vtag vc-${u.version}">${u.version}</span><span class="kb-item"><b>${esc(title)}</b><small>${esc(metadata)}</small></span>${badge(updateTypeLabel(u.type))}<span aria-hidden="true">›</span></button><template>
+      <p><strong>Server ${u.version}</strong> · ${esc([...new Set([updateTypeLabel(u.type),...u.channels])].join(" · "))}</p>
+      <dl>${u.date?field("Released",`<time datetime="${u.date}">${fmtD(u.date)}</time>`):""}${u.build?field("OS build",esc(String(u.build))):""}</dl>
+      <div class="kb-labels">${sourceLink(u.source,preview?"Insider announcement ↗":"Microsoft Support ↗")}${u.catalogUrl?sourceLink(u.catalogUrl,"Microsoft Update Catalog ↗"):""}</div>
+      <h3>Related known issues</h3>${relations?`<ul>${relations}</ul>`:"<p>No linked issues in this collection. This does not mean the update had no known issues.</p>"}</template>`;
+  }
   function render(){
     const words=searchWords(query.value);
     const accepts=(key,v)=>selected[key]==="All"||selected[key]===v;
-    const candidates=kbIndex.filter(r=>accepts("release",String(r.release.version))&&accepts("status",status(r.issue))&&accepts("kind",kind(r.issue,r.release))&&(accepts("source",primarySource(r.issue))||(selected.source==="Support KB"&&r.release.reportedIn)));
+    const updates=view==="updates";
+    $("#kb-query-label").textContent=updates?"Find an update or Insider build":"What are you seeing?";
+    query.placeholder=updates?"e.g. KB5044284, 20348.5870 or October 2026":"e.g. RDP, 0x80004005 or KB5126655";
+    $("#kb-year-label").textContent=`${updates?"Update year":"Issue year"}: ${selected.year}`;
+    for(const b of $("#kb-views").querySelectorAll("button")){
+      const on=b.dataset.view===view;b.classList.toggle("on",on);b.setAttribute("aria-pressed",String(on));
+    }
+    for(const [key,[label,options,id]] of Object.entries(groups)){
+      const group=$("#"+id);group.hidden=updates?["status","kind","source"].includes(key):key==="type";
+      if(!group.hidden)group.innerHTML=`<strong>${icon(label)}${label}</strong>`+options.map(v=>`<button data-filter="${key}" data-v="${esc(v)}" class="chip ${key==="release"&&v!=="All"?"kb-os vc-"+v:""} ${v===selected[key]?"on":""}" aria-pressed="${v===selected[key]}">${icon(v)}${esc(key==="type"?updateTypeLabel(v):v)}</button>`).join("");
+    }
+    const exact=query.value.trim().toLowerCase(),shortcut=$("#kb-update-shortcut");
+    const found=!updates&&exact&&KB_UPDATES.find(u=>(u.id.toLowerCase()===exact||String(u.build)===exact)&&accepts("release",String(u.version)));
+    shortcut.hidden=!found;
+    if(found)shortcut.innerHTML=`Update catalog: <a href="${updateHref(found.id)}">${esc(found.id)} · Server ${found.version}</a>`;
+    if(updates){
+      const pool=updateIndex.filter(({update:u})=>accepts("release",String(u.version))&&accepts("year",u.date?.slice(0,4))&&accepts("type",u.type));
+      const ranked=pool.map(r=>({...r,score:words.length?searchScore(r.entry,words):1})).filter(r=>r.score).sort((a,b)=>b.score-a.score||(b.update.date||"").localeCompare(a.update.date||"")||a.update.id.localeCompare(b.update.id));
+      $("#kb-results").innerHTML=page(ranked.map(r=>r.update),"update").map(updateRow).join("")||"<p>No updates match these filters.</p>";
+      return;
+    }
+    const candidates=kbIndex.filter(r=>accepts("release",String(r.release.version))&&accepts("year",dateOf(r.issue).slice(0,4))&&accepts("status",status(r.issue))&&accepts("kind",kind(r.issue,r.release))&&(accepts("source",primarySource(r.issue))||(selected.source==="Support KB"&&r.release.reportedIn)));
     const matches=words.length?candidates.map(r=>({...r,...kbMatch(r.entry,words)})).filter(r=>r.score).sort((a,b)=>b.score-a.score):candidates;
     const issues=[...new Set(matches.map(r=>r.issue))];
-    const dateOf=i=>i.firstSeenOn||i.earliestKbOn||"";
     if(!words.length)issues.sort((a,b)=>dateOf(b).localeCompare(dateOf(a))||a.title.localeCompare(b.title));
-    const target=issues.findIndex(i=>"#"+i.id===location.hash);
-    if(target>=limit)limit=batchSize*Math.ceil((target+1)/batchSize);
-    const visible=issues.slice(0,limit),remaining=issues.length-visible.length;
-    more.hidden=!remaining;
-    more.textContent=`Show ${Math.min(remaining,batchSize)} more`;
-    for(const [key,[label,options,id]] of Object.entries(groups)){
-      $("#"+id).innerHTML=`<strong>${icon(label)}${label}</strong>`+options.map(v=>`<button data-filter="${key}" data-v="${v}" class="chip ${key==="release"&&v!=="All"?"kb-os vc-"+v:""} ${v===selected[key]?"on":""}" aria-pressed="${v===selected[key]}">${icon(v)}${v}</button>`).join("");
-    }
-    $("#kb-count").textContent=`${remaining?"Showing "+visible.length+" of ":""}${issues.length} ${issues.length===1?"match":"matches"} · Reviewed ${fmtD(KB.reviewed)}`;
-    $("#kb-results").innerHTML=visible.map(i=>{
+    $("#kb-results").innerHTML=page(issues,"match").map(i=>{
       const rows=matches.filter(r=>r.issue===i).map(r=>r.release);
       const state=status(i),tone=state==="Fixed"?"fixed":state==="Unfixed"?"unfixed":"info";
       const cause=kind(i,rows[0])==="Update regression"?"Update regression":i.cause;
@@ -314,13 +358,16 @@ const kbIndex=KB.items.flatMap(issue=>issue.releases.map(release=>({issue,releas
         const start=r.build||i.firstSeen;
         const fields=[
           start||r.origin?field("First seen",[r.origin&&link(r.origin),start&&esc(start)].filter(Boolean).join(" · ")):!["Guide","Not affected"].includes(state)?field("First seen","Build not listed"):"",
-          r.fix?field(r.hotpatch?"Standard fix":"Fixed in",fixLine(r.fix)):i.resolution?field("Resolution",esc(i.resolution)):state==="Unfixed"?field("Fix","No fixing build listed"):"",
+          r.partialFix?field("Partial fix",`${fixLine(r.partialFix)}${r.partialScope?" · "+esc(r.partialScope):""}`):"",
+          r.fix?field(r.hotpatch?"Standard fix":"Fixed in",fixLine(r.fix)):(r.resolution||i.resolution)?field("Resolution",esc(r.resolution||i.resolution)):state==="Unfixed"?field("Fix","No fixing build listed"):"",
           r.hotpatch?field("Hotpatch fix",fixLine(r.hotpatch)):"",
-          r.guidance?field("Guidance",link(r.guidance)):""
+          r.guidance?field("Guidance",link(r.guidance)):"",
+          r.source?field("Source",sourceLink(r.source,`Server ${r.version} Release Health`)):""
         ].join("");
         return `<div class="kb-release vc-${r.version}"><b class="vtag">Server ${r.version}${r.version===2028?" Preview":""}</b>${r.role?` · ${esc(r.role)}`:""}${fields?`<dl>${fields}</dl>`:""}</div>`;
       }).join("");
       const primary=primarySource(i),reported=[...new Set(rows.map(r=>r.reportedIn).filter(Boolean))];
+      const listings=[...reported,...(i.listedIn||[]).map(b=>`preview-${b}`)].filter(id=>updateById.has(id));
       const articleKb=primary==="Support KB"&&i.source.match(/(?:kb|\/help\/)(\d{6,8})\b/i)?.[1];
       const revision=articleKb&&KB.articleRevisions["KB"+articleKb];
       const enrichment=i.searchAliases?.length?`<small class="kb-enriched" title="Reviewed symptom phrases added for search">✦ Search enriched</small>`:"";
@@ -330,16 +377,20 @@ const kbIndex=KB.items.flatMap(issue=>issue.releases.map(release=>({issue,releas
         <div class="kb-labels">${dates}${i.updatedOn?` · Issue updated: <time datetime="${i.updatedOn}">${fmtD(i.updatedOn)}</time>`:""}</div>
         ${primary==="Support KB"?`<small>${revision?`KB${articleKb} published ${fmtD(revision.published)} · Article updated ${fmtD(revision.updated)}`:"KB revision date not documented"}</small>`:""}
         <p class="kb-symptom"><b>Symptom</b> ${esc(i.symptoms)}</p><p class="kb-action"><b>Next step</b> ${esc(i.action)}</p>
-        ${trail}<div class="kb-labels"><b>Sources</b>${sourceLink(i.source,badge(primary,primary==="Support KB"?"support-source":""))}${primary!=="Support KB"?reported.map(k=>link(k,badge("Support KB · "+k,"support-source"))).join(""):""}${enrichment}</div>${reason?`<small>${esc(reason)}</small>`:""}</template>`;
+        ${trail}${listings.length?`<div class="kb-labels"><b>Listed in</b>${listings.map(k=>link(k,esc(k.replace(/^preview-/,"Build ")))).join(" ")}</div>`:""}<div class="kb-labels"><b>Sources</b>${sourceLink(i.source,badge(primary,primary==="Support KB"?"support-source":""))}${primary!=="Support KB"?reported.map(k=>sourceLink(`https://support.microsoft.com/help/${k.slice(2)}`,badge("Support KB · "+k,"support-source"))).join(""):""}${enrichment}</div>${reason?`<small>${esc(reason)}</small>`:""}</template>`;
     }).join("")||"<p>No match in this collection. Try a shorter symptom or another release. This does not rule out a known issue.</p>";
   }
   function change(){
     limit=batchSize;
     const url=new URL(location.href);url.hash="";
-    for(const [k,v] of [["q",query.value.trim()],...Object.entries(selected)]){if(v&&(k==="q"||v!=="All"))url.searchParams.set(k,v);else url.searchParams.delete(k)}
+    for(const [k,v] of [["view",view==="updates"?view:""],["q",query.value.trim()],...Object.entries(selected)]){if(v&&(k==="q"||v!=="All"))url.searchParams.set(k,v);else url.searchParams.delete(k)}
     history.replaceState(null,"",url);render();
   }
   query.addEventListener("input",change);
+  $("#kb-views").addEventListener("click",e=>{
+    const b=e.target.closest("[data-view]");if(!b||b.dataset.view===view)return;
+    view=b.dataset.view;for(const key of ["type","status","kind","source"])selected[key]="All";change();
+  });
   more.addEventListener("click",()=>{
     const firstNew=limit;limit+=batchSize;render();
     document.querySelectorAll("#kb-results .kb-hit")[firstNew]?.focus();
@@ -364,6 +415,9 @@ const kbIndex=KB.items.flatMap(issue=>issue.releases.map(release=>({issue,releas
     if(document.getElementById(location.hash.slice(1))?.matches(".kb-hit"))history.replaceState(null,"",location.pathname+location.search);
   });
   function syncItem(){
+    const id=location.hash.slice(1);
+    if(updateById.has(id)&&view!=="updates"){view="updates";render()}
+    else if(issuesById.has(id)&&view!=="issues"){view="issues";render()}
     if(location.hash&&!document.getElementById(location.hash.slice(1)))render();
     const button=document.getElementById(location.hash.slice(1));
     if(button?.matches(".kb-hit"))showItem(button);else if(dialog.open)dialog.close();
@@ -375,7 +429,7 @@ const kbIndex=KB.items.flatMap(issue=>issue.releases.map(release=>({issue,releas
 (function(){
   if(!document.getElementById("supcards"))return;
   const t=TODAY(),releases=[...LC].sort((a,b)=>b.v-a.v),r28=R(2028),toggle=$("#all-support");
-  const current=l=>l.v>2016&&["mainstream","extended","esu","esu-azure"].includes(supState(l,t).k);
+  const current=l=>["mainstream","extended","esu","esu-azure"].includes(supState(l,t).k);
   function renderReleases(showAll=false){
   toggle.setAttribute("aria-expanded",String(showAll));
   toggle.textContent=showAll?"Show fewer releases":"Show all releases";
@@ -472,6 +526,7 @@ const API=BASE+"api/v1/";
 $("#feeds").innerHTML=[["📰","RSS 2.0","feed.xml","Releases, features, sunsets and burials"],["🧾","JSON Feed 1.1","feed.json","The same items, as JSON"],["🗂️","Full dataset","api/v1/almanac.json","Everything in one file"],["🧭","API index","api/v1/index.json","Discover every endpoint"]]
  .map(([i,t,p,d])=>`<a href="${p}" target="_blank"><span class="fi">${i}</span><span><b>${t}</b><small>${d}</small></span></a>`).join("");
 const EPS=[["index.json","List of endpoints, schema version and generation time"],["almanac.json","Everything: releases, features, graveyard, lineage and trivia"],["releases.json","All releases with GA date, build and support dates"],["releases/{version}.json",`One release with its features and graveyard events (${VERS.join(", ")}, 2016)`],["features.json",`All ${ALL.length} features, each with <code>version</code>, <code>category</code> and <code>status</code>`],["features/{id}.json",`One feature, e.g. <a href="api/v1/features/${ALL[0].id}.json" target="_blank">${ALL[0].id}</a>`],["graveyard.json",`${GY.length} deprecated and removed roles and features, each with its timeline`],["graveyard/events.json","Flat list: one row per (feature, version, event)"],["lineage.json","Capability evolution across releases"],["support.json",`Support status, lifecycle dates and latest cumulative update for ${LC.length} releases, plus every lifecycle change seen`],["timeline.json",`${TLE.length} dated events: releases, support milestones, preview builds, features and Graveyard`],["trivia.json","Quiz questions and fun facts"],["vnext.json",`2028 vNext preview builds (${PV.length}), with highlights, features first seen and tracked data changes`],["releases/vnext.json","Alias of releases/2028.json"],["vnext/snapshots/{file}","One raw 2028 data snapshot, e.g. "+(PVD.snapshots[0]?`<a href="api/v1/vnext/snapshots/${PVD.snapshots[0].file}" target="_blank">${PVD.snapshots[0].file}</a>`:"")]];
+EPS.push(["kb.json","Known issues, affected releases and documented fixes"],["updates.json","Server KBs and Insider builds, with sources and links to related known issues"]);
 $("#apil").innerHTML=EPS.map(([p,d])=>`<tr><td>${p.includes("{")?"/api/v1/"+p:`<a href="api/v1/${p}" target="_blank">/api/v1/${p}</a>`}</td><td>${d}</td></tr>`).join("");
 $("#apiex").innerHTML=[
  ["PowerShell · what's removed in 2028?",`$gy = Invoke-RestMethod ${API}graveyard.json\n$gy.items | Where-Object { $_.timeline.'2028' -contains 'removed' } |\n  Select-Object name, category, replacement`],
@@ -484,6 +539,7 @@ $("#apiex").innerHTML=[
 const SIDX=[
   {k:"Page",i:"🔎",t:"Known Issues & Fixes",s:"Troubleshooting search",x:"KB errors symptoms release health",u:"kb.html"},
   ...kbIndex.map(r=>r.entry),
+  ...updateIndex.map(r=>r.entry),
   {k:"Page",i:"🌐",t:"Active Directory",s:"Schema versions and functional levels",x:"AD DS objectVersion domain forest PAM 32 KB pages",u:"active-directory.html"},
   ...[["index.html","🏠","Home"],["features.html","✨","Features"],["vnext.html","🧪","vNext build log"],["timeline.html","🗓️","Timeline"],["support.html","🛟","Support & lifecycle"],["graveyard.html","🪦","Sunset & Graveyard"],["lineage.html","🧬","Lineage"],["trivia.html","🧠","Trivia"],["api.html","📡","API & data"]].map(([u,i,t])=>({k:"Page",i,t,s:"",u})),
   ...REL.filter(r=>!r.hidden).map(r=>({k:"Release",i:"📦",t:`Windows Server ${r.v}${r.v===2028?" vNext (preview)":""}`,s:strip(r.tag),x:strip(r.blurb+" "+(r.head||[]).join(" ")),u:`features.html#${r.v}`})),

@@ -2,6 +2,20 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {kbSection,watchKb} from "./lib/kb-watch.mjs";
 
+test("Server 2022 tracks its own incident revisions and build 20348 KBs",async()=>{
+  const service="<tr><td>LTSC</td><td>2026-11 B</td><td>2026-11-10</td><td>20348.5870</td><td>KB5131090</td></tr>";
+  let fix="KB5129237";
+  const get=async url=>url.includes("release-info")?service:url.includes("support.microsoft")?"<h2>Known issues in this update</h2>None<h2>Installation</h2>":
+    `<tr><td><a href="#4984msgdesc">USB audio</a></td><td>${url.includes("resolved-issues-windows-server-2022")?fix:"KB5131080"}</td></tr>`;
+  const {records}=await watchKb({},get);
+  assert.equal(records.KB5131090.build,"20348.5870");
+  assert.match(records["2022/status/4984msgdesc"].url,/status-windows-server-2022#4984msgdesc$/);
+  fix="KB5126655";
+  const {changes}=await watchKb(records,get);
+  assert.deepEqual(changes.map(c=>c.key),["2022/resolved-issues/4984msgdesc"]);
+  assert.deepEqual(changes[0].history[0].references,["KB5129237"]);
+});
+
 test("article revisions use the newest change-log date, not a fixing update or scan date",()=>{
   const html="<h2>Known issues in this update</h2>Resolved November 13, 2026<h2>Installation</h2>";
   assert.equal(kbSection(html).articleUpdatedOn,undefined);

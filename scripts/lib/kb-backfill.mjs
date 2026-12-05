@@ -12,11 +12,12 @@ export function releaseRows(html) {
     const cells = [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(m => m[1]);
     if (![5,6].includes(cells.length)) continue;
     const [date,build,kb] = cells.slice(-3).map(clean);
-    if (!/^(17763|26100)\.\d+$/.test(build) || !/^\d{4}-\d\d-\d\d$/.test(date)) continue;
+    const version=({'17763':2019,'20348':2022,'26100':2025})[build.split('.')[0]];
+    if (!version || !/^\d+\.\d+$/.test(build) || !/^\d{4}-\d\d-\d\d$/.test(date)) continue;
     const url = cells.at(-1).match(/href="(https:\/\/support\.microsoft\.com\/[^"]+)"/i)?.[1];
-    rows.push({version:build.startsWith('17763')?2019:2025,date,build,kb,type:clean(cells[1]).split(' ').at(-1),channel:cells.length===6?clean(cells[2]):clean(cells[0]),url});
+    rows.push({version,date,build,kb,type:clean(cells[1]).split(' ').at(-1),channel:cells.length===6?clean(cells[2]):clean(cells[0]),url});
   }
-  if (![2019,2025].every(v => rows.some(r => r.version===v))) throw Error('Missing target release table');
+  if (![2019,2022,2025].every(v => rows.some(r => r.version===v))) throw Error('Missing target release table');
   return rows.sort((a,b)=>a.date.localeCompare(b.date)||a.build.localeCompare(b.build));
 }
 
@@ -190,6 +191,24 @@ export async function collect(previous=[],onArticle=()=>{}) {
 // Match reviewed symptom signatures, never arbitrary KB references or Improvements bullets.
 // The wording on the right is editorial; the source text stays out of the shipped data.
 const rules = [
+  [/UWP\) apps might not open.*device reset/i,'uwp-reset','UWP apps fail to open after a device reset'],
+  [/untrusted domain using Remote Desktop.*smart card/i,'rdp-smartcard-domain','RDP smart-card sign-in fails across untrusted domains'],
+  [/Japanese IME.*out of order/i,'ime-mbcs-order','Japanese IME text appears out of order in multibyte applications'],
+  [/apps might render content incorrectly.*WebView2/i,'webview2-window','WebView2 content renders outside the application window'],
+  [/IE mode tabs.*modal dialog/i,'ie-mode-modal','An Edge IE mode tab hangs when a site opens a modal dialog'],
+  [/updates.*not be offered.*WSUS.*Windows 11, version 22H2/i,'wsus-uup-types','WSUS downloads updates but does not offer them to Windows 11 22H2 clients'],
+  [/VMware ESXi.*Secure Boot enabled/i,'esxi-secure-boot','Server 2022 guests with Secure Boot fail to start on affected VMware ESXi hosts'],
+  [/VMware ESXi.*PNP DETECTED FATAL ERROR/i,'esxi-pnp-stop','A Server 2022 guest stops with PNP DETECTED FATAL ERROR on VMware ESXi'],
+  [/chromium-based internet browsers.*white screen/i,'chromium-white-screen','Chromium browsers open a blank white window and stop responding'],
+  [/unable to change your user account profile picture/i,'account-picture-change','Changing the account profile picture can report an error'],
+  [/Azure Synapse SQL Serverless Pool.*Recovery pending/i,'synapse-recovery','Azure Synapse serverless SQL databases enter Recovery pending'],
+  [/Network Detection and Response \(NDR\) service/i,'defender-ndr','Microsoft 365 Defender stops reporting network detection data'],
+  [/BCryptSignHash API.*STATUS_INVALID_PARAMETER/i,'bcrypt-null-padding','BCryptSignHash rejects RSA signing calls with null padding parameters'],
+  [/container networking on Kubernetes/i,'kubernetes-pod-network','Windows containers on Kubernetes lose external or pod-to-pod connectivity'],
+  [/SgrmBroker\.exe.*Event 7023/i,'sgrm-event-7023','System Guard Runtime Monitor Broker logs Event 7023'],
+  [/restart unexpectedly.*January 11, 2022 update on domain controllers/i,'dc-restart-jan22',null,'KB5010796'],
+  [/authentication failures.*May 10, 2022 update on domain controllers/i,'machine-cert-may22',null,'KB5015013'],
+  [/Domain Controller \(DC\) role.*Kerberos authentication issues/i,'kerberos-nov22',null,'KB5021656'],
   [/Win32 program defaults/i,'win32-defaults','Windows ignores a new default app for some file types'],
   [/Seek Bar/i,'media-player-seek','Seeking within a media file stops working in Windows Media Player'],
   [/nvidia.*Edge.*(?:playing video|video playback)/i,'edge-nvidia-video','Video playback freezes Edge with affected NVIDIA drivers'],
@@ -248,7 +267,7 @@ const rules = [
   [/RemoteApp sessions might fail to start on Azure Virtual Desktop/i,'avd-remoteapp-launch','Published RemoteApps do not launch in Azure Virtual Desktop'],
   [/Cluster Network Driver is not found/i,'cluster-pnp-start','Cluster Service fails to find its network driver after restart'],
   [/Customer Support Volume License Key/i,'kms-csvlk','New CSVLK on a KMS host fails to activate LTSC clients'],
-  [/Remote Desktop to reach the server.*stop responding/i,'rdp-black-2021','A Server 2019 host slows down or stops accepting Remote Desktop sessions'],
+  [/Remote Desktop to reach the server.*stop responding/i,'rdp-black-2021','A Windows Server host slows down or stops accepting Remote Desktop sessions'],
   [/recent emails might not appear in search results/i,'outlook-local-search','Recent Outlook messages disappear from local search results'],
   [/Defender for Endpoint.*Server Core/i,'defender-core-start','Defender for Endpoint fails to run on Server Core'],
   [/CVE-2019-1318.*Extended Master Secret/i,'tls-ems','Legacy TLS endpoints fail to connect after session-resumption hardening'],
@@ -362,8 +381,8 @@ export function classify({sym,res,kind},row,index) {
     && fixText.match(new RegExp(`Windows Server ${row.version}:\\s*(KB\\d{6,8})\\b`,'i'))?.[1];
   const audioStages=id==='usb-audio-code-10' && fixText.match(/8-channel or 3D audio modes are addressed in the out-of-band.*?\b(KB\d{7})\b.{0,12}The remaining symptoms are addressed in\s*\(?\s*(KB\d{7})/i);
   const origin=symptom.match(/\bafter (?:you |they )?install(?:ing)?\s+(?:(?:the |a )?[^.();]{0,80}\bupdate\s*\(\s*)?(KB\d{6,8})\b/i)?.[1]?.toUpperCase();
-  const stagedFix=id==='sbat-linux' && /KB5043050.*do not contain the settings.*KB5058392/i.test(fixText) && 'KB5043050';
-  const fix=kind==='explicit OOB fix'?row.kb:(fixed?.[1]||platformFix||audioStages?.[2]||stagedFix||'').toUpperCase();
+  const stagedFix=id==='sbat-linux' && fixText.match(/\b(KB5043050|KB5042881)\b.{0,80}do not contain the settings/i)?.[1];
+  const fix=kind==='explicit OOB fix'?row.kb:(fixed?.[1]||platformFix||audioStages?.[2]||stagedFix||fixText.match(/Microsoft has addressed this issue in (KB\d{7})\b/i)?.[1]||'').toUpperCase();
   const partialFix=audioStages?.[1]?.toUpperCase();
   let externalFix;
   if(fix && !index.some(r=>r.kb===fix) && /\/(?:windows-server\/|hotpatch\/windows-server-2025\/)/i.test(row.source||'')){
@@ -375,7 +394,7 @@ export function classify({sym,res,kind},row,index) {
   }
   const guidance=({'domain-account-reuse':'KB5020276','cluster-pnp-start':'KB5003571','tls-ems':'KB4528489','eudc-startup':'KB4496149','container-images-feb20':'KB4542617'})[id];
   const terms=[...new Set(symptom.match(/\b(?:0x[\da-fA-F]{5,16}|(?:STATUS|ERROR|PSFX|RPC|SEC)_[A-Z_]{3,70}|[a-zA-Z][\w-]{1,40}\.(?:dll|exe|sys)|Event ID \d{1,6})\b/g)||[])].slice(0,8);
-  const rollback=/\bthis issue (?:is|was|has been) resolved (?:with|using|by) (?:a )?Known Issue Rollback/i.test(fixText);
+  const rollback=/\bthis issue (?:is|was|has been) (?:resolved|addressed) (?:with|using|by) (?:a )?Known Issue Rollback/i.test(fixText);
   return {id,...(kind?{kind}:{}),...(origin && kbInVersion(origin)?{origin}:{}),...(fix && (kbInVersion(fix)||externalFix)?{fix}:{}),...(partialFix&&kbInVersion(partialFix)?{partialFix,partialScope:'8-channel or 3D audio modes only'}:{}),...(externalFix?{externalFix}:{}),...(guidance && fixText.includes(guidance)?{guidance}:{}),...(rollback?{resolution:'Known Issue Rollback'}:{}),...(terms.length?{terms}:{})};
 }
 
@@ -385,7 +404,7 @@ const notes={
   'language-pack-psfx':{action:'The fixing update prevents new failures. Already affected installations need the repair steps in the article.'},
   'double-install':{action:'Allow the intermediate installations and restarts to finish. Microsoft does not require corrective action.'},
   'csv-rename':{action:'Run the file operation with administrator rights or from a node that does not own the CSV. The historical workaround is not proof of a current defect.'},
-  'sbat-linux':{action:'KB5043050 stopped applying the problematic setting. Microsoft notes additional improvements in KB5058392; distinguish those updates from the August package.'},
+  'sbat-linux':{action:'The September update for each release stopped applying the problematic August setting. For later hardening and recovery guidance, consult the servicing article for the affected system.'},
   'driver-catalog-signature':{cause:'Intentional security change',action:'Ask the driver publisher for a corrected catalog. The article describes stricter validation, not a Windows patch to bypass it.'},
   'domain-account-reuse':{cause:'Intentional security change',action:'Review the restrictions on reusing existing AD computer objects in KB5020276. That KB is guidance, not a fixing update.'},
   'tls-ems':{cause:'Intentional security change',action:'Review endpoint compatibility with Extended Master Secret and Microsoft’s KB4528489 guidance. This guidance is not an update restoring legacy TLS behavior.'},
@@ -393,7 +412,8 @@ const notes={
   'efs-raw-2008':{cause:'Intentional security change',action:'The affected backup path involves Server 2008 SP2 as one endpoint. Microsoft describes this as expected after security hardening; consult the backup software vendor rather than treating guidance as a patch.'},
   'edge-x86-launch':{status:'Not affected',action:'This shared KB limits the symptom to 32-bit Windows. Edge Stable 103.0.1264.62 corrected the client issue; it is not a Server 2019 OS fix.'},
   'citrix-recording-agent':{status:'Resolved',resolution:'Citrix Session Recording Agent 2503',action:'Citrix corrected the incompatibility in SRA 2503. This was a vendor application fix, not a Windows cumulative update.'},
-  'dotnet-forest-trust':{status:'Resolved',resolution:'Framework-specific OOB updates',action:'Use the OOB patch matching the app runtime on Server 2019: KB5011257 for .NET Framework 4.8, or KB5011259 for 4.7.2. These are not OS cumulative updates.'},
+  'dotnet-forest-trust':{status:'Resolved',resolution:'Framework-specific OOB updates',action:'For .NET Framework 4.8 use KB5011258 on Server 2022 or KB5011257 on Server 2019. Server 2019 with 4.7.2 uses KB5011259. These are framework patches, not OS cumulative updates.'},
+  'account-picture-change':{action:'Microsoft later assessed the impact on this version as very limited or nonexistent; the article does not identify a fixing update.'},
   'legacy-remote-event-log':{cause:'Intentional security change',status:'Resolved',resolution:'Update both endpoints',action:'Microsoft attributes this to ETW hardening. Both the querying computer and the remote machine need the June 8, 2021 updates or later.'},
   'noto-cjk':{action:'Microsoft shared its findings with Google. The reviewed KB does not identify a fixing Windows update; the historical listing is not a current outage advisory.'},
   'education-edition':{status:'Not affected',action:'This shared 1809 article describes Windows 10 education editions, not a change to Windows Server licensing.'},
@@ -401,6 +421,21 @@ const notes={
 };
 
 const symptoms={
+  'uwp-reset':'After a device reset, including one initiated through MDM, installed Universal Windows Platform apps may no longer launch.',
+  'rdp-smartcard-domain':'A Remote Desktop connection to an untrusted domain rejects smart-card credentials.',
+  'ime-mbcs-order':'In an application using a multibyte character set, Japanese IME input can appear out of sequence or the cursor can jump.',
+  'webview2-window':'Apps that embed WebView2 may draw local or downloaded content outside the window.',
+  'ie-mode-modal':'In Microsoft Edge, a site running in Internet Explorer mode can stop responding when it opens a dialog requiring user input.',
+  'wsus-uup-types':'Windows 11 22H2 updates download to the WSUS server but do not reach clients. Microsoft points to the file types needed for on-premises Unified Update Platform delivery.',
+  'esxi-secure-boot':'With Secure Boot enabled, a Server 2022 guest on an affected ESXi version can fail to boot after the February 2023 update.',
+  'esxi-pnp-stop':'A Server 2022 virtual machine on ESXi can show a blue screen with PNP DETECTED FATAL ERROR during startup after the October 2023 update.',
+  'chromium-white-screen':'After KB5034129 a Chromium-based browser such as Edge can open to a white screen and hang.',
+  'account-picture-change':'Settings may report an error when changing the user profile picture.',
+  'synapse-recovery':'Some Azure Synapse serverless SQL databases remain in Recovery pending. The article highlights environments using customer-managed keys.',
+  'defender-ndr':'Network Detection and Response may stop sending network telemetry to Microsoft 365 Defender.',
+  'bcrypt-null-padding':'An RSA signature request to BCryptSignHash can return STATUS_INVALID_PARAMETER when the caller passes null padding parameters.',
+  'kubernetes-pod-network':'Windows Server containers on Kubernetes may fail to communicate with other pods or reach external networks.',
+  'sgrm-event-7023':'Event Viewer can log System event 7023 for SgrmBroker.exe after the January 2025 update.',
   'win32-defaults':'Choosing a desktop app in Open With or Settings may leave the old file association in place.',
   'media-player-seek':'Playback continues, but dragging the position control has no effect for some files.',
   'edge-nvidia-video':'Video playback is the trigger; Microsoft links the browser hang to a display driver.',
@@ -600,7 +635,7 @@ export function compile(rows,curated,previous=[],reviewed=new Date().toISOString
         ?releases.map(({version,reportedIn})=>({version,reportedIn,role:'Not affected'})):releases;
       continue;
     }
-    const title=rules.find(x=>x[1]===id)?.[2];
+    const title=rules.find(x=>x[1]===id && x[2])?.[2];
     if(!title)throw Error(`Missing reviewed title or curated incident: ${id}`);
     const status=notes[id]?.status||(releases.every(r=>r.fix||r.resolution)?'Resolved':'Historical listing');
     const article=(evidence.find(e=>e.fix)||evidence[0]).row;
@@ -627,7 +662,7 @@ export function compile(rows,curated,previous=[],reviewed=new Date().toISOString
     c.reviewedReferrals=branch.filter(r=>r.state==='baseline referral' && branch.some(other=>other.channel==='LTSC' && other.build===r.build && other.kb===r.kb && ['listed','none stated'].includes(other.state) && !other.observations?.some(o=>o.unreviewed))).length;
   }
   return {reviewed,items,fixes,curatedReleases,coverage:{feed,
-    scope:'Published 17763 and 26100 release rows, including baseline and Hotpatch. This reads the available edition of each KB, not every prior revision. A shared client/server article is not independent confirmation of server impact.',
+    scope:'Published 17763, 20348 and 26100 release rows, including baseline and Hotpatch. This reads the available edition of each KB, not every prior revision. A shared client/server article is not independent confirmation of server impact.',
     method:'Known-issue sections plus OOB statements expressly identifying a known issue, not general improvements. Listed records without a verified fix are historical observations, not current unfixed advisories. Missing, failed, or unclassified sections are not evidence that no issues existed. Same-URL release rows share an article read.',
     counts,mappedToCurated,ledger}};
 }

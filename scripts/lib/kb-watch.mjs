@@ -9,10 +9,10 @@ export function servicingUpdates(html) {
   const updates = [];
   for (const [,row] of html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)) {
     const c = [...row.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(m => text(m[1]));
-    if (c.length===5 && /^(?:17763|26100)\.\d+$/.test(c[3]) && /^KB\d+$/.test(c[4]) && c[2]>="2026-11-01")
+    if (c.length===5 && /^(?:17763|20348|26100)\.\d+$/.test(c[3]) && /^KB\d+$/.test(c[4]) && c[2]>="2026-11-01")
       updates.push({kb:c[4],date:c[2],build:c[3],channel:c[1]});
   }
-  if (!updates.length) throw new Error("No Server 2019 or 2025 servicing rows found");
+  if (!updates.length) throw new Error("No Server 2019, 2022 or 2025 servicing rows found");
   return updates;
 }
 
@@ -37,7 +37,7 @@ export async function watchKb(previous,get,today=new Date().toISOString().slice(
     if(previous[key])next.history=[...history,{...old,...(observedOn?{observedOn}:{})}];
     changes.push({key,...next});records[key]=next;
   }
-  for (const [prefix,slug] of [["","windows-server-2025"],["2019/","windows-10-1809-and-windows-server-2019"]]) for (const page of ["status","resolved-issues"]) {
+  for (const [prefix,slug] of [["","windows-server-2025"],["2022/","windows-server-2022"],["2019/","windows-10-1809-and-windows-server-2019"]]) for (const page of ["status","resolved-issues"]) {
     const url=`https://learn.microsoft.com/en-us/windows/release-health/${page}-${slug}`;
     const html=await get(url);
     const rows=[...html.matchAll(/<tr\b[^>]*>([\s\S]*?)<\/tr>/gi)].map(m=>m[1]);

@@ -1,9 +1,16 @@
 {
-  "reviewed": "2026-12-04",
+  "reviewed": "2026-12-05",
   "articleRevisions":{
     "KB5131080":{"published":"2026-11-10","updated":"2026-11-20"}
   },
   "fixes": {
+    "KB5126655":{"build":"20348.5761","date":"2026-10-13","type":"B"},
+    "KB5099540":{"build":"20348.5386","date":"2026-07-14","type":"B"},
+    "KB5091575":{"build":"20348.5024","date":"2026-04-19","type":"OOB"},
+    "KB5091576":{"build":"20348.5029","date":"2026-04-19","type":"OOB"},
+    "KB5075906":{"build":"20348.4773","date":"2026-02-10","type":"B"},
+    "KB5078136":{"build":"20348.4651","date":"2026-01-24","type":"OOB"},
+    "KB5077800":{"build":"20348.4650","date":"2026-01-17","type":"OOB"},
     "KB5099538":{"build":"17763.9020","date":"2026-07-14","type":"B"},
     "KB5091573":{"build":"17763.8647","date":"2026-04-19","type":"OOB"},
     "KB5075904":{"build":"17763.8389","date":"2026-02-10","type":"B"},
@@ -38,7 +45,7 @@
       "source": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-server-2025#3721msgdesc",
       "releases": [
         {"version": 2025, "build": "26100.33650", "origin": "KB5126646", "reportedIn":"KB5131080"},
-        {"version": 2022, "build": "20348.5761", "origin": "KB5126655"},
+        {"version": 2022, "build": "20348.5761", "origin": "KB5126655","source":"https://learn.microsoft.com/en-us/windows/release-health/status-windows-server-2022#3721msgdesc","firstSeenOn":"2026-11-11","updatedOn":"2026-11-23"},
         {"version": 2019, "build": "17763.9376", "origin": "KB5126651"}
       ]
     },
@@ -69,7 +76,7 @@
       "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#5047msgdesc",
       "releases": [
         {"version": 2025, "build": "26100.33650", "origin": "KB5126646", "fix": "KB5131080"},
-        {"version": 2022, "build": "20348.5761", "origin": "KB5126655", "fix": "KB5131090"},
+        {"version": 2022, "build": "20348.5761", "origin": "KB5126655", "fix": "KB5131090","source":"https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#5047msgdesc","firstSeenOn":"2026-11-09","resolvedOn":"2026-11-10"},
         {"version": 2019, "build": "17763.9376", "origin": "KB5126651", "fix": "KB5131085"}
       ]
     },
@@ -81,17 +88,21 @@
       "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#4981msgdesc",
       "releases": [
         {"version": 2025, "build": "26100.33438", "origin": "KB5122871", "fix": "KB5129235"},
-        {"version": 2022, "build": "20348.5622", "origin": "KB5122882", "fix": "KB5129237"},
+        {"version": 2022, "build": "20348.5622", "origin": "KB5122882", "fix": "KB5129237","source":"https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#4981msgdesc","firstSeenOn":"2026-09-11","resolvedOn":"2026-09-14"},
         {"version": 2019, "build": "17763.9245", "origin": "KB5122876", "fix": "KB5129238"}
       ]
     },
     {
       "id": "usb-audio-code-10", "title": "USB audio has no sound or shows Code 10", "status": "Resolved",
-      "firstSeenOn":"2026-11-09",
+      "firstSeenOn":"2026-09-11",
       "symptoms": "USB Audio Class 1.0 devices may fail to start, lose volume control or play stereo but not multichannel audio.",
-      "action": "The September out-of-band update addressed multichannel playback only. Use the November fixing update for the affected release or a later cumulative update for the remaining symptoms.",
+      "action": "The September out-of-band update addressed multichannel playback only. For the remaining symptoms, install the October 13 update on Server 2022 or the November 10 update on Server 2019 and 2025. Later cumulative updates include these fixes.",
       "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#4984msgdesc",
-      "releases": [{"version": 2025, "build": "26100.33438", "origin": "KB5122871", "fix": "KB5131080"},{"version":2019,"build":"17763.9245","origin":"KB5122876","fix":"KB5131085"}]
+      "releases": [
+        {"version":2025,"build":"26100.33438","origin":"KB5122871","fix":"KB5131080","firstSeenOn":"2026-11-09","resolvedOn":"2026-11-10"},
+        {"version":2022,"build":"20348.5622","origin":"KB5122882","partialFix":"KB5129237","partialScope":"8-channel or 3D audio modes only","fix":"KB5126655","source":"https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#4984msgdesc","firstSeenOn":"2026-09-11","resolvedOn":"2026-09-14"},
+        {"version":2019,"build":"17763.9245","origin":"KB5122876","fix":"KB5131085","firstSeenOn":"2026-11-09","resolvedOn":"2026-11-10"}
+      ]
     },
     {
       "id": "defender-off-notification", "title": "Defender reports that antivirus is off while protection is active", "status": "Resolved",
@@ -100,7 +111,9 @@
       "symptoms": "A false notification can appear at startup or later with Defender platform version 4.18.26070.9.",
       "action": "Verify the protection state separately from the notification. Microsoft fixed this in Defender platform update 4.18.26080.4, not a Windows cumulative update.",
       "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#4956msgdesc",
-      "releases": [{"version": 2025},{"version":2019}]
+      "releases": [{"version": 2025},
+        {"version":2022,"source":"https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#4956msgdesc","firstSeenOn":"2026-08-28","resolvedOn":"2026-09-30"},
+        {"version":2019}]
     },
     {
       "id": "emoji-gif-provider", "title": "The emoji panel says the GIF service is unavailable", "status": "Resolved",
@@ -119,7 +132,9 @@
       "symptoms": "Long sync times in July 2026 were linked to accumulated publishing metadata on existing WSUS installations and in the service.",
       "action": "Microsoft mitigated the service issue on July 18 for new or rebuilt hosts. For existing hosts that still time out, follow the metadata cleanup guidance in KB5121986; it is an instruction article, not a patch.",
       "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#3549msgdesc",
-      "releases": [{"version": 2025, "guidance": "KB5121986"},{"version":2019,"guidance":"KB5121986"}]
+      "releases": [{"version": 2025, "guidance": "KB5121986"},
+        {"version":2022,"guidance":"KB5121986","source":"https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#3549msgdesc","firstSeenOn":"2026-07-17","resolvedOn":"2026-07-20"},
+        {"version":2019,"guidance":"KB5121986"}]
     },
     {
       "id": "recycle-bin-internal-name", "title": "Recycle Bin deletion prompt shows the internal filename", "status": "Resolved",
@@ -127,7 +142,9 @@
       "symptoms": "The confirmation dialog for one file shows a name like $Rxxxxx.ext. The original filename is still visible in the bin and survives a restore.",
       "action": "Use the July 2026 cumulative update or later to correct the confirmation dialog.",
       "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#4875msgdesc",
-      "releases": [{"version": 2025, "build": "26100.32995", "origin": "KB5094125", "fix": "KB5099536"},{"version":2019,"build":"17763.8880","origin":"KB5094123","fix":"KB5099538"}]
+      "releases": [{"version": 2025, "build": "26100.32995", "origin": "KB5094125", "fix": "KB5099536"},
+        {"version":2022,"build":"20348.5256","origin":"KB5094128","fix":"KB5099540","source":"https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#4875msgdesc","firstSeenOn":"2026-06-18","resolvedOn":"2026-07-14"},
+        {"version":2019,"build":"17763.8880","origin":"KB5094123","fix":"KB5099538"}]
     },
     {
       "id": "wusa-network-share", "title": "WUSA fails with ERROR_BAD_PATHNAME on a network share", "status": "Resolved",
@@ -141,9 +158,11 @@
       "id": "pam-dc-restart", "title": "Domain controllers restart repeatedly in a multidomain PAM forest", "status": "Resolved",
       "firstSeenOn":"2026-04-16",
       "symptoms": "After the April 2026 update and restart, LSASS can crash during startup on DCs in multidomain forests using Privileged Access Management. Authentication may become unavailable.",
-      "action": "Use the out-of-band fix for the domain controller’s release and servicing channel. The Server 2025 hotpatch package is separate from its standard cumulative update.",
+      "action": "Use the out-of-band fix for the domain controller’s release and servicing channel. Server 2022 and 2025 each have a separate hotpatch package for enrolled devices.",
       "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#4833msgdesc",
-      "releases": [{"version": 2025, "build": "26100.32690", "origin": "KB5082063", "fix": "KB5091157", "hotpatch": "KB5091470"},{"version":2019,"build":"17763.8644","origin":"KB5082123","fix":"KB5091573"}]
+      "releases": [{"version": 2025, "build": "26100.32690", "origin": "KB5082063", "fix": "KB5091157", "hotpatch": "KB5091470"},
+        {"version":2022,"build":"20348.5020","origin":"KB5082142","fix":"KB5091575","hotpatch":"KB5091576","source":"https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#4833msgdesc","firstSeenOn":"2026-04-16","resolvedOn":"2026-04-19"},
+        {"version":2019,"build":"17763.8644","origin":"KB5082123","fix":"KB5091573"}]
     },
     {
       "id": "unexpected-server-upgrade", "title": "A 2019 or 2022 host unexpectedly upgrades to Server 2025", "status": "Resolved",
@@ -152,7 +171,9 @@
       "symptoms": "Third-party patch management could deploy the optional Server 2025 feature update (KB5044284) unexpectedly. A Windows Update offer banner is a separate symptom.",
       "action": "Check how the update manager interprets optional feature upgrades. Server 2025 is the destination, not the affected starting OS. Microsoft lists the April 2026 resolution by release.",
       "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#3404msgdesc",
-      "releases": [{"version": 2025, "role": "Upgrade destination", "fix": "KB5082063"}, {"version": 2022, "fix": "KB5082142"}, {"version": 2019, "fix": "KB5082123"}]
+      "releases": [{"version": 2025, "role": "Upgrade destination", "fix": "KB5082063"},
+        {"version":2022,"fix":"KB5082142","source":"https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#3404msgdesc","firstSeenOn":"2024-11-09","resolvedOn":"2026-04-14"},
+        {"version": 2019, "fix": "KB5082123"}]
     },
     {
       "id": "cloud-storage-app-hang", "title": "Applications freeze when opening or saving cloud-backed files", "status": "Resolved",
@@ -160,7 +181,9 @@
       "symptoms": "OneDrive or Dropbox files may hang on access. Classic Outlook with a PST on OneDrive may not reopen or may download messages again.",
       "action": "Check the Windows build on the device accessing the files. The January out-of-band update or later resolves this issue.",
       "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#2738msgdesc",
-      "releases": [{"version": 2025, "build": "26100.32230", "origin": "KB5073379", "fix": "KB5078135"},{"version":2019,"build":"17763.8276","origin":"KB5073723","fix":"KB5078131"}]
+      "releases": [{"version": 2025, "build": "26100.32230", "origin": "KB5073379", "fix": "KB5078135"},
+        {"version":2022,"build":"20348.4648","origin":"KB5073457","fix":"KB5078136","source":"https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#2738msgdesc","firstSeenOn":"2026-01-20","resolvedOn":"2026-01-23"},
+        {"version":2019,"build":"17763.8276","origin":"KB5073723","fix":"KB5078131"}]
     },
     {
       "id": "windows-app-credentials", "title": "Windows App credential prompts fail for remote connections", "status": "Resolved",
@@ -168,7 +191,9 @@
       "symptoms": "Sign-in to Azure Virtual Desktop or Windows 365 may fail after the January 2026 update. Microsoft also reported failures in other remote connection applications.",
       "action": "Check the build of the device running the connection app. Microsoft published a January 17 out-of-band update for this failure.",
       "source": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#3760msgdesc",
-      "releases": [{"version": 2025, "build": "26100.32230", "origin": "KB5073379", "fix": "KB5077793"},{"version":2019,"build":"17763.8276","origin":"KB5073723","fix":"KB5077795"}]
+      "releases": [{"version": 2025, "build": "26100.32230", "origin": "KB5073379", "fix": "KB5077793"},
+        {"version":2022,"build":"20348.4648","origin":"KB5073457","fix":"KB5077800","source":"https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#3760msgdesc","firstSeenOn":"2026-01-14","resolvedOn":"2026-01-17"},
+        {"version":2019,"build":"17763.8276","origin":"KB5073723","fix":"KB5077795"}]
     },
     {
       "id":"vsm-shutdown-restart","title":"Shutdown or hibernate restarts a Secure Launch device","status":"Resolved",
@@ -176,7 +201,8 @@
       "symptoms":"Some Secure Launch-capable systems with Virtual Secure Mode enabled reboot instead of powering off. Microsoft excludes AMD and ARM64 processors.",
       "action":"Check the OS build and the VSM configuration. The February 2026 cumulative update or later fixes this behavior.",
       "source":"https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-10-1809-and-windows-server-2019#3764msgdesc",
-      "releases":[{"version":2019,"build":"17763.8276","origin":"KB5073723","fix":"KB5075904"}]
+      "releases":[{"version":2022,"build":"20348.4648","origin":"KB5073457","fix":"KB5075906","source":"https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#3764msgdesc","firstSeenOn":"2026-01-15","resolvedOn":"2026-02-10"},
+        {"version":2019,"build":"17763.8276","origin":"KB5073723","fix":"KB5075904"}]
     },
     {
       "id":"msmq-december-permissions","title":"Message Queuing stops accepting messages after the December update","status":"Resolved",

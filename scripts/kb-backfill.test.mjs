@@ -2,14 +2,23 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import { classify, compile, knownSection, oobFixes, releaseRows, reviewArticle } from './lib/kb-backfill.mjs';
+import {retainNewUpdates} from './update-kb-inventory.mjs';
+
+test('daily inventory preserves older updates, deduplicates repeats and retains separate release channels',()=>{
+  const old={version:2022,kb:'KB1111111',channel:'LTSC',url:'https://support.microsoft.com/help/1111111',date:'2026-04-14'};
+  const current={...old,kb:'KB2222222',url:'https://support.microsoft.com/help/2222222',date:'2026-05-12'};
+  const baseline={...current,channel:'Baseline (Restart)'};
+  assert.deepEqual(retainNewUpdates([current],[old],[current,baseline,baseline]),[old,baseline]);
+});
 
 test('release index includes launch, OOB and separately linked Hotpatch rows regardless of date',()=>{
   const tr=(...cells)=>`<tr>${cells.map(s=>`<td>${s}</td>`).join('')}</tr>`;
   const link='<a href="https://support.microsoft.com/help/1234567">KB1234567</a>';
   const rows=releaseRows(tr('LTSC','2018-10 A','2018-10-02','17763.1','')+
     tr('LTSC','2018-12 OOB','2018-12-19','17763.195',link)+
+    tr('LTSC','2021-08 A','2021-08-18','20348.169','')+
     tr('December','2024.12 B','Hotpatch','2024-12-10','26100.2528',link));
-  assert.deepEqual(rows.map(r=>[r.type,r.channel,r.kb]),[['A','LTSC',''],['OOB','LTSC','KB1234567'],['B','Hotpatch','KB1234567']]);
+  assert.deepEqual(rows.map(r=>[r.version,r.type,r.channel,r.kb]),[[2019,'A','LTSC',''],[2019,'OOB','LTSC','KB1234567'],[2022,'A','LTSC',''],[2025,'B','Hotpatch','KB1234567']]);
 });
 
 test('only the known-issues section supplies observations; a table wrapped in details is not a second issue',()=>{
