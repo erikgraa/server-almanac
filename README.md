@@ -1,118 +1,80 @@
-# 📚 The Server Almanac
+# The Server Almanac
 
-> Every Windows Server release from **2019 → 2022 → 2025 → 2028 (vNext · preview)**: what's new, why it matters, what changed, and how to turn it on or off with PowerShell.
+*Windows Server, from shipped to vNext.*
 
-🌐 **[almanac.graa.dev](https://almanac.graa.dev)** · 🐳 [`ghcr.io/erikgraa/server-almanac`](https://github.com/erikgraa/server-almanac/pkgs/container/server-almanac) · 📝 [Changelog](CHANGELOG.md)
+A field reference for Windows Server admins: compare releases, check what a build supports, and plan around changes before upgrading. The feature catalog covers **2019, 2022, 2025 and the 2028 preview**; lifecycle history goes further back.
+
+**[Open the Almanac](https://almanac.graa.dev/)** · [Changelog](CHANGELOG.md) · [Container image](https://github.com/erikgraa/server-almanac/pkgs/container/server-almanac)
 
 <a href="https://almanac.graa.dev/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/home-dark.webp">
-  <img src="docs/screenshots/home-light.webp" alt="Almanac home with a Windows Server fact and four release cards, from 2019 to the 2028 preview.">
+  <img src="docs/screenshots/home-light.webp" alt="Almanac home showing a Windows Server fact and four release cards.">
 </picture></a>
 
-## ✨ What's inside
+## Find what you need
 
-| Page | |
+| If you need to… | Start here |
 |---|---|
-| 🏠 **Home** | Release headlines, “Did you know?” facts and an overview of the Almanac |
-| 🧩 **Features** | Every feature by release, with its significance, the before/after and PowerShell to enable or disable it. Shows the ✅ latest supported release |
-| 🧪 **vNext log** | Each 2028 preview build with highlights, the features it introduced and tracked data changes between builds |
-| 🗓️ **Timeline** | Releases, support milestones, preview builds, feature waves and removals in date order |
-| 🛟 **Support** | End-of-support countdowns, mainstream/extended/ESU dates, the latest update per release and a build checker |
-| 🌐 **Active Directory** | Compare schema versions, domain and forest functional levels, and the features those levels enable |
-| 🪦 **Graveyard** | Filter by status or release to see each item's milestones and replacement, then expand the row for migration guidance |
-| 🌳 **Lineage** | Compare capabilities release by release, with introductions, updates and removals labelled |
-| 🎲 **Trivia** | A Windows Server quiz and the full, filterable collection of “Did you know?” facts |
-| 🔌 **API** | Static JSON, RSS and JSON Feed |
-
-🌗 Light and dark themes follow your system setting. Use the nav toggle or <kbd>t</kbd> to switch. Every page also has its own link preview image.
+| Decide what to test before an upgrade | [Features](https://almanac.graa.dev/features.html) explains what changed and includes PowerShell checks. [Lineage](https://almanac.graa.dev/lineage.html) compares the same capability across releases. |
+| Replace a role or a legacy tool | [Sunset & Graveyard](https://almanac.graa.dev/graveyard.html) separates deprecated, optional and removed components, with replacements and migration checklists where available. |
+| Identify a build or check a support deadline | [Support](https://almanac.graa.dev/support.html) covers builds, latest updates and lifecycle dates. [Active Directory](https://almanac.graa.dev/active-directory.html) compares schema versions and domain and forest functional levels. |
+| Catch up on preview changes | The [vNext log](https://almanac.graa.dev/vnext.html) tracks Insider builds and changes between snapshots; the [Timeline](https://almanac.graa.dev/timeline.html) puts previews, releases and support milestones in date order. |
+| Investigate a symptom after patching | [Known Issues & Fixes](https://almanac.graa.dev/kb.html) finds known issues by symptom, error, KB or build. Filter by release and source to distinguish an affected build from the update that fixed it. |
+| Explore or teach | [Trivia](https://almanac.graa.dev/trivia.html) has the quiz and “Did you know?” collection. Press `s` for the slideshow, `/` to search, or `?` for shortcuts. |
 
 <details>
-<summary>See Sunset &amp; Graveyard: release milestones and migration guidance</summary>
+<summary>See the Sunset &amp; Graveyard view</summary>
 
 <a href="https://almanac.graa.dev/graveyard.html"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/sunset-dark.webp">
-  <img src="docs/screenshots/sunset-light.webp" alt="Sunset and Graveyard filtered to the 2028 preview, with status filters, release milestones and replacements.">
+  <img src="docs/screenshots/sunset-light.webp" alt="Sunset &amp; Graveyard showing release filters, removal milestones and replacements.">
 </picture></a>
 
 </details>
 
-## ⌨️ Keyboard shortcuts
+<details>
+<summary>See preview listings in Known Issues &amp; Fixes</summary>
 
-| Key | Action |
-|---|---|
-| <kbd>/</kbd> or <kbd>Ctrl</kbd>/<kbd>⌘</kbd>+<kbd>K</kbd> | 🔍 Search everything |
-| <kbd>↑</kbd> <kbd>↓</kbd> <kbd>Enter</kbd> <kbd>Esc</kbd> | Move through results, open one, close |
-| <kbd>g</kbd> then <kbd>h</kbd> <kbd>f</kbd> <kbd>v</kbd> <kbd>m</kbd> <kbd>s</kbd> <kbd>g</kbd> <kbd>l</kbd> <kbd>t</kbd> <kbd>a</kbd> | Go to Home, Features, vNext, Timeline, Support, Graveyard, Lineage, Trivia, API |
-| <kbd>s</kbd> | ▶️ Slideshow |
-| <kbd>t</kbd> | 🌗 Light or dark theme |
-| <kbd>?</kbd> | Show all shortcuts |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/kb-dark.webp">
+  <img src="docs/screenshots/kb-light.webp" alt="Known Issues &amp; Fixes filtered to Preview listing, showing Windows Server 2028 issues from Insider notes.">
+</picture>
 
-## 🔌 API and feeds
+</details>
 
-Everything is static JSON with no keys and CORS open.
+## Sources, search and updates
 
-```text
-/api/v1/index.json          endpoint list
-/api/v1/almanac.json        everything in one file
-/api/v1/features.json       /api/v1/features/<id>.json
-/api/v1/graveyard.json      /api/v1/vnext.json
-/api/v1/releases.json       /api/v1/lineage.json
-/api/v1/support.json        /api/v1/timeline.json
-/feed.xml (RSS)             /feed.json (JSON Feed)
-/version.json
+The [weekly watcher](.github/workflows/update.yml) checks Microsoft Learn, Windows Server Insider announcements, lifecycle dates and servicing information. Structured lifecycle changes update automatically. Editorial changes and AI-drafted highlights go through a review PR; vNext snapshots preserve what changed between builds.
+
+Known Issues & Fixes is not an exhaustive list. It draws on a curated set of first-party Microsoft sources: Release Health, Support KBs, Learn guides and Windows Server Insider notes. Search runs locally by identifier or reviewed symptom phrase. **Search enriched** means an editor added search wording, not that AI determined the cause or fix. The watcher retains source observations when Microsoft revises or removes a listing.
+
+The [historical servicing ledger](src/data/kb-servicing.json) covers the Server 2019 and 2025 release tables through November 13, 2026. Five Server 2025 baseline notices point to cumulative updates already reviewed. Seven Hotpatch articles have no identifiable known-issues section, and neither release's launch row links to a KB. Those gaps do not mean there were no issues.
+
+For scripts and subscriptions, use the [JSON API index](https://almanac.graa.dev/api/v1/index.json), [RSS](https://almanac.graa.dev/feed.xml) or [JSON Feed](https://almanac.graa.dev/feed.json). No API key is required.
+
+### Search from PowerShell
+
+From a checkout, import the [PowerShell module](powershell/ServerAlmanac.psm1) and point it at the local site started below. No MCP server is needed:
+
+```powershell
+Import-Module .\powershell\ServerAlmanac.psm1
+Find-AlmanacIssue 'OSLicense 0x80041008' -Release 2025 -BaseUri http://localhost:8080/ |
+    Select-Object Title, FixKB, FixBuild, FixType, Source
 ```
 
-## 🐳 Self-host with Docker
+Search by symptom, KB, error code or build. Results are PowerShell objects, one per matching release; no output means no match in this index. Omit `-BaseUri` to query the live Almanac.
+
+## Run it
+
+**Docker:** `docker run --rm -p 8080:8080 ghcr.io/erikgraa/server-almanac:stable` serves the latest tagged release at `http://localhost:8080`. Use `:latest` for `main`.
+
+**From source** (Node.js 20+):
 
 ```sh
-docker run -d -p 8080:8080 ghcr.io/erikgraa/server-almanac:stable
+npm run build:local
+npm run serve
 ```
 
-| Tag | Meaning |
-|---|---|
-| `stable` | Latest tagged release (no pre-releases) |
-| `0.9.3`, `0.9` | A specific release |
-| `latest` | Latest commit on `main`, including new data |
-| `sha-abc1234` | An exact commit |
+Edit content in [`src/data`](src/data). The [builder](scripts/build.mjs) generates the site, API and feeds in `dist/`; GitHub Pages serves the static output. Use `npm run update:dry` to inspect proposed data updates.
 
-Images are multi-arch (amd64 and arm64), run nginx as non-root on port 8080, and have a health check. To build one with your own URL in the feeds:
-
-```sh
-docker build --build-arg ALMANAC_BASE=https://almanac.example.com/ -t server-almanac .
-```
-
-## 🔄 How it stays up to date
-
-Every Monday the **Data update** workflow:
-
-1. 📡 reads the [Windows Server Insiders](https://techcommunity.microsoft.com/category/windows-server/blog/windowsserverinsiders) feed for new "Announcing … Preview Build" posts;
-2. 📘 checks the Microsoft Learn "What's new" and "Removed or deprecated features" pages for changes;
-3. 🤖 drafts highlights and proposed feature and Graveyard changes with **GitHub Models**, using the built-in `GITHUB_TOKEN` (no Copilot licence or extra secret needed);
-4. 🛟 refreshes support dates from [Microsoft Lifecycle](https://learn.microsoft.com/en-us/lifecycle/products/?terms=windows%20server) and latest updates from [release information](https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info). These are facts, so they're committed straight to `main`, logged in `history/lifecycle-log.json` and redeployed;
-5. 🧾 opens a pull request for review. New builds are added to the log and marked 🤖 AI-drafted until you remove `"ai": true`. Proposals are listed in the PR body, not applied.
-
-Global search and the Features filter index Almanac records in the browser, independently of the update workflow. New entries automatically pick up the shared vocabulary in `src/search.js` (for example, `PQC` and `post quantum cryptography`). A feature or Graveyard record can also specify an optional `aliases` array for a name unique to that entry.
-
-Merging to `main` deploys to GitHub Pages and publishes `:latest`. Pages also rebuilds daily so support states in the API stay current (the site itself works them out live). Each build stores a data snapshot in `history/vnext/`, so changes between previews are never lost.
-
-> 💡 Pull requests opened by `GITHUB_TOKEN` don't trigger CI. Close and reopen the PR, or run CI manually, if you want checks on it.
-
-## 🛠️ Development
-
-```sh
-npm run build          # → dist/
-npm run build:local    # URLs for http://localhost:8080/
-npm run serve          # preview dist/
-npm run update:dry     # check sources without writing
-npm run og             # re-render link preview images in src/og/ (needs Chrome or Edge)
-```
-
-Content lives in `src/data/`. `scripts/build.mjs` generates the pages, API and feeds, and `scripts/update.mjs` is the watcher.
-
-To release, bump `version` in `package.json`, move `[Unreleased]` in the changelog to the new version, then tag it with `git tag v0.10.0 && git push --tags`.
-
-## ⚠️ Disclaimer
-
-This is an unofficial community project and isn't affiliated with Microsoft. Windows Server 2028 information comes from preview builds and may change. Always check the linked Microsoft sources.
-
-📄 [MIT](LICENSE)
+Independent community project, not affiliated with Microsoft. Preview behavior can change; follow the linked sources before making production decisions. [MIT license](LICENSE).

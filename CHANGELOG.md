@@ -4,6 +4,15 @@ All notable changes to The Server Almanac. The format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+### Added
+
+- Known Issues & Fixes, linked from Support: look up selected Microsoft known issues and diagnostic guides by symptom, KB, error code or OS build, with release-specific fixes.
+- Patch Tuesday timeline preview on Support: compare monthly KBs, builds and out-of-band follow-ups for June–November 2026.
+
+### Changed
+
+- Dated standalone Windows Admin Center to April 2018 in the 2019-era catalog and added facts about Project Honolulu and Viridian.
+
 ## [0.9.3] - 2026-12-04
 
 ### Added

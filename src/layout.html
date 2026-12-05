@@ -76,7 +76,7 @@
 .gychoices{display:flex;flex-wrap:wrap;gap:4px}
 .gychoices label{position:relative;cursor:pointer}
 .gychoices input{position:absolute;opacity:0;width:1px;height:1px}
-.gychoices span{display:block;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mut);font-size:14px}
+.gychoices label>span{display:block;border:1px solid var(--line);border-radius:99px;padding:3px 10px;color:var(--mut);font-size:14px}
 .gychoices input:checked+span{border-color:var(--acc);background:var(--card2);color:var(--tx);font-weight:600}
 .gychoices input:focus-visible+span{outline:2px solid var(--acc);outline-offset:2px}
 #gyrelease label[class^="vc-"] span{border-color:color-mix(in srgb,var(--vc) 55%,var(--line));background:color-mix(in srgb,var(--vc) 9%,var(--card));color:var(--tx);font-weight:600}
@@ -99,6 +99,8 @@
 .gynote{display:flex;align-items:baseline;gap:8px;margin:2px 4px 10px 26px;padding:8px 12px;border-left:2px solid var(--acc);background:var(--card2);font-size:14px}
 .gyplan{max-width:85ch;margin:4px 4px 14px 26px;padding-left:12px;border-left:2px solid var(--ok);font-size:14px}
 .gyplan h4,.gyplan ol,.gyplan p{margin:0 0 6px}.gyplan ol{padding-left:1.5em}.gyplan li+li{margin-top:4px}
+.gyplan a+h4{margin-top:12px}.gyplan .gyoptions{padding:0;list-style:none}.gyoptions li{display:flex;align-items:baseline;gap:8px}.gyoptions li>span{flex:none;min-width:1.5em;border-radius:50%;background:var(--card2);color:var(--acc);text-align:center;font-weight:700}
+.gyplan .gypreview{padding:7px 10px;border-left:2px solid var(--warn);background:var(--card2)}
 @media(max-width:600px){.gyhead{display:none}.gyentry summary{grid-template-columns:12px 1fr}.gyentry summary>span{grid-column:2}.gyreplabel{position:static;clip-path:none;width:auto;height:auto;color:var(--mut);font-size:12px;font-weight:normal}}
 
 /* slides */
@@ -233,6 +235,28 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
 .supbox{border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:var(--card)}.supbox h3{margin:0 0 6px}.supbox>p{margin:0 0 12px;color:var(--mut);font-size:14px}
 .supbox input{width:100%;box-sizing:border-box;background:var(--inset);border:1px solid var(--line);color:var(--tx);padding:11px 14px;border-radius:10px;font:inherit;font-family:var(--mono)}
 .supbox input:focus{outline:none;border-color:var(--acc)}
+#kb-query{margin-top:6px}#kb-releases{margin:10px 0 0}
+.kb-hit{display:flex;align-items:center;gap:8px;width:100%;text-align:left;color:var(--tx);font:inherit;cursor:pointer;scroll-margin-top:120px}.kb-hit b{flex:1}.kb-hit:hover,.kb-hit:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+#kb-detail{width:min(42rem,calc(100% - 2rem));max-height:84dvh;overflow:auto;overscroll-behavior:contain;box-sizing:border-box;padding:clamp(16px,4vw,28px);color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:14px}
+#kb-detail::backdrop{background:rgba(12,17,26,.54);backdrop-filter:blur(4px)}body:has(#kb-detail[open]){overflow:hidden}
+#kb-detail header{display:flex;align-items:flex-start;gap:12px;justify-content:space-between;position:static;background:none}#kb-detail h2{font-size:1.3rem;margin:0}#kb-detail p{margin:12px 0}#kb-detail .kb-trail{margin:8px 0}
+#kb-controls .filters{margin:8px 0 0;align-items:center;gap:5px}#kb-controls strong{min-width:4.5em;color:var(--mut);font-size:13px}
+.kb-coverage{margin:12px 0;padding:8px 12px;border:1px solid var(--line);border-inline-start:3px solid var(--warn);border-radius:8px;background:var(--card);font-size:.9rem}.kb-coverage strong{display:block}.kb-coverage strong span{color:var(--warn)}
+#kb .supbox{border-top:3px solid var(--acc)}#kb-results{display:grid;gap:8px}
+.kb-hit{--stripe:var(--acc);background:var(--card);border:1px solid var(--line);border-left:3px solid var(--stripe);border-radius:10px;min-height:52px;padding:12px 16px}
+.kb-item{flex:1;min-width:0}.kb-item small{display:flex;flex-wrap:wrap;align-items:center;gap:4px;color:var(--mut);margin-top:4px}.kb-item .vtag{padding:0 6px}
+#kb-releases .kb-os{border-color:var(--vc)}#kb-releases .kb-os.on{background:color-mix(in srgb,var(--vc) 24%,var(--card));color:var(--tx);box-shadow:inset 0 -2px var(--vc)}
+#kb-more:not([hidden]){display:block;margin:12px auto}
+.kb-hit.fixed,.kb-badge.fixed{--stripe:var(--ok)}.kb-hit.unfixed,.kb-badge.unfixed{--stripe:var(--warn)}
+.kb-labels{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0;font-size:.85rem;color:var(--mut)}.kb-enriched{margin-inline-start:auto}
+.kb-symptom,.kb-action{padding:8px 12px;border-radius:6px}.kb-symptom{background:var(--card2);border:1px solid var(--line)}.kb-action{border-inline-start:3px solid var(--acc);background:color-mix(in srgb,var(--acc) 9%,var(--card))}.kb-symptom b,.kb-action b{display:block;font-size:.85rem}
+.kb-release{margin:6px 0;padding:8px 12px;font-size:.9rem;border:1px solid var(--line);border-inline-start:3px solid var(--vc);border-radius:8px;background:color-mix(in srgb,var(--vc) 5%,var(--card))}
+.kb-release dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 12px;margin:3px 0 0}.kb-release dd{margin:0;overflow-wrap:anywhere}.kb-release dt,.kb-release small{font-size:.82rem;color:var(--mut)}.kb-release small{display:block}
+.kb-badge{font:600 12px/1.45 var(--mono);color:var(--tx);background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:2px 7px;display:inline-block}
+.kb-badge.fixed,.kb-badge.unfixed{background:color-mix(in srgb,var(--stripe) 17%,var(--card));border-color:color-mix(in srgb,var(--stripe) 45%,var(--line))}
+.kb-cause{--ink:var(--acc);font-weight:700;border-color:color-mix(in srgb,var(--ink) 55%,var(--line));background:color-mix(in srgb,var(--ink) 16%,var(--card))}.kb-cause.regression{--ink:var(--warn)}.kb-cause.other::before{content:"◇ ";color:var(--acc)}
+@media(max-width:700px){.kb-hit:has(.kb-cause){display:grid;grid-template-columns:auto minmax(0,1fr) auto}.kb-hit .kb-cause{grid-column:2;grid-row:2;justify-self:start}.kb-hit:has(.kb-cause)>span:last-child{grid-column:3;grid-row:1}}
+.kb-badge.support-source{border-color:var(--v2025);background:color-mix(in srgb,var(--v2025) 12%,var(--card))}
 .bres{margin-top:12px;font-size:14.5px;min-height:24px}.bres .ok{color:var(--ok)}.bres .warn{color:var(--warn)}.bres .bad{color:var(--bad)}
 .bex{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}.bex button{font:inherit;font-size:12px;font-family:var(--mono);padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--inset);color:var(--mut);cursor:pointer}.bex button:hover{color:var(--tx);border-color:var(--acc)}
 .suppol{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:14px}.suppol div{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);font-size:14px;color:var(--mut)}.suppol b{color:var(--tx);display:block;margin-bottom:4px;font-size:15.5px}
@@ -279,7 +303,7 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
 
 <section id="features"><div class="wrap">
   <h2>What's new, release by release</h2>
-  <p class="sub">Each card shows what changed from the release before. Open one for why it matters, before-and-after, caveats and PowerShell. Commands marked <span class="ver y">VERIFIED</span> come from Microsoft documentation; <span class="ver n">UNVERIFIED</span> ones are reasonable but not confirmed.</p>
+  <p class="sub">These are selected highlights, not an exhaustive list. For more changes, see Microsoft’s release notes for <a href="https://learn.microsoft.com/en-us/windows-server/get-started/whats-new-in-windows-server-2019" target="_blank" rel="noopener">2019</a>, <a href="https://learn.microsoft.com/en-us/windows-server/get-started/whats-new-in-windows-server-2022" target="_blank" rel="noopener">2022</a>, <a href="https://learn.microsoft.com/en-us/windows-server/get-started/whats-new-windows-server-2025" target="_blank" rel="noopener">2025</a> or <a href="https://learn.microsoft.com/en-us/windows-server/get-started/whats-new-windows-server-2028" target="_blank" rel="noopener">2028 Preview</a>. Open a card for caveats and PowerShell. Commands marked <span class="ver y">VERIFIED</span> have been confirmed; <span class="ver n">UNVERIFIED</span> ones have not.</p>
   <div class="lsb" id="lsb"></div>
   <div class="vtabs" id="vtabs"></div>
   <div class="filters" id="filters"></div>
@@ -332,7 +356,7 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
   <h2>🌅 Sunset &amp; 🪦 Graveyard</h2>
   <p class="sub"><b>Deprecated</b> means active development has stopped, not that support has ended. While the feature ships in a supported release, it still receives security and quality updates under that release's lifecycle. <b>Removed</b> means the feature is gone from the named release. <b>Off by default</b> does not, by itself, mean deprecated.</p>
   <div class="note"><b>What about 2028 vNext?</b> A feature that ships as deprecated could remain available for the full LTSC lifecycle: 5 years of mainstream support plus 5 years of extended support. That's a support window for the release, not a guaranteed removal date for the feature. Windows Server 2028 is still in preview; plans can change. <a href="https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server#features-no-longer-in-development">Microsoft's deprecation guidance</a></div>
-  <form id="gyf" onsubmit="return false"><fieldset><legend>Latest status</legend><div class="gychoices" id="gystatus"></div></fieldset><fieldset><legend>Milestone release</legend><div class="gychoices" id="gyrelease"></div></fieldset><input type="search" class="search" id="gysearch" aria-label="Search roles, features or replacements" placeholder="Find a role or feature…"></form>
+  <form id="gyf" onsubmit="return false"><fieldset><legend><span aria-hidden="true">🚦</span> Latest status</legend><div class="gychoices" id="gystatus"></div></fieldset><fieldset><legend><span aria-hidden="true">📦</span> Milestone release</legend><div class="gychoices" id="gyrelease"></div></fieldset><input type="search" class="search" id="gysearch" aria-label="Search roles, features or replacements" placeholder="Find a role or feature…"></form>
   <div id="gy"></div>
 </div></section>
 
@@ -390,18 +414,41 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
     <small>Microsoft Learn: <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/find-active-directory-schema">Schema versions</a> · <a href="https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/active-directory-functional-levels">Functional levels</a></small>
 </div></section>
 
+<section id="kb"><div class="wrap">
+  <a href="support.html">← Support</a>
+  <h2>Known Issues &amp; Fixes</h2>
+  <p class="sub">Start with a symptom, error code, KB number or OS build. Pick your server release to see the relevant fix or diagnostic guide.</p>
+  <div class="supbox"><label for="kb-query"><b>What are you seeing?</b></label>
+    <input id="kb-query" type="search" placeholder="e.g. RDP, 0x80004005 or KB5126655">
+    <div id="kb-controls">
+      <div class="filters" id="kb-releases" role="group" aria-label="Server release"></div>
+      <div class="filters" id="kb-status" role="group" aria-label="Issue status"></div>
+      <div class="filters" id="kb-kind" role="group" aria-label="Cause"></div>
+      <div class="filters" id="kb-source" role="group" aria-label="Source"></div>
+    </div>
+  </div>
+  <aside class="kb-coverage" aria-labelledby="kb-coverage-title"><strong id="kb-coverage-title"><span aria-hidden="true">⚠</span> Coverage limits</strong>
+    This is not an exhaustive list of Windows Server issues. We use a curated set of first-party Microsoft sources: Release Health, Support KBs, Learn guides and Windows Server Insider notes. A missing result does not rule out an issue; check the linked source for its latest status.
+  </aside>
+  <p class="sub" id="kb-count" role="status"></p><div id="kb-results"></div>
+  <button type="button" class="chip" id="kb-more" aria-controls="kb-results" hidden>Show more</button>
+  <dialog id="kb-detail" aria-labelledby="kb-detail-title"><header><h2 id="kb-detail-title"></h2><button class="chip" type="button" autofocus>Close</button></header><div id="kb-detail-body"></div></dialog>
+  <p class="sub"><a href="api/v1/kb.json">JSON data</a></p>
+</div></section>
 <section id="support"><div class="wrap">
   <h2>🛟 Support &amp; lifecycle</h2>
   <p class="sub">Which Windows Server releases still get updates, and for how long. Dates come from Microsoft Lifecycle and the latest updates from Windows Server release information. A pipeline checks both every week, and each release's status is calculated for today's date.</p>
   <p id="ad-reference">Looking for schema versions or functional levels? <a href="active-directory.html">Compare Active Directory releases →</a></p>
+  <p>Investigating an error after an update? <a href="kb.html">Known Issues &amp; Fixes →</a></p>
   <div class="supban" id="supban"></div>
   <div class="supcards" id="supcards"></div>
   <h3 class="h3s" id="lifecycle-chart" style="scroll-margin-top:115px">📅 Lifecycle at a glance</h3>
   <div class="gantt" style="margin-top:14px"><div class="gi" id="supgantt"></div>
     <div class="glegend"><span><i style="background:var(--acc)"></i>Mainstream</span><span><i style="background:#26406b"></i>Extended</span><span><i style="background:repeating-linear-gradient(45deg,#ff8a5c 0 3px,transparent 3px 6px)"></i>Extended Security Updates (paid)</span><span><i style="background:repeating-linear-gradient(45deg,#ff8a5c 0 3px,transparent 3px 6px);opacity:.5"></i>ESU on Azure only</span><span><i style="background:repeating-linear-gradient(45deg,#a48bff 0 4px,transparent 4px 8px)"></i>Preview</span><span><i style="background:var(--bad)"></i>Today</span></div>
   </div>
+  <!-- Patch timeline preview -->
   <div class="supgrid">
-    <div class="supbox"><h3>🔎 Check your build</h3><p>Type a build number from <code>winver</code>, <code>ver</code> or the PowerShell below, such as <code>20348.2340</code>.</p><input id="bq" placeholder="e.g. 17763.6893" autocomplete="off" spellcheck="false" inputmode="decimal"><div class="bex" id="bex"></div><div class="bres" id="bres"></div></div>
+    <div class="supbox"><h3>🔎 Check your build</h3><p>Enter a build number such as <code>20348.2340</code>. Find it with <code>winver</code>, <code>ver</code> or the command in “Check with PowerShell”.</p><input id="bq" placeholder="e.g. 17763.6893" autocomplete="off" spellcheck="false" inputmode="decimal"><div class="bex" id="bex"></div><div class="bres" id="bres"></div></div>
     <div class="supbox"><h3>🐚 Check with PowerShell</h3><p>Reads the build from the registry, then looks it up in the Almanac's support API.</p><div id="supps"></div></div>
   </div>
   <h3 class="h3s">📖 How Windows Server support works</h3>

@@ -1,0 +1,44 @@
+<section id="patch-history" aria-labelledby="patch-heading">
+<style>
+#patch-history{--patch:var(--v2025);margin:22px 0;padding:clamp(16px,3vw,28px);border:1px solid var(--line);border-radius:16px;background:var(--card);scroll-margin-top:105px}
+#patch-history .pt-head,#patch-history .pt-tabs,#patch-history .pt-meta{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#patch-history .pt-head{justify-content:space-between}#patch-history h3{margin:0;font-size:1.55rem}#patch-history .pt-tabs button,#patch-history .pt-months button{color:var(--mut);font:inherit;background:none;border:0;cursor:pointer}
+#patch-history .pt-tabs{gap:2px;border:1px solid var(--line);border-radius:99px;padding:3px}#patch-history .pt-tabs button{font-size:.85rem;padding:4px 9px;border-radius:99px}#patch-history .pt-tabs [aria-pressed=true]{background:color-mix(in srgb,var(--patch) 20%,var(--card));color:var(--tx);font-weight:700}
+#patch-history .pt-months{display:flex;margin:18px 0 10px;padding:0 0 3px;overflow-x:auto}
+#patch-history .pt-months button{position:relative;flex:1;min-width:42px;font-size:.84rem;padding:20px 0 4px;background:linear-gradient(var(--line),var(--line)) center 8px/100% 2px no-repeat}
+#patch-history .pt-months button::before{content:"";position:absolute;top:4px;left:calc(50% - 5px);width:10px;height:10px;background:var(--card);border:2px solid var(--mut);border-radius:100%;box-sizing:border-box}
+#patch-history .pt-months [aria-pressed=true]{color:var(--tx);font-weight:700}#patch-history .pt-months [aria-pressed=true]::before{background:var(--patch);border-color:var(--patch);box-shadow:0 0 0 3px color-mix(in srgb,var(--patch) 20%,transparent)}
+#patch-history .pt-card{padding:12px 16px;border-inline-start:3px solid var(--patch);background:var(--card2);border-radius:6px}
+#patch-history .pt-eyebrow{font-size:.8rem;color:var(--mut);margin-bottom:4px}#patch-history .pt-meta a{font-weight:700}#patch-history code{font: .88rem var(--mono)}
+#patch-history details{margin-top:8px;color:var(--mut);font-size:.85rem}#patch-history summary{cursor:pointer}#patch-history details .pt-meta{margin-top:5px}
+</style>
+<div class="pt-head"><h3 id="patch-heading">Patch Tuesday</h3><div class="pt-tabs" aria-label="Server release" role="group"></div></div>
+<p class="pt-eyebrow">Timeline preview · June–November 2026. This snapshot is not a live update history.</p>
+<div class="pt-months" role="group" aria-label="Patch month"></div><div class="pt-card" aria-live="polite"></div>
+<script>
+(()=>{
+const el=document.getElementById('patch-history'),years=[2016,2019,2022,2025],prefix=[14393,17763,20348,26100];
+const data=[
+ ['June',9,'5094122:9234 5094123:8880 5094128:5256 5094125:32995'],
+ ['July',14,'5099535:9339 5099538:9020 5099540:5386 5099536:33158'],
+ ['August',11,'5120418:9418 5120238:9121 5120242:5499 5120233:33296'],
+ ['September',8,'5123099:9512 5122876:9245 5122882:5622 5122871:33438',14,'5129239:9514 5129238:9247 5129237:5631 5129235:33451'],
+ ['October',13,'5126868:9612 5126651:9376 5126655:5761 5126646:33650',26,'5134123:9615 5134124:9378 5134140:5773 5134137:33674'],
+ ['November',10,'5131291:9688 5131085:9487 5131090:5870 5131080:33822',13,'- 5136490:9488 5136487:5873 5136489:33828']];
+let os=3,month=5;
+const today=new Date(),year=today.getFullYear(),m=today.getMonth();
+const secondTuesday=8+(2-new Date(year,m,1).getDay()+7)%7;
+const projected=today.getDate()<secondTuesday && !(year===2026 && m>=5 && m<=10);
+const expectedDate=new Date(year,m,secondTuesday).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});
+el.querySelector('.pt-tabs').innerHTML=years.map((v,i)=>`<button type="button" aria-label="Server ${v}" data-os="${i}">${v}</button>`).join('');
+el.querySelector('.pt-months').innerHTML=data.map(([m],i)=>`<button type="button" aria-label="${m} 2026" data-month="${i}">${m.slice(0,3)}</button>`).join('');
+if(projected)el.querySelector('.pt-months').insertAdjacentHTML('beforeend',`<button type="button" aria-label="Expected Patch Tuesday: ${expectedDate}" data-month="${data.length}">${today.toLocaleDateString('en-US',{month:'short'})} · Expected</button>`);
+function info(s){const [kb,build]=s.split(':');return `<a href="https://support.microsoft.com/help/${kb}" target="_blank" rel="noopener">KB${kb} ↗</a><span>·</span><code>Build ${prefix[os]}.${build}</code>`}
+function draw(){el.style.setProperty('--patch',`var(--v${years[os]})`);el.querySelectorAll('[data-os]').forEach((b,i)=>b.setAttribute('aria-pressed',i===os));el.querySelectorAll('[data-month]').forEach((b,i)=>b.setAttribute('aria-pressed',i===month));
+if(month===data.length){el.querySelector('.pt-card').innerHTML=`<div class="pt-eyebrow">Server ${years[os]} · Expected Patch Tuesday</div><strong>${expectedDate}</strong><div>Based on the usual second-Tuesday schedule. No release, KB or build is confirmed.</div>`;return}
+const [m,d,main,day,extra]=data[month],follow=extra?.split(' ')[os];
+el.querySelector('.pt-card').innerHTML=`<div class="pt-eyebrow">Server ${years[os]} · ${d} ${m} 2026 · Monthly security update</div><div class="pt-meta">${info(main.split(' ')[os])}</div>${follow&&follow!=='-'?`<details><summary>Out-of-band follow-up · ${day} ${m}</summary><div class="pt-meta">${info(follow)}</div></details>`:''}`}
+el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.hasAttribute('data-os'))os=Number(b.dataset.os);else month=Number(b.dataset.month);draw()});draw();
+})();
+</script>
+</section>

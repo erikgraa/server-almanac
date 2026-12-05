@@ -1,0 +1,89 @@
+{
+  "reviewed": "2026-12-05",
+  "fixes": {},
+  "coverage": {
+    "scope": "Microsoft's Windows Server Insider vNext build announcements from the clean-install baseline (29531) through the first Server 2028-branded build (29706). Earlier builds in this series still identified themselves as Server 2025. This is preview guidance, not a production update history.",
+    "method": "listedIn identifies announcements that describe an issue or limitation, not a range of affected binaries. A missing listing or a promised fix does not establish a resolution. Only the publisher's announcement body is used, not forum replies, user reports or Azure image availability notices.",
+    "builds": [
+      {"build":"29531","date":"2026-02-12","source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29531/4494655"},
+      {"build":"29550","date":"2026-03-12","source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29550/4501665"},
+      {"build":"29558","date":"2026-03-26","source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29558/4505991"},
+      {"build":"29574","date":"2026-04-27","source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29574/4515178"},
+      {"build":"29585","date":"2026-05-11","source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29585/4518544"},
+      {"build":"29595","date":"2026-05-26","source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29595/4522997"},
+      {"build":"29602","date":"2026-06-08","source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29602/4526486"},
+      {"build":"29621","date":"2026-07-13","source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29621/4536572"},
+      {"build":"29641","date":"2026-08-10","source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29641/4545666"},
+      {"build":"29651","date":"2026-08-24","source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29651/4549702"},
+      {"build":"29659","date":"2026-09-09","source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29659/4554949"},
+      {"build":"29667","date":"2026-09-22","source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29667/4559072"},
+      {"build":"29683","date":"2026-10-12","source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29683/4563923"},
+      {"build":"29706","date":"2026-11-17","source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29706/4574165"}
+    ]
+  },
+  "items": [
+    {
+      "id":"vnext-hybrid-tls-lsass","title":"LSASS can stop on a preview TLS server","status":"Preview listing",
+      "symptoms":"A server using hybrid TLS key exchange can lose its Local Security Authority process. Microsoft first listed this in build 29602 and still listed it in 29706.",
+      "action":"On affected preview servers, use Microsoft's TLS group policy or cmdlet guidance linked in the announcement to exclude the affected hybrid groups. The announcement does not identify a fixing build.",
+      "source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29706/4574165",
+      "firstSeen":"Listed in build 29602","listedIn":["29602","29621","29641","29651","29659","29667","29683","29706"],"releases":[{"version":2028}]
+    },
+    {
+      "id":"vnext-core-appcompat-fod","title":"Server Core cannot install the App Compatibility Feature on Demand after upgrade","status":"Preview listing",
+      "symptoms":"After an upgrade to build 29574, the AppCompat FOD can fail to install on Core systems with older third-party application licenses.",
+      "action":"Check the upgrade history and third-party license compatibility before treating the failure as missing feature media. Build 29706 still lists the issue without a workaround or fixing build.",
+      "source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29706/4574165",
+      "firstSeen":"Listed in build 29574","listedIn":["29574","29585","29595","29602","29621","29641","29651","29659","29667","29683","29706"],"releases":[{"version":2028}]
+    },
+    {
+      "id":"vnext-baseline-upgrade","title":"Older vNext previews cannot upgrade reliably to the new baseline","status":"Preview listing",
+      "symptoms":"Setup may offer an unsupported upgrade from build 26525 or earlier. A VM may fail the upgrade or fail to start afterward, disrupting live migration or cluster failover.",
+      "action":"Use preview installation media for a clean install of build 29531 or newer. Resumed flight delivery does not make an in-place upgrade from the older series supported.",
+      "source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29706/4574165",
+      "firstSeen":"Listed in build 29531","listedIn":["29531","29550","29558","29574","29585","29595","29602","29621","29641","29651","29659","29667","29683","29706"],"releases":[{"version":2028}]
+    },
+    {
+      "id":"vnext-flight-label","title":"A Windows Server Insider update is labeled Windows 11","status":"Preview listing",
+      "symptoms":"The name shown for the server flight can identify a client OS even though the offered package is the Server preview.",
+      "action":"Confirm the machine is enrolled for Server Insider flights and the offer matches the announcement. Microsoft says the incorrect label on this flight does not change what it installs.",
+      "source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29706/4574165",
+      "firstSeen":"Listed in build 29531","listedIn":["29531","29550","29558","29574","29585","29595","29602","29621","29641","29651","29659","29667","29683","29706"],"releases":[{"version":2028}]
+    },
+    {
+      "id":"vnext-thin-provisioning-setup","title":"Thin provisioning can prevent a clean install of build 29558","status":"Preview listing",
+      "symptoms":"Setup can fail when thin provisioning is selected for a new 29558 installation.",
+      "action":"For a 29558 lab install, avoid relying on thin provisioning. Microsoft anticipated a fix, but the next announcement dropped the listing without identifying a fixing build.",
+      "source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29558/4505991",
+      "firstSeen":"Listed in build 29558","listedIn":["29558"],"releases":[{"version":2028}]
+    },
+    {
+      "id":"vnext-refs-boot-winre","title":"WinRE can be disabled after an update on a ReFS boot system","status":"Preview listing",
+      "symptoms":"ReFS boot setup reserves at least 2 GB for Windows Recovery Environment. If an update does not fit, WinRE may be disabled even though its partition is still present.",
+      "action":"Check the recovery partition's free space and preserve it. Reclaiming it for the boot volume removes the recovery path and requires a clean install. The notes through 29667 list this limitation; later omission is not a fix.",
+      "source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29667/4559072",
+      "firstSeen":"Listed in build 29531","listedIn":["29531","29550","29558","29574","29585","29595","29602","29621","29641","29651","29659","29667"],"releases":[{"version":2028}]
+    },
+    {
+      "id":"vnext-trusted-launch-vm-limits","title":"Trusted Launch preview VMs have single-host and management limits","status":"Preview listing",
+      "symptoms":"The initial Hyper-V preview excludes moving a trusted VM between hosts, clustering it, protecting it with Hyper-V Replica, verifying boot integrity, and managing it in Windows Admin Center.",
+      "action":"Use PowerShell on a standalone host to evaluate Generation 2 trusted VMs. Do not plan a failover test or infer support for these scenarios from their omission after 29667.",
+      "source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29667/4559072",
+      "firstSeen":"Listed in build 29621","listedIn":["29621","29641","29651","29659","29667"],"releases":[{"version":2028}]
+    },
+    {
+      "id":"vnext-qmr-policy","title":"Early Quick Machine Recovery previews lack an on/off Group Policy","status":"Preview listing",
+      "symptoms":"The early Server preview offered Quick Machine Recovery test mode but described its Group Policy switch as future work.",
+      "action":"Do not rely on the switch when evaluating those builds. The last note describing it as planned was 29659; the reviewed announcements do not name the build that delivered it.",
+      "source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29659/4554949",
+      "firstSeen":"Listed in build 29574","listedIn":["29574","29585","29595","29602","29621","29641","29651","29659"],"releases":[{"version":2028}]
+    },
+    {
+      "id":"vnext-baseline-flight","title":"Build 29531 was not offered through Insider flighting","status":"Resolved",
+      "symptoms":"Existing preview installations did not receive the new 29531 baseline through Windows Update. Microsoft distributed it as installation media instead.",
+      "action":"Install the baseline or a newer preview from media if starting from the old series. Flight delivery resumed at 29550; that change applies to delivery, not to upgrade compatibility.",
+      "source":"https://techcommunity.microsoft.com/discussions/windowsserverinsiders/announcing-windows-server-vnext-preview-build-29550/4501665",
+      "firstSeen":"Listed in build 29531","resolution":"Flight delivery resumed in build 29550","listedIn":["29531"],"releases":[{"version":2028}]
+    }
+  ]
+}
