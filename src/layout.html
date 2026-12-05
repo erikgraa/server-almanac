@@ -247,6 +247,12 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
 #kb-controls .filters{margin:8px 0 0;align-items:center;gap:5px}#kb-controls strong{min-width:4.5em;color:var(--mut);font-size:13px}
 .kb-coverage{margin:12px 0;padding:8px 12px;border:1px solid var(--line);border-inline-start:3px solid var(--warn);border-radius:8px;background:var(--card);font-size:.9rem}.kb-coverage strong{display:block}.kb-coverage strong span{color:var(--warn)}
 #kb .supbox{border-top:3px solid var(--acc)}#kb-results{display:grid;gap:8px}
+#kb-controls [hidden]{display:none}
+#kb-controls details{margin-top:8px}#kb-controls summary{cursor:pointer;font-size:.9rem;color:var(--mut)}
+#kb-views{margin-bottom:10px}
+.kb-intro{max-width:none}
+.kb-results-head{display:block;margin:16px 0 8px;padding-bottom:7px;border-bottom:1px solid var(--line)}
+.kb-update{display:inline-block;padding:4px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-size:.85rem}
 .kb-hit{--stripe:var(--acc);background:var(--card);border:1px solid var(--line);border-left:3px solid var(--stripe);border-radius:10px;min-height:52px;padding:12px 16px}
 .kb-item{flex:1;min-width:0}.kb-item small{display:flex;flex-wrap:wrap;align-items:center;gap:4px;color:var(--mut);margin-top:4px}.kb-item .vtag{padding:0 6px}
 #kb-releases .kb-os{border-color:var(--vc)}#kb-releases .kb-os.on{background:color-mix(in srgb,var(--vc) 24%,var(--card));color:var(--tx);box-shadow:inset 0 -2px var(--vc)}
@@ -421,23 +427,29 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
 <section id="kb"><div class="wrap">
   <a href="support.html">← Support</a>
   <h2>Known Issues &amp; Fixes</h2>
-  <p class="sub">Start with a symptom, error code, KB number or OS build. Pick your server release to see the relevant fix or diagnostic guide.</p>
-  <div class="supbox"><label for="kb-query"><b>What are you seeing?</b></label>
+  <p class="sub kb-intro">Search by symptom, error code, KB or OS build. Choose your server release to find a fix or diagnostic guide.</p>
+  <div class="filters" id="kb-views" role="group" aria-label="Search collection">
+    <button type="button" class="chip" data-view="issues" aria-pressed="true">Known issues</button>
+    <button type="button" class="chip" data-view="updates" aria-pressed="false">Update catalog</button>
+  </div>
+  <div class="supbox"><label for="kb-query"><b id="kb-query-label">What are you seeing?</b></label>
     <input id="kb-query" type="search" placeholder="e.g. RDP, 0x80004005 or KB5126655">
     <div id="kb-controls">
       <div class="filters" id="kb-releases" role="group" aria-label="Server release"></div>
       <div class="filters" id="kb-status" role="group" aria-label="Issue status"></div>
       <div class="filters" id="kb-kind" role="group" aria-label="Cause"></div>
       <div class="filters" id="kb-source" role="group" aria-label="Source"></div>
+      <div class="filters" id="kb-type" role="group" aria-label="Update type"></div>
+      <details><summary id="kb-year-label">Year: All</summary><div class="filters" id="kb-year" role="group" aria-label="Year"></div></details>
     </div>
   </div>
   <aside class="kb-coverage" aria-labelledby="kb-coverage-title"><strong id="kb-coverage-title"><span aria-hidden="true">⚠</span> Coverage limits</strong>
     This is not an exhaustive list of Windows Server issues. We use a curated set of first-party Microsoft sources: Release Health, Support KBs, Learn guides and Windows Server Insider notes. A missing result does not rule out an issue; check the linked source for its latest status.
   </aside>
-  <p class="sub" id="kb-count" role="status"></p><div id="kb-results"></div>
+  <p id="kb-update-shortcut" hidden></p>
+  <strong class="kb-results-head" id="kb-count" role="status"></strong><div id="kb-results"></div>
   <button type="button" class="chip" id="kb-more" aria-controls="kb-results" hidden>Show more</button>
   <dialog id="kb-detail" aria-labelledby="kb-detail-title"><header><h2 id="kb-detail-title"></h2><button class="chip" type="button" autofocus>Close</button></header><div id="kb-detail-body"></div></dialog>
-  <p class="sub"><a href="api/v1/kb.json">JSON data</a></p>
 </div></section>
 <section id="support"><div class="wrap">
   <h2>🛟 Support &amp; lifecycle</h2>

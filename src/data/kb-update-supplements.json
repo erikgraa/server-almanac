@@ -1,0 +1,18 @@
+[
+  {
+    "version": 2025, "kb": "KB5044284", "build": "26100.2033", "date": "2024-10-08",
+    "type": "Security update", "channel": "LTSC",
+    "url": "https://support.microsoft.com/en-us/servicing/os/windows-11/2024/10/october-8-2024-kb5044284-os-build-26100-2033",
+    "issues": [{"id":"unexpected-server-upgrade","relation":"upgrade offer"}]
+  },
+  {
+    "version": 2022, "kb": "KB5066359", "build": "", "date": "2025-09-09",
+    "type": "PowerShell hotpatch", "channel": "Hotpatch",
+    "url": "https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2022/2025/kb5066359-security-update-for-windows-powershell-hotpatch"
+  },
+  {
+    "version": 2025, "kb": "KB5066360", "build": "", "date": "2025-09-09",
+    "type": "PowerShell hotpatch", "channel": "Hotpatch",
+    "url": "https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2025/2025/kb5066360-security-update-for-windows-powershell-hotpatch"
+  }
+]

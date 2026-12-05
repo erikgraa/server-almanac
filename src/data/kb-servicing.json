@@ -1330,6 +1330,11 @@
           "version": 2019,
           "reportedIn": "KB5005568",
           "fix": "KB5005625"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5005575",
+          "fix": "KB5005619"
         }
       ],
       "searchAliases": []
@@ -1348,11 +1353,20 @@
           "origin": "KB5005568",
           "build": "17763.2183",
           "fix": "KB5006744"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5005575",
+          "origin": "KB5005575",
+          "build": "20348.230",
+          "fix": "KB5006745"
         }
       ],
       "searchAliases": [
         "KB5005625",
-        "KB5006672"
+        "KB5006672",
+        "KB5005619",
+        "KB5006699"
       ]
     },
     {
@@ -1369,10 +1383,18 @@
           "origin": "KB5005568",
           "build": "17763.2183",
           "fix": "KB5006672"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5005619",
+          "origin": "KB5005619",
+          "build": "20348.261",
+          "fix": "KB5006745"
         }
       ],
       "searchAliases": [
-        "KB5005625"
+        "KB5005625",
+        "KB5006699"
       ]
     },
     {
@@ -1387,10 +1409,17 @@
           "version": 2019,
           "reportedIn": "KB5005568",
           "fix": "KB5006672"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5005575",
+          "fix": "KB5006745"
         }
       ],
       "searchAliases": [
-        "KB5005625"
+        "KB5005625",
+        "KB5005619",
+        "KB5006699"
       ]
     },
     {
@@ -1405,6 +1434,11 @@
           "version": 2019,
           "reportedIn": "KB5006672",
           "fix": "KB5007266"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5006699",
+          "fix": "KB5007254"
         }
       ],
       "searchAliases": [
@@ -1416,7 +1450,9 @@
         "ERROR_INVALID_PRINTER_NAME",
         "KB5006744",
         "KB5007206",
-        "KB5008602"
+        "KB5008602",
+        "KB5006745",
+        "KB5007205"
       ]
     },
     {
@@ -1431,12 +1467,19 @@
           "version": 2019,
           "reportedIn": "KB5006744",
           "fix": "KB5008218"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5006745",
+          "fix": "KB5008223"
         }
       ],
       "searchAliases": [
         "KB5007206",
         "KB5008602",
-        "KB5007266"
+        "KB5007266",
+        "KB5007205",
+        "KB5007254"
       ]
     },
     {
@@ -1469,6 +1512,11 @@
           "version": 2019,
           "reportedIn": "KB5007206",
           "fix": "KB5007266"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5007205",
+          "fix": "KB5007254"
         }
       ],
       "searchAliases": [
@@ -1499,7 +1547,7 @@
     },
     {
       "id": "servicing-rdp-black-2021",
-      "title": "A Server 2019 host slows down or stops accepting Remote Desktop sessions",
+      "title": "A Windows Server host slows down or stops accepting Remote Desktop sessions",
       "status": "Resolved",
       "symptoms": "The remote host may eventually stop responding; users can see a black screen or unusually slow logons.",
       "action": "Microsoft identifies the resolution in the linked servicing article.",
@@ -1509,6 +1557,11 @@
           "version": 2019,
           "reportedIn": "KB5008218",
           "fix": "KB5010196"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5008223",
+          "fix": "KB5010197"
         }
       ],
       "searchAliases": []
@@ -1525,6 +1578,11 @@
           "version": 2019,
           "reportedIn": "KB5009557",
           "fix": "KB5010791"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5009555",
+          "fix": "KB5010796"
         }
       ],
       "searchAliases": []
@@ -1541,6 +1599,11 @@
           "version": 2019,
           "reportedIn": "KB5009557",
           "fix": "KB5010791"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5009555",
+          "fix": "KB5010796"
         }
       ],
       "searchAliases": [
@@ -1553,12 +1616,16 @@
       "status": "Resolved",
       "resolution": "Framework-specific OOB updates",
       "symptoms": "Calls involving forest-trust configuration can throw exceptions, including access violations.",
-      "action": "Use the OOB patch matching the app runtime on Server 2019: KB5011257 for .NET Framework 4.8, or KB5011259 for 4.7.2. These are not OS cumulative updates.",
+      "action": "For .NET Framework 4.8 use KB5011258 on Server 2022 or KB5011257 on Server 2019. Server 2019 with 4.7.2 uses KB5011259. These are framework patches, not OS cumulative updates.",
       "source": "https://support.microsoft.com/en-us/servicing/os/windows-10/2022/01/january-11-2022-kb5009557-os-build-17763-2452",
       "releases": [
         {
           "version": 2019,
           "reportedIn": "KB5009557"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5009555"
         }
       ],
       "searchAliases": [
@@ -1570,7 +1637,15 @@
         "KB5011503",
         "KB5011551",
         "KB5012647",
-        "KB5012636"
+        "KB5012636",
+        "KB5010796",
+        "KB5009608",
+        "KB5010354",
+        "KB5010421",
+        "KB5011497",
+        "KB5011558",
+        "KB5012604",
+        "KB5012637"
       ]
     },
     {
@@ -1661,6 +1736,11 @@
           "version": 2019,
           "reportedIn": "KB5013941",
           "fix": "KB5015018"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5013944",
+          "fix": "KB5015013"
         }
       ],
       "searchAliases": []
@@ -1671,11 +1751,16 @@
       "status": "Historical listing",
       "symptoms": "The disruption starts on the hosting device after a client joins its wireless hotspot.",
       "action": "No fixing update was verified in the reviewed evidence. A historical listing does not establish current impact.",
-      "source": "https://support.microsoft.com/en-us/servicing/os/windows-10/2022/06/june-14-2022-kb5014692-os-build-17763-3046",
+      "source": "https://support.microsoft.com/en-us/servicing/os/windows-server/2022/06/june-14-2022-kb5014678-os-build-20348-768",
       "releases": [
         {
           "version": 2019,
           "reportedIn": "KB5014692"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5014678",
+          "fix": "KB5014665"
         }
       ],
       "searchAliases": []
@@ -1692,6 +1777,11 @@
           "version": 2019,
           "reportedIn": "KB5014692",
           "fix": "KB5014669"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5014678",
+          "fix": "KB5014665"
         }
       ],
       "searchAliases": []
@@ -1708,10 +1798,16 @@
           "version": 2019,
           "reportedIn": "KB5014692",
           "fix": "KB5015811"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5014678",
+          "fix": "KB5015827"
         }
       ],
       "searchAliases": [
-        "KB5014669"
+        "KB5014669",
+        "KB5014665"
       ]
     },
     {
@@ -1741,11 +1837,18 @@
           "version": 2019,
           "reportedIn": "KB5016623",
           "fix": "KB5017379"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5016627",
+          "fix": "KB5017381"
         }
       ],
       "searchAliases": [
         "KB5016690",
-        "KB5017315"
+        "KB5017315",
+        "KB5016693",
+        "KB5017316"
       ]
     },
     {
@@ -1760,10 +1863,16 @@
           "version": 2019,
           "reportedIn": "KB5017315",
           "fix": "KB5018419"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5017316",
+          "fix": "KB5018421"
         }
       ],
       "searchAliases": [
-        "KB5017379"
+        "KB5017379",
+        "KB5017381"
       ]
     },
     {
@@ -1778,10 +1887,16 @@
           "version": 2019,
           "reportedIn": "KB5018419",
           "fix": "KB5019966"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5018421",
+          "fix": "KB5018485"
         }
       ],
       "searchAliases": [
-        "KB5020438"
+        "KB5020438",
+        "KB5020436"
       ]
     },
     {
@@ -1796,6 +1911,11 @@
         {
           "version": 2019,
           "reportedIn": "KB5018419",
+          "guidance": "KB5020276"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5018421",
           "guidance": "KB5020276"
         }
       ],
@@ -1813,6 +1933,11 @@
           "version": 2019,
           "reportedIn": "KB5018419",
           "fix": "KB5020438"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5018421",
+          "fix": "KB5020436"
         }
       ],
       "searchAliases": [
@@ -1831,6 +1956,11 @@
           "version": 2019,
           "reportedIn": "KB5019966",
           "fix": "KB5021655"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5019081",
+          "fix": "KB5021656"
         }
       ],
       "searchAliases": [
@@ -1886,13 +2016,22 @@
           "version": 2019,
           "reportedIn": "KB5019966",
           "fix": "KB5022286"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5019081",
+          "fix": "KB5022291"
         }
       ],
       "searchAliases": [
         "sqlsrv32.dll",
         "KB5021655",
         "KB5021237",
-        "KB5022554"
+        "KB5022554",
+        "KB5021656",
+        "KB5020032",
+        "KB5021249",
+        "KB5022553"
       ]
     },
     {
@@ -1907,6 +2046,11 @@
           "version": 2019,
           "reportedIn": "KB5021237",
           "fix": "KB5022554"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5021249",
+          "fix": "KB5022553"
         }
       ],
       "searchAliases": []
@@ -1969,6 +2113,13 @@
           "origin": "KB5035849",
           "build": "17763.5576",
           "fix": "KB5037425"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5035857",
+          "origin": "KB5035857",
+          "build": "20348.2340",
+          "fix": "KB5037422"
         }
       ],
       "searchAliases": []
@@ -1985,6 +2136,11 @@
           "version": 2019,
           "reportedIn": "KB5036896",
           "fix": "KB5037765"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5036909",
+          "fix": "KB5037782"
         }
       ],
       "searchAliases": []
@@ -2001,6 +2157,11 @@
           "version": 2019,
           "reportedIn": "KB5036896",
           "fix": "KB5037765"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5036909",
+          "fix": "KB5037782"
         }
       ],
       "searchAliases": []
@@ -2054,6 +2215,11 @@
           "version": 2019,
           "reportedIn": "KB5040430",
           "fix": "KB5041578"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5040437",
+          "fix": "KB5041160"
         }
       ],
       "searchAliases": []
@@ -2070,12 +2236,19 @@
           "version": 2019,
           "reportedIn": "KB5040430",
           "fix": "KB5044277"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5040437",
+          "fix": "KB5044281"
         }
       ],
       "searchAliases": [
         "0xc0000005",
         "KB5041578",
-        "KB5043050"
+        "KB5043050",
+        "KB5041160",
+        "KB5042881"
       ]
     },
     {
@@ -2099,13 +2272,18 @@
       "title": "Secure Boot rejects the Linux loader on a dual-boot system",
       "status": "Resolved",
       "symptoms": "A dual-boot machine may start Windows but reject the Linux shim with an SBAT verification error.",
-      "action": "KB5043050 stopped applying the problematic setting. Microsoft notes additional improvements in KB5058392; distinguish those updates from the August package.",
+      "action": "The September update for each release stopped applying the problematic August setting. For later hardening and recovery guidance, consult the servicing article for the affected system.",
       "source": "https://support.microsoft.com/en-us/servicing/os/windows-10/2024/08/august-13-2024-kb5041578-os-build-17763-6189-expired",
       "releases": [
         {
           "version": 2019,
           "reportedIn": "KB5041578",
           "fix": "KB5043050"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5041160",
+          "fix": "KB5042881"
         }
       ],
       "searchAliases": []
@@ -2122,6 +2300,11 @@
           "version": 2019,
           "reportedIn": "KB5044277",
           "fix": "KB5053596"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5044281",
+          "fix": "KB5053603"
         }
       ],
       "searchAliases": [
@@ -2129,7 +2312,12 @@
         "KB5046615",
         "KB5048661",
         "KB5050008",
-        "KB5052000"
+        "KB5052000",
+        "KB5046616",
+        "KB5048654",
+        "KB5049983",
+        "KB5052819",
+        "KB5051979"
       ]
     },
     {
@@ -2148,6 +2336,10 @@
         {
           "version": 2025,
           "reportedIn": "KB5050009"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5049983"
         }
       ],
       "searchAliases": [
@@ -2160,7 +2352,13 @@
         "KB5058922",
         "KB5059091",
         "KB5059087",
-        "KB5058392"
+        "KB5058392",
+        "KB5052819",
+        "KB5051979",
+        "KB5053603",
+        "KB5055526",
+        "KB5058920",
+        "KB5059092"
       ]
     },
     {
@@ -2180,6 +2378,11 @@
           "version": 2025,
           "reportedIn": "KB5050009",
           "fix": "KB5051987"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5049983",
+          "fix": "KB5051979"
         }
       ],
       "searchAliases": []
@@ -2253,6 +2456,11 @@
           "version": 2019,
           "reportedIn": "KB5055519",
           "fix": "KB5058922"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5055526",
+          "fix": "KB5058920"
         }
       ],
       "searchAliases": []
@@ -2343,6 +2551,11 @@
           "version": 2025,
           "reportedIn": "KB5060842",
           "fix": "KB5062553"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5060526",
+          "fix": "KB5062572"
         }
       ],
       "searchAliases": []
@@ -2379,6 +2592,11 @@
           "version": 2025,
           "reportedIn": "KB5062553",
           "fix": "KB5063878"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5062572",
+          "fix": "KB5063880"
         }
       ],
       "searchAliases": []
@@ -2436,6 +2654,11 @@
           "version": 2025,
           "reportedIn": "KB5063878",
           "fix": "KB5065426"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5063880",
+          "fix": "KB5065432"
         }
       ],
       "searchAliases": [
@@ -2445,9 +2668,9 @@
     {
       "id": "servicing-psdirect-hotpatch",
       "title": "PowerShell Direct cannot connect between a host and guest on mismatched hotpatch levels",
-      "status": "Resolved",
+      "status": "Historical listing",
       "symptoms": "PowerShell Direct sessions can fail when the Hyper-V host and guest are not both up to the required baseline.",
-      "action": "Microsoft identifies the resolution in the linked servicing article.",
+      "action": "No fixing update was verified in the reviewed evidence. A historical listing does not establish current impact.",
       "source": "https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2025/2025/september-9-2025-hotpatch-kb5065474-os-build-26100-6508",
       "releases": [
         {
@@ -2460,6 +2683,16 @@
           "version": 2025,
           "reportedIn": "KB5065426",
           "fix": "KB5066360"
+        },
+        {
+          "version": 2022,
+          "role": "Hotpatch",
+          "reportedIn": "KB5065306"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5065432",
+          "fix": "KB5066359"
         }
       ],
       "searchAliases": [
@@ -2478,6 +2711,11 @@
           "version": 2025,
           "reportedIn": "KB5065426",
           "fix": "KB5066835"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5065432",
+          "fix": "KB5066782"
         }
       ],
       "searchAliases": [
@@ -2558,11 +2796,17 @@
           "version": 2025,
           "reportedIn": "KB5082063",
           "fix": "KB5087539"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5082142",
+          "fix": "KB5087545"
         }
       ],
       "searchAliases": [
         "KB5091573",
-        "KB5091157"
+        "KB5091157",
+        "KB5091575"
       ]
     },
     {
@@ -2587,21 +2831,29 @@
     {
       "id": "servicing-bitlocker-policy-recovery",
       "title": "BitLocker prompts for a recovery key with an incompatible boot policy",
-      "status": "Resolved",
+      "status": "Historical listing",
       "symptoms": "Microsoft associates restart-time recovery prompts with a specific, unsupported combination of BitLocker policy settings.",
-      "action": "Microsoft identifies the resolution in the linked servicing article.",
+      "action": "No fixing update was verified in the reviewed evidence. A historical listing does not establish current impact.",
       "source": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/04/april-14-2026-kb5082063-os-build-26100-32690",
       "releases": [
         {
           "version": 2025,
           "reportedIn": "KB5082063",
           "fix": "KB5094125"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5082142"
         }
       ],
       "searchAliases": [
         "msinfo32.exe",
         "KB5091157",
-        "KB5087539"
+        "KB5087539",
+        "KB5091575",
+        "KB5087545",
+        "KB5094128",
+        "KB5099540"
       ]
     },
     {
@@ -2621,6 +2873,11 @@
           "version": 2025,
           "reportedIn": "KB5094125",
           "fix": "KB5099536"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5094128",
+          "fix": "KB5099540"
         }
       ],
       "searchAliases": []
@@ -2642,9 +2899,301 @@
           "version": 2025,
           "reportedIn": "KB5094125",
           "fix": "KB5099536"
+        },
+        {
+          "version": 2022,
+          "reportedIn": "KB5094128",
+          "fix": "KB5099540"
         }
       ],
       "searchAliases": []
+    },
+    {
+      "id": "servicing-uwp-reset",
+      "title": "UWP apps fail to open after a device reset",
+      "status": "Resolved",
+      "symptoms": "After a device reset, including one initiated through MDM, installed Universal Windows Platform apps may no longer launch.",
+      "action": "Microsoft identifies the resolution in the linked servicing article.",
+      "source": "https://support.microsoft.com/en-us/servicing/os/windows-server/2021/09/september-14-2021-kb5005575-os-build-20348-230",
+      "releases": [
+        {
+          "version": 2022,
+          "reportedIn": "KB5005575",
+          "fix": "KB5015879"
+        }
+      ],
+      "searchAliases": [
+        "KB5005619",
+        "KB5006699",
+        "KB5008223",
+        "KB5009608",
+        "KB5011558",
+        "KB5015013",
+        "KB5015827"
+      ]
+    },
+    {
+      "id": "servicing-rdp-smartcard-domain",
+      "title": "RDP smart-card sign-in fails across untrusted domains",
+      "status": "Resolved",
+      "symptoms": "A Remote Desktop connection to an untrusted domain rejects smart-card credentials.",
+      "action": "Microsoft identifies the resolution in the linked servicing article.",
+      "source": "https://support.microsoft.com/en-us/servicing/os/windows-server/2021/09/september-27-2021-kb5005619-os-build-20348-261-preview",
+      "releases": [
+        {
+          "version": 2022,
+          "reportedIn": "KB5005619",
+          "fix": "KB5007254"
+        }
+      ],
+      "searchAliases": [
+        "KB5006699",
+        "KB5006745",
+        "KB5007205",
+        "KB5010796"
+      ]
+    },
+    {
+      "id": "servicing-ime-mbcs-order",
+      "title": "Japanese IME text appears out of order in multibyte applications",
+      "status": "Resolved",
+      "symptoms": "In an application using a multibyte character set, Japanese IME input can appear out of sequence or the cursor can jump.",
+      "action": "Microsoft identifies the resolution in the linked servicing article.",
+      "source": "https://support.microsoft.com/en-us/servicing/os/windows-server/2021/11/november-22-2021-kb5007254-os-build-20348-380-preview",
+      "releases": [
+        {
+          "version": 2022,
+          "reportedIn": "KB5007254",
+          "fix": "KB5009555"
+        }
+      ],
+      "searchAliases": [
+        "KB5008223",
+        "KB5010197"
+      ]
+    },
+    {
+      "id": "servicing-webview2-window",
+      "title": "WebView2 content renders outside the application window",
+      "status": "Resolved",
+      "symptoms": "Apps that embed WebView2 may draw local or downloaded content outside the window.",
+      "action": "Microsoft identifies the resolution in the linked servicing article.",
+      "source": "https://support.microsoft.com/en-us/servicing/os/windows-server/2022/03/march-22-2022-kb5011558-os-build-20348-617-preview",
+      "releases": [
+        {
+          "version": 2022,
+          "reportedIn": "KB5011558",
+          "resolution": "Known Issue Rollback"
+        }
+      ],
+      "searchAliases": []
+    },
+    {
+      "id": "servicing-ie-mode-modal",
+      "title": "An Edge IE mode tab hangs when a site opens a modal dialog",
+      "status": "Resolved",
+      "symptoms": "In Microsoft Edge, a site running in Internet Explorer mode can stop responding when it opens a dialog requiring user input.",
+      "action": "Microsoft identifies the resolution in the linked servicing article.",
+      "source": "https://support.microsoft.com/en-us/servicing/os/windows-server/2022/05/may-24-2022-kb5014021-os-build-20348-740-preview",
+      "releases": [
+        {
+          "version": 2022,
+          "reportedIn": "KB5014021",
+          "fix": "KB5016693"
+        }
+      ],
+      "searchAliases": [
+        "KB5014678",
+        "KB5014665",
+        "KB5015827",
+        "KB5015879",
+        "KB5016627"
+      ]
+    },
+    {
+      "id": "servicing-wsus-uup-types",
+      "title": "WSUS downloads updates but does not offer them to Windows 11 22H2 clients",
+      "status": "Historical listing",
+      "symptoms": "Windows 11 22H2 updates download to the WSUS server but do not reach clients. Microsoft points to the file types needed for on-premises Unified Update Platform delivery.",
+      "action": "No fixing update was verified in the reviewed evidence. A historical listing does not establish current impact.",
+      "source": "https://support.microsoft.com/en-us/servicing/os/windows-server/2023/02/february-14-2023-kb5022842-os-build-20348-1547",
+      "releases": [
+        {
+          "version": 2022,
+          "reportedIn": "KB5022842"
+        }
+      ],
+      "searchAliases": [
+        "KB5023705"
+      ]
+    },
+    {
+      "id": "servicing-esxi-secure-boot",
+      "title": "Server 2022 guests with Secure Boot fail to start on affected VMware ESXi hosts",
+      "status": "Resolved",
+      "symptoms": "With Secure Boot enabled, a Server 2022 guest on an affected ESXi version can fail to boot after the February 2023 update.",
+      "action": "Microsoft identifies the resolution in the linked servicing article.",
+      "source": "https://support.microsoft.com/en-us/servicing/os/windows-server/2023/02/february-14-2023-kb5022842-os-build-20348-1547",
+      "releases": [
+        {
+          "version": 2022,
+          "reportedIn": "KB5022842",
+          "fix": "KB5023705"
+        }
+      ],
+      "searchAliases": []
+    },
+    {
+      "id": "servicing-esxi-pnp-stop",
+      "title": "A Server 2022 guest stops with PNP DETECTED FATAL ERROR on VMware ESXi",
+      "status": "Resolved",
+      "symptoms": "A Server 2022 virtual machine on ESXi can show a blue screen with PNP DETECTED FATAL ERROR during startup after the October 2023 update.",
+      "action": "Microsoft identifies the resolution in the linked servicing article.",
+      "source": "https://support.microsoft.com/en-us/servicing/os/windows-server/2023/10/october-10-2023-kb5031364-os-build-20348-2031",
+      "releases": [
+        {
+          "version": 2022,
+          "reportedIn": "KB5031364",
+          "fix": "KB5032198"
+        }
+      ],
+      "searchAliases": []
+    },
+    {
+      "id": "servicing-chromium-white-screen",
+      "title": "Chromium browsers open a blank white window and stop responding",
+      "status": "Resolved",
+      "symptoms": "After KB5034129 a Chromium-based browser such as Edge can open to a white screen and hang.",
+      "action": "Microsoft identifies the resolution in the linked servicing article.",
+      "source": "https://support.microsoft.com/en-us/servicing/os/windows-server/2024/01/january-9-2024-kb5034129-os-build-20348-2227",
+      "releases": [
+        {
+          "version": 2022,
+          "reportedIn": "KB5034129",
+          "origin": "KB5034129",
+          "build": "20348.2227",
+          "fix": "KB5034770"
+        }
+      ],
+      "searchAliases": [
+        "msedge.exe"
+      ]
+    },
+    {
+      "id": "servicing-account-picture-change",
+      "title": "Changing the account profile picture can report an error",
+      "status": "Historical listing",
+      "symptoms": "Settings may report an error when changing the user profile picture.",
+      "action": "Microsoft later assessed the impact on this version as very limited or nonexistent; the article does not identify a fixing update.",
+      "source": "https://support.microsoft.com/en-us/servicing/os/windows-server/2024/04/april-9-2024-kb5036909-os-build-20348-2402",
+      "releases": [
+        {
+          "version": 2022,
+          "reportedIn": "KB5036909"
+        }
+      ],
+      "searchAliases": [
+        "0x80070520",
+        "KB5037782",
+        "KB5039227",
+        "KB5041054",
+        "KB5040437",
+        "KB5041160",
+        "KB5042881"
+      ]
+    },
+    {
+      "id": "servicing-synapse-recovery",
+      "title": "Azure Synapse serverless SQL databases enter Recovery pending",
+      "status": "Resolved",
+      "symptoms": "Some Azure Synapse serverless SQL databases remain in Recovery pending. The article highlights environments using customer-managed keys.",
+      "action": "Microsoft identifies the resolution in the linked servicing article.",
+      "source": "https://support.microsoft.com/en-us/servicing/os/windows-server/2024/06/june-11-2024-kb5039227-os-build-20348-2527",
+      "releases": [
+        {
+          "version": 2022,
+          "reportedIn": "KB5039227",
+          "fix": "KB5041054"
+        }
+      ],
+      "searchAliases": []
+    },
+    {
+      "id": "servicing-defender-ndr",
+      "title": "Microsoft 365 Defender stops reporting network detection data",
+      "status": "Resolved",
+      "symptoms": "Network Detection and Response may stop sending network telemetry to Microsoft 365 Defender.",
+      "action": "Microsoft identifies the resolution in the linked servicing article.",
+      "source": "https://support.microsoft.com/en-us/servicing/os/windows-server/2024/06/june-11-2024-kb5039227-os-build-20348-2527",
+      "releases": [
+        {
+          "version": 2022,
+          "reportedIn": "KB5039227",
+          "fix": "KB5041160"
+        }
+      ],
+      "searchAliases": [
+        "KB5041054",
+        "KB5040437"
+      ]
+    },
+    {
+      "id": "servicing-bcrypt-null-padding",
+      "title": "BCryptSignHash rejects RSA signing calls with null padding parameters",
+      "status": "Resolved",
+      "symptoms": "An RSA signature request to BCryptSignHash can return STATUS_INVALID_PARAMETER when the caller passes null padding parameters.",
+      "action": "Microsoft identifies the resolution in the linked servicing article.",
+      "source": "https://support.microsoft.com/en-us/servicing/os/windows-server/2024/06/june-20-2024-kb5041054-os-build-20348-2529-out-of-band",
+      "releases": [
+        {
+          "version": 2022,
+          "fix": "KB5041054"
+        }
+      ],
+      "searchAliases": [
+        "STATUS_INVALID_PARAMETER"
+      ]
+    },
+    {
+      "id": "servicing-kubernetes-pod-network",
+      "title": "Windows containers on Kubernetes lose external or pod-to-pod connectivity",
+      "status": "Resolved",
+      "symptoms": "Windows Server containers on Kubernetes may fail to communicate with other pods or reach external networks.",
+      "action": "Microsoft identifies the resolution in the linked servicing article.",
+      "source": "https://support.microsoft.com/en-us/servicing/os/windows-server/2024/07/july-9-2024-kb5040437-os-build-20348-2582",
+      "releases": [
+        {
+          "version": 2022,
+          "reportedIn": "KB5040437",
+          "fix": "KB5044281"
+        }
+      ],
+      "searchAliases": [
+        "KB5041160",
+        "KB5042881"
+      ]
+    },
+    {
+      "id": "servicing-sgrm-event-7023",
+      "title": "System Guard Runtime Monitor Broker logs Event 7023",
+      "status": "Resolved",
+      "symptoms": "Event Viewer can log System event 7023 for SgrmBroker.exe after the January 2025 update.",
+      "action": "Microsoft identifies the resolution in the linked servicing article.",
+      "source": "https://support.microsoft.com/en-us/servicing/os/windows-server/2025/01/january-14-2025-kb5049983-os-build-20348-3091",
+      "releases": [
+        {
+          "version": 2022,
+          "reportedIn": "KB5049983",
+          "fix": "KB5055526"
+        }
+      ],
+      "searchAliases": [
+        "SgrmBroker.exe",
+        "KB5052819",
+        "KB5051979",
+        "KB5053603",
+        "KB5058920"
+      ]
     }
   ],
   "fixes": {
@@ -2660,6 +3209,12 @@
       "build": "26100.33822",
       "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/11/kb5131080-windows-server-2025-security-update"
     },
+    "KB5131090": {
+      "date": "2026-11-10",
+      "type": "B",
+      "build": "20348.5870",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/11/kb5131090-windows-server-2022-security-update"
+    },
     "KB5131085": {
       "date": "2026-11-10",
       "type": "B",
@@ -2672,11 +3227,23 @@
       "build": "26100.33451",
       "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/09/kb5129235-windows-server-2025-update"
     },
+    "KB5129237": {
+      "date": "2026-09-14",
+      "type": "OOB",
+      "build": "20348.5631",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/09/kb5129237-windows-server-2022-update"
+    },
     "KB5129238": {
       "date": "2026-09-14",
       "type": "OOB",
       "build": "17763.9247",
       "url": "https://support.microsoft.com/en-us/servicing/os/windows-10/2026/09/kb5129238-windows-10-1809-update"
+    },
+    "KB5126655": {
+      "date": "2026-10-13",
+      "type": "B",
+      "build": "20348.5761",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/10/kb5126655-windows-server-2022-security-update"
     },
     "KB5120233": {
       "date": "2026-08-11",
@@ -2689,6 +3256,12 @@
       "type": "B",
       "build": "26100.33158",
       "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/07/july-14-2026-kb5099536-os-build-26100-33158"
+    },
+    "KB5099540": {
+      "date": "2026-07-14",
+      "type": "B",
+      "build": "20348.5386",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/07/july-14-2026-kb5099540-os-build-20348-5386"
     },
     "KB5099538": {
       "date": "2026-07-14",
@@ -2708,6 +3281,12 @@
       "build": "26100.32698",
       "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/04/april-19-2026-kb5091157-os-build-26100-32698-out-of-band"
     },
+    "KB5091575": {
+      "date": "2026-04-19",
+      "type": "OOB",
+      "build": "20348.5024",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/04/april-19-2026-kb5091575-os-build-20348-5024-out-of-band"
+    },
     "KB5091573": {
       "date": "2026-04-19",
       "type": "OOB",
@@ -2719,6 +3298,12 @@
       "type": "B",
       "build": "26100.32690",
       "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/04/april-14-2026-kb5082063-os-build-26100-32690"
+    },
+    "KB5082142": {
+      "date": "2026-04-14",
+      "type": "B",
+      "build": "20348.5020",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/04/april-14-2026-kb5082142-os-build-20348-5020"
     },
     "KB5082123": {
       "date": "2026-04-14",
@@ -2732,6 +3317,12 @@
       "build": "26100.32236",
       "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/01/january-24-2026-kb5078135-os-build-26100-32236-out-of-band"
     },
+    "KB5078136": {
+      "date": "2026-01-24",
+      "type": "OOB",
+      "build": "20348.4651",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/01/january-24-2026-kb5078136-os-build-20348-4651-out-of-band"
+    },
     "KB5078131": {
       "date": "2026-01-24",
       "type": "OOB",
@@ -2744,11 +3335,23 @@
       "build": "26100.32234",
       "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/01/january-17-2026-kb5077793-os-build-26100-32234-out-of-band"
     },
+    "KB5077800": {
+      "date": "2026-01-17",
+      "type": "OOB",
+      "build": "20348.4650",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/01/january-17-2026-kb5077800-os-build-20348-4650-out-of-band"
+    },
     "KB5077795": {
       "date": "2026-01-17",
       "type": "OOB",
       "build": "17763.8280",
       "url": "https://support.microsoft.com/en-us/servicing/os/windows-10/2026/01/january-17-2026-kb5077795-os-build-17763-8280-out-of-band"
+    },
+    "KB5075906": {
+      "date": "2026-02-10",
+      "type": "B",
+      "build": "20348.4773",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/02/february-10-2026-kb5075906-os-build-20348-4773"
     },
     "KB5075904": {
       "date": "2026-02-10",
@@ -3273,6 +3876,238 @@
       "type": "OOB",
       "build": "17763.9488",
       "url": "https://support.microsoft.com/en-us/servicing/os/windows-10/2026/11/kb5136490-windows-10-1809-update"
+    },
+    "KB5005619": {
+      "date": "2021-09-27",
+      "type": "C",
+      "build": "20348.261",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2021/09/september-27-2021-kb5005619-os-build-20348-261-preview"
+    },
+    "KB5006745": {
+      "date": "2021-10-26",
+      "type": "C",
+      "build": "20348.320",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2021/10/october-26-2021-kb5006745-os-build-20348-320-preview"
+    },
+    "KB5015879": {
+      "date": "2022-07-19",
+      "type": "C",
+      "build": "20348.859",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2022/07/july-19-2022-kb5015879-os-build-20348-859-preview"
+    },
+    "KB5007254": {
+      "date": "2021-11-22",
+      "type": "C",
+      "build": "20348.380",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2021/11/november-22-2021-kb5007254-os-build-20348-380-preview"
+    },
+    "KB5008223": {
+      "date": "2021-12-14",
+      "type": "B",
+      "build": "20348.405",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2021/12/december-14-2021-kb5008223-os-build-20348-405"
+    },
+    "KB5009555": {
+      "date": "2022-01-11",
+      "type": "B",
+      "build": "20348.469",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2022/01/january-11-2022-kb5009555-os-build-20348-469"
+    },
+    "KB5010197": {
+      "date": "2022-01-05",
+      "type": "OOB",
+      "build": "20348.407",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2022/01/january-5-2022-kb5010197-os-build-20348-407-out-of-band"
+    },
+    "KB5010796": {
+      "date": "2022-01-17",
+      "type": "OOB",
+      "build": "20348.473",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2022/01/january-17-2022-kb5010796-os-build-20348-473-out-of-band"
+    },
+    "KB5015013": {
+      "date": "2022-05-19",
+      "type": "OOB",
+      "build": "20348.709",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2022/05/may-19-2022-kb5015013-os-build-20348-709-out-of-band"
+    },
+    "KB5016693": {
+      "date": "2022-08-16",
+      "type": "C",
+      "build": "20348.946",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2022/08/august-16-2022-kb5016693-os-build-20348-946-preview"
+    },
+    "KB5014665": {
+      "date": "2022-06-23",
+      "type": "C",
+      "build": "20348.803",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2022/06/june-23-2022-kb5014665-os-build-20348-803-preview"
+    },
+    "KB5015827": {
+      "date": "2022-07-12",
+      "type": "B",
+      "build": "20348.825",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2022/07/july-12-2022-kb5015827-os-build-20348-825"
+    },
+    "KB5017381": {
+      "date": "2022-09-20",
+      "type": "C",
+      "build": "20348.1070",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2022/09/september-20-2022-kb5017381-os-build-20348-1070-preview"
+    },
+    "KB5018421": {
+      "date": "2022-10-11",
+      "type": "B",
+      "build": "20348.1129",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2022/10/october-11-2022-kb5018421-os-build-20348-1129"
+    },
+    "KB5018485": {
+      "date": "2022-10-25",
+      "type": "C",
+      "build": "20348.1194",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2022/10/october-25-2022-kb5018485-os-build-20348-1194-preview"
+    },
+    "KB5020436": {
+      "date": "2022-10-17",
+      "type": "OOB",
+      "build": "20348.1131",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2022/10/october-17-2022-kb5020436-os-build-20348-1131-out-of-band"
+    },
+    "KB5021656": {
+      "date": "2022-11-17",
+      "type": "OOB",
+      "build": "20348.1251",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2022/11/november-17-2022-kb5021656-os-build-20348-1251-out-of-band"
+    },
+    "KB5022291": {
+      "date": "2023-01-10",
+      "type": "B",
+      "build": "20348.1487",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2023/01/january-10-2023-kb5022291-os-build-20348-1487"
+    },
+    "KB5022553": {
+      "date": "2022-12-20",
+      "type": "OOB",
+      "build": "20348.1368",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2022/12/december-20-2022-kb5022553-os-build-20348-1368-out-of-band"
+    },
+    "KB5023705": {
+      "date": "2023-03-14",
+      "type": "B",
+      "build": "20348.1607",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2023/03/march-14-2023-kb5023705-os-build-20348-1607"
+    },
+    "KB5032198": {
+      "date": "2023-11-14",
+      "type": "B",
+      "build": "20348.2113",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2023/11/november-14-2023-kb5032198-os-build-20348-2113"
+    },
+    "KB5034770": {
+      "date": "2024-02-13",
+      "type": "B",
+      "build": "20348.2322",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2024/02/february-13-2024-kb5034770-os-build-20348-2322"
+    },
+    "KB5037422": {
+      "date": "2024-03-22",
+      "type": "OOB",
+      "build": "20348.2342",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2024/03/march-22-2024-kb5037422-os-build-20348-2342-out-of-band"
+    },
+    "KB5037782": {
+      "date": "2024-05-14",
+      "type": "B",
+      "build": "20348.2461",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2024/05/may-14-2024-kb5037782-os-build-20348-2461"
+    },
+    "KB5041054": {
+      "date": "2024-06-20",
+      "type": "OOB",
+      "build": "20348.2529",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2024/06/june-20-2024-kb5041054-os-build-20348-2529-out-of-band"
+    },
+    "KB5041160": {
+      "date": "2024-08-13",
+      "type": "B",
+      "build": "20348.2655",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2024/08/august-13-2024-kb5041160-os-build-20348-2655"
+    },
+    "KB5044281": {
+      "date": "2024-10-08",
+      "type": "B",
+      "build": "20348.2762",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2024/10/october-8-2024-kb5044281-os-build-20348-2762"
+    },
+    "KB5042881": {
+      "date": "2024-09-10",
+      "type": "B",
+      "build": "20348.2700",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2024/09/september-10-2024-kb5042881-os-build-20348-2700"
+    },
+    "KB5053603": {
+      "date": "2025-03-11",
+      "type": "B",
+      "build": "20348.3328",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2025/03/march-11-2025-kb5053603-os-build-20348-3328"
+    },
+    "KB5055526": {
+      "date": "2025-04-08",
+      "type": "B",
+      "build": "20348.3453",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2025/04/april-8-2025-kb5055526-os-build-20348-3453"
+    },
+    "KB5051979": {
+      "date": "2025-02-11",
+      "type": "B",
+      "build": "20348.3207",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2025/02/february-11-2025-kb5051979-os-build-20348-3207"
+    },
+    "KB5058920": {
+      "date": "2025-04-11",
+      "type": "OOB",
+      "build": "20348.3561",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2025/04/april-11-2025-kb5058920-os-build-20348-3561-out-of-band"
+    },
+    "KB5062572": {
+      "date": "2025-07-08",
+      "type": "B",
+      "build": "20348.3932",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2025/07/july-8-2025-kb5062572-os-build-20348-3932"
+    },
+    "KB5063880": {
+      "date": "2025-08-12",
+      "type": "B",
+      "build": "20348.4052",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2025/08/august-12-2025-kb5063880-os-build-20348-4052"
+    },
+    "KB5065432": {
+      "date": "2025-09-09",
+      "type": "B",
+      "build": "20348.4171",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2025/09/september-9-2025-kb5065432-os-build-20348-4171"
+    },
+    "KB5066359": {
+      "url": "https://support.microsoft.com/en-us/topic/e7476f72-c231-4014-bb45-bbbc97629be6",
+      "provenance": "Named by the Server servicing article; not in the release table."
+    },
+    "KB5066782": {
+      "date": "2025-10-14",
+      "type": "B",
+      "build": "20348.4294",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2025/10/october-14-2025-kb5066782-os-build-20348-4294"
+    },
+    "KB5087545": {
+      "date": "2026-05-12",
+      "type": "B",
+      "build": "20348.5139",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/05/may-12-2026-kb5087545-os-build-20348-5139"
+    },
+    "KB5136487": {
+      "date": "2026-11-13",
+      "type": "OOB",
+      "build": "20348.5873",
+      "url": "https://support.microsoft.com/en-us/servicing/os/windows-server/2026/11/kb5136487-windows-server-2022-update"
     }
   },
   "curatedReleases": {
@@ -3308,6 +4143,17 @@
         "role": "Hotpatch",
         "reportedIn": "KB5068966",
         "fix": "KB5073379"
+      },
+      {
+        "version": 2022,
+        "reportedIn": "KB5070884",
+        "origin": "KB5070884",
+        "build": "20348.4297"
+      },
+      {
+        "version": 2022,
+        "role": "Hotpatch",
+        "reportedIn": "KB5068840"
       }
     ],
     "msmq-december-permissions": [
@@ -3328,6 +4174,13 @@
         "origin": "KB5073379",
         "build": "26100.32230",
         "fix": "KB5077793"
+      },
+      {
+        "version": 2022,
+        "reportedIn": "KB5073457",
+        "origin": "KB5073457",
+        "build": "20348.4648",
+        "fix": "KB5077800"
       }
     ],
     "cloud-storage-app-hang": [
@@ -3340,6 +4193,11 @@
         "version": 2025,
         "reportedIn": "KB5077793",
         "fix": "KB5078135"
+      },
+      {
+        "version": 2022,
+        "reportedIn": "KB5073457",
+        "fix": "KB5078136"
       }
     ],
     "vsm-shutdown-restart": [
@@ -3347,6 +4205,11 @@
         "version": 2019,
         "reportedIn": "KB5073723",
         "fix": "KB5075904"
+      },
+      {
+        "version": 2022,
+        "reportedIn": "KB5073457",
+        "fix": "KB5075906"
       }
     ],
     "pam-dc-restart": [
@@ -3359,6 +4222,11 @@
         "version": 2025,
         "reportedIn": "KB5082063",
         "fix": "KB5091157"
+      },
+      {
+        "version": 2022,
+        "reportedIn": "KB5082142",
+        "fix": "KB5091575"
       }
     ],
     "recycle-bin-internal-name": [
@@ -3371,6 +4239,11 @@
         "version": 2025,
         "reportedIn": "KB5094125",
         "fix": "KB5099536"
+      },
+      {
+        "version": 2022,
+        "reportedIn": "KB5094128",
+        "fix": "KB5099540"
       }
     ],
     "usb-audio-code-10": [
@@ -3387,6 +4260,13 @@
         "partialFix": "KB5129235",
         "partialScope": "8-channel or 3D audio modes only",
         "fix": "KB5131080"
+      },
+      {
+        "version": 2022,
+        "reportedIn": "KB5122882",
+        "partialFix": "KB5129237",
+        "partialScope": "8-channel or 3D audio modes only",
+        "fix": "KB5126655"
       }
     ],
     "rds-september-update": [
@@ -3401,6 +4281,13 @@
         "version": 2025,
         "reportedIn": "KB5122871",
         "fix": "KB5129235"
+      },
+      {
+        "version": 2022,
+        "reportedIn": "KB5122882",
+        "origin": "KB5122882",
+        "build": "20348.5622",
+        "fix": "KB5129237"
       }
     ],
     "sql-linked-connections": [
@@ -3411,6 +4298,10 @@
       {
         "version": 2025,
         "reportedIn": "KB5126646"
+      },
+      {
+        "version": 2022,
+        "reportedIn": "KB5126655"
       }
     ],
     "exchange-owa-outbox": [
@@ -3423,6 +4314,11 @@
         "version": 2025,
         "reportedIn": "KB5126646",
         "fix": "KB5131080"
+      },
+      {
+        "version": 2022,
+        "reportedIn": "KB5126655",
+        "fix": "KB5131090"
       }
     ],
     "slmgr-invalid-parameter": [
@@ -3435,12 +4331,17 @@
         "version": 2025,
         "reportedIn": "KB5131080",
         "fix": "KB5136489"
+      },
+      {
+        "version": 2022,
+        "reportedIn": "KB5131090",
+        "fix": "KB5136487"
       }
     ]
   },
   "coverage": {
     "feed": "https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info",
-    "scope": "Published 17763 and 26100 release rows, including baseline and Hotpatch. This reads the available edition of each KB, not every prior revision. A shared client/server article is not independent confirmation of server impact.",
+    "scope": "Published 17763, 20348 and 26100 release rows, including baseline and Hotpatch. This reads the available edition of each KB, not every prior revision. A shared client/server article is not independent confirmation of server impact.",
     "method": "Known-issue sections plus OOB statements expressly identifying a known issue, not general improvements. Listed records without a verified fix are historical observations, not current unfixed advisories. Missing, failed, or unclassified sections are not evidence that no issues existed. Same-URL release rows share an article read.",
     "counts": {
       "2019": {
@@ -3458,6 +4359,23 @@
         "distinctArticleUrls": 173,
         "completeSections": 173,
         "reviewedReferrals": 0
+      },
+      "2022": {
+        "rows": 133,
+        "from": "2021-08-26",
+        "through": "2026-11-13",
+        "states": {
+          "none stated": 17,
+          "listed": 103,
+          "missing section": 12,
+          "baseline referral": 1
+        },
+        "observations": 232,
+        "oobFixStatements": 10,
+        "unreviewed": 0,
+        "distinctArticleUrls": 118,
+        "completeSections": 120,
+        "reviewedReferrals": 1
       },
       "2025": {
         "rows": 64,
@@ -3732,7 +4650,140 @@
       {"version":2025,"kb":"KB5131077","build":"26100.33730","type":"B","channel":"Hotpatch","date":"2026-11-10","url":"https://support.microsoft.com/help/5131077","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2025/2026/november-kb5131077-windows-server-2025-hotpatch-update","observations":[{"id":"wsus-sync-error-details"}],"evidenceDate":"2026-12-04"},
       {"version":2025,"kb":"KB5131080","build":"26100.33822","type":"B","channel":"LTSC","date":"2026-11-10","url":"https://support.microsoft.com/help/5131080","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/11/kb5131080-windows-server-2025-security-update","observations":[{"id":"sql-linked-connections"},{"id":"slmgr-invalid-parameter","fix":"KB5136489","terms":["0x80041008"]},{"id":"wsus-sync-error-details","origin":"KB5070881"}],"evidenceDate":"2026-12-04"},
       {"version":2019,"kb":"KB5136490","build":"17763.9488","type":"OOB","channel":"LTSC","date":"2026-11-13","url":"https://support.microsoft.com/help/5136490","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-10/2026/11/kb5136490-windows-10-1809-update","oobChecked":true,"observations":[{"id":"sql-linked-connections"}],"evidenceDate":"2026-12-04"},
-      {"version":2025,"kb":"KB5136489","build":"26100.33828","type":"OOB","channel":"LTSC","date":"2026-11-13","url":"https://support.microsoft.com/help/5136489","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/11/kb5136489-windows-server-2025-update","oobChecked":true,"observations":[{"id":"sql-linked-connections"},{"id":"wsus-sync-error-details","origin":"KB5070881"}],"evidenceDate":"2026-12-04"}
+      {"version":2025,"kb":"KB5136489","build":"26100.33828","type":"OOB","channel":"LTSC","date":"2026-11-13","url":"https://support.microsoft.com/help/5136489","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/11/kb5136489-windows-server-2025-update","oobChecked":true,"observations":[{"id":"sql-linked-connections"},{"id":"wsus-sync-error-details","origin":"KB5070881"}],"evidenceDate":"2026-12-04"},
+      {"version":2022,"kb":"KB5005104","build":"20348.202","type":"C","channel":"LTSC","date":"2021-08-26","url":"https://support.microsoft.com/help/5005104","state":"none stated","source":"https://support.microsoft.com/en-us/servicing/azure/stack-hci/update/2021/07/august-26-2021-public-preview-non-security-update-kb5005104","evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5005575","build":"20348.230","type":"B","channel":"LTSC","date":"2021-09-14","url":"https://support.microsoft.com/help/5005575","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2021/09/september-14-2021-kb5005575-os-build-20348-230","observations":[{"id":"servicing-print-http-driver","fix":"KB5005619"},{"id":"servicing-ipp-printer-install","fix":"KB5006745"},{"id":"servicing-print-time-zone-prompt","fix":"KB5006745"},{"id":"servicing-uwp-reset","fix":"KB5015879"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5005619","build":"20348.261","type":"C","channel":"LTSC","date":"2021-09-27","url":"https://support.microsoft.com/help/5005619","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2021/09/september-27-2021-kb5005619-os-build-20348-261-preview","observations":[{"id":"servicing-ipp-printer-install","origin":"KB5005575","fix":"KB5006745"},{"id":"servicing-print-server-properties","fix":"KB5006745"},{"id":"servicing-rdp-smartcard-domain","fix":"KB5007254"},{"id":"servicing-print-time-zone-prompt","fix":"KB5006745"},{"id":"servicing-uwp-reset","fix":"KB5015879"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5006699","build":"20348.288","type":"B","channel":"LTSC","date":"2021-10-12","url":"https://support.microsoft.com/help/5006699","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2021/10/october-12-2021-kb5006699-os-build-20348-288","observations":[{"id":"servicing-ipp-printer-install","origin":"KB5005575","fix":"KB5006745"},{"id":"servicing-print-server-properties","origin":"KB5005619","fix":"KB5006745"},{"id":"servicing-rdp-smartcard-domain","fix":"KB5007254"},{"id":"servicing-print-time-zone-prompt","fix":"KB5006745"},{"id":"servicing-print-rpc-client","fix":"KB5007254","terms":["0x000006e4","RPC_S_CANNOT_SUPPORT","0x0000007c","ERROR_INVALID_LEVEL","0x00000709","ERROR_INVALID_PRINTER_NAME"]},{"id":"servicing-uwp-reset","fix":"KB5015879"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5006745","build":"20348.320","type":"C","channel":"LTSC","date":"2021-10-26","url":"https://support.microsoft.com/help/5006745","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2021/10/october-26-2021-kb5006745-os-build-20348-320-preview","observations":[{"id":"servicing-rdp-smartcard-domain","fix":"KB5007254"},{"id":"servicing-print-rpc-client","fix":"KB5007254","terms":["0x000006e4","RPC_S_CANNOT_SUPPORT","0x0000007c","ERROR_INVALID_LEVEL","0x00000709","ERROR_INVALID_PRINTER_NAME"]},{"id":"servicing-defender-core-start","fix":"KB5008223"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5007205","build":"20348.350","type":"B","channel":"LTSC","date":"2021-11-09","url":"https://support.microsoft.com/help/5007205","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2021/11/november-9-2021-kb5007205-os-build-20348-350","observations":[{"id":"servicing-rdp-smartcard-domain","fix":"KB5007254"},{"id":"servicing-print-rpc-client","fix":"KB5007254","terms":["0x000006e4","RPC_S_CANNOT_SUPPORT","0x0000007c","ERROR_INVALID_LEVEL","0x00000709","ERROR_INVALID_PRINTER_NAME"]},{"id":"servicing-msi-repair","fix":"KB5007254"},{"id":"servicing-defender-core-start","fix":"KB5008223"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5007254","build":"20348.380","type":"C","channel":"LTSC","date":"2021-11-22","url":"https://support.microsoft.com/help/5007254","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2021/11/november-22-2021-kb5007254-os-build-20348-380-preview","observations":[{"id":"servicing-defender-core-start","fix":"KB5008223"},{"id":"servicing-ime-mbcs-order","fix":"KB5009555"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5008223","build":"20348.405","type":"B","channel":"LTSC","date":"2021-12-14","url":"https://support.microsoft.com/help/5008223","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2021/12/december-14-2021-kb5008223-os-build-20348-405","observations":[{"id":"servicing-rdp-black-2021","fix":"KB5010197"},{"id":"servicing-ime-mbcs-order","fix":"KB5009555"},{"id":"servicing-uwp-reset","fix":"KB5015879"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5010197","build":"20348.407","type":"OOB","channel":"LTSC","date":"2022-01-05","url":"https://support.microsoft.com/help/5010197","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/01/january-5-2022-kb5010197-os-build-20348-407-out-of-band","oobChecked":true,"observations":[{"id":"servicing-ime-mbcs-order","fix":"KB5009555"},{"id":"servicing-rdp-black-2021","kind":"explicit OOB fix","fix":"KB5010197"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5009555","build":"20348.469","type":"B","channel":"LTSC","date":"2022-01-11","url":"https://support.microsoft.com/help/5009555","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/01/january-11-2022-kb5009555-os-build-20348-469","observations":[{"id":"servicing-ipsec-vendor-id","fix":"KB5010796"},{"id":"servicing-dc-restart-jan22","fix":"KB5010796","terms":["Lsass.exe"]},{"id":"servicing-dotnet-forest-trust","terms":["0xc0000005"]}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5010796","build":"20348.473","type":"OOB","channel":"LTSC","date":"2022-01-17","url":"https://support.microsoft.com/help/5010796","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/01/january-17-2022-kb5010796-os-build-20348-473-out-of-band","oobChecked":true,"observations":[{"id":"servicing-rdp-smartcard-domain","resolution":"Known Issue Rollback"},{"id":"servicing-dotnet-forest-trust","terms":["0xc0000005"]},{"id":"servicing-ipsec-vendor-id","kind":"explicit OOB fix","fix":"KB5010796"},{"id":"servicing-dc-restart-jan22","kind":"explicit OOB fix","fix":"KB5010796"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5009608","build":"20348.502","type":"C","channel":"LTSC","date":"2022-01-25","url":"https://support.microsoft.com/help/5009608","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/01/january-25-2022-kb5009608-os-build-20348-502-preview","observations":[{"id":"servicing-dotnet-forest-trust","terms":["0xc0000005"]},{"id":"servicing-uwp-reset","fix":"KB5015879"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5010354","build":"20348.524","type":"B","channel":"LTSC","date":"2022-02-08","url":"https://support.microsoft.com/help/5010354","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/02/february-8-2022-kb5010354-os-build-20348-524","observations":[{"id":"servicing-dotnet-forest-trust","terms":["0xc0000005"]}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5010421","build":"20348.558","type":"C","channel":"LTSC","date":"2022-02-15","url":"https://support.microsoft.com/help/5010421","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/02/february-15-2022-kb5010421-os-build-20348-558-preview","observations":[{"id":"servicing-dotnet-forest-trust","terms":["0xc0000005"]}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5011497","build":"20348.587","type":"B","channel":"LTSC","date":"2022-03-08","url":"https://support.microsoft.com/help/5011497","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/03/march-8-2022-kb5011497-os-build-20348-587","observations":[{"id":"servicing-dotnet-forest-trust","terms":["0xc0000005"]}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5011558","build":"20348.617","type":"C","channel":"LTSC","date":"2022-03-22","url":"https://support.microsoft.com/help/5011558","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/03/march-22-2022-kb5011558-os-build-20348-617-preview","observations":[{"id":"servicing-dotnet-forest-trust","terms":["0xc0000005"]},{"id":"servicing-webview2-window","resolution":"Known Issue Rollback"},{"id":"servicing-uwp-reset","fix":"KB5015879"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5012604","build":"20348.643","type":"B","channel":"LTSC","date":"2022-04-12","url":"https://support.microsoft.com/help/5012604","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/04/april-12-2022-kb5012604-os-build-20348-643","observations":[{"id":"servicing-dotnet-forest-trust","terms":["0xc0000005"]}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5012637","build":"20348.681","type":"C","channel":"LTSC","date":"2022-04-25","url":"https://support.microsoft.com/help/5012637","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/04/april-25-2022-kb5012637-os-build-20348-681-preview","observations":[{"id":"servicing-dotnet-forest-trust","terms":["0xc0000005"]}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5013944","build":"20348.707","type":"B","channel":"LTSC","date":"2022-05-10","url":"https://support.microsoft.com/help/5013944","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/05/may-10-2022-kb5013944-os-build-20348-707","observations":[{"id":"servicing-machine-cert-may22","fix":"KB5015013"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5015013","build":"20348.709","type":"OOB","channel":"LTSC","date":"2022-05-19","url":"https://support.microsoft.com/help/5015013","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/05/may-19-2022-kb5015013-os-build-20348-709-out-of-band","oobChecked":true,"observations":[{"id":"servicing-uwp-reset","fix":"KB5015879"},{"id":"servicing-machine-cert-may22","kind":"explicit OOB fix","fix":"KB5015013"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5014021","build":"20348.740","type":"C","channel":"LTSC","date":"2022-05-24","url":"https://support.microsoft.com/help/5014021","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/05/may-24-2022-kb5014021-os-build-20348-740-preview","observations":[{"id":"servicing-ie-mode-modal","fix":"KB5016693"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5014678","build":"20348.768","type":"B","channel":"LTSC","date":"2022-06-14","url":"https://support.microsoft.com/help/5014678","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/06/june-14-2022-kb5014678-os-build-20348-768","observations":[{"id":"servicing-hotspot-host-disconnect","fix":"KB5014665"},{"id":"servicing-rras-forwarding","fix":"KB5014665"},{"id":"servicing-ie-mode-modal","fix":"KB5016693"},{"id":"servicing-dsc-credential","fix":"KB5015827"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5014665","build":"20348.803","type":"C","channel":"LTSC","date":"2022-06-23","url":"https://support.microsoft.com/help/5014665","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/06/june-23-2022-kb5014665-os-build-20348-803-preview","observations":[{"id":"servicing-ie-mode-modal","fix":"KB5016693"},{"id":"servicing-dsc-credential","fix":"KB5015827"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5015827","build":"20348.825","type":"B","channel":"LTSC","date":"2022-07-12","url":"https://support.microsoft.com/help/5015827","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/07/july-12-2022-kb5015827-os-build-20348-825","observations":[{"id":"servicing-ie-mode-modal","fix":"KB5016693"},{"id":"servicing-uwp-reset","fix":"KB5015879"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5015879","build":"20348.859","type":"C","channel":"LTSC","date":"2022-07-19","url":"https://support.microsoft.com/help/5015879","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/07/july-19-2022-kb5015879-os-build-20348-859-preview","observations":[{"id":"servicing-ie-mode-modal","fix":"KB5016693"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5016627","build":"20348.887","type":"B","channel":"LTSC","date":"2022-08-09","url":"https://support.microsoft.com/help/5016627","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/08/august-9-2022-kb5016627-os-build-20348-887","observations":[{"id":"servicing-ie-mode-modal","fix":"KB5016693"},{"id":"servicing-chile-dst","fix":"KB5017381"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5016693","build":"20348.946","type":"C","channel":"LTSC","date":"2022-08-16","url":"https://support.microsoft.com/help/5016693","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/08/august-16-2022-kb5016693-os-build-20348-946-preview","observations":[{"id":"servicing-chile-dst","fix":"KB5017381"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5017316","build":"20348.1006","type":"B","channel":"LTSC","date":"2022-09-13","url":"https://support.microsoft.com/help/5017316","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/09/september-13-2022-kb5017316-os-build-20348-1006","observations":[{"id":"servicing-chile-dst","fix":"KB5017381"},{"id":"servicing-gpp-file-copy","fix":"KB5018421"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5017381","build":"20348.1070","type":"C","channel":"LTSC","date":"2022-09-20","url":"https://support.microsoft.com/help/5017381","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/09/september-20-2022-kb5017381-os-build-20348-1070-preview","observations":[{"id":"servicing-gpp-file-copy","fix":"KB5018421"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5018421","build":"20348.1129","type":"B","channel":"LTSC","date":"2022-10-11","url":"https://support.microsoft.com/help/5018421","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/10/october-11-2022-kb5018421-os-build-20348-1129","observations":[{"id":"servicing-jordan-dst","fix":"KB5018485"},{"id":"servicing-domain-account-reuse","guidance":"KB5020276"},{"id":"servicing-tls-partial-record","fix":"KB5020436","terms":["SEC_E_ILLEGAL_MESSAGE"]}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5020436","build":"20348.1131","type":"OOB","channel":"LTSC","date":"2022-10-17","url":"https://support.microsoft.com/help/5020436","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/10/october-17-2022-kb5020436-os-build-20348-1131-out-of-band","oobChecked":true,"observations":[{"id":"servicing-jordan-dst","fix":"KB5018485"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5018485","build":"20348.1194","type":"C","channel":"LTSC","date":"2022-10-25","url":"https://support.microsoft.com/help/5018485","state":"none stated","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/10/october-25-2022-kb5018485-os-build-20348-1194-preview","evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5019081","build":"20348.1249","type":"B","channel":"LTSC","date":"2022-11-08","url":"https://support.microsoft.com/help/5019081","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/11/november-8-2022-kb5019081-os-build-20348-1249","observations":[{"id":"servicing-kerberos-nov22","fix":"KB5021656","terms":["Event ID 14"]},{"id":"servicing-odbc-sqlsrv32","fix":"KB5022291","terms":["sqlsrv32.dll"]}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5021656","build":"20348.1251","type":"OOB","channel":"LTSC","date":"2022-11-17","url":"https://support.microsoft.com/help/5021656","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/11/november-17-2022-kb5021656-os-build-20348-1251-out-of-band","oobChecked":true,"observations":[{"id":"servicing-odbc-sqlsrv32","fix":"KB5022291","terms":["sqlsrv32.dll"]},{"id":"servicing-kerberos-nov22","kind":"explicit OOB fix","fix":"KB5021656"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5020032","build":"20348.1311","type":"C","channel":"LTSC","date":"2022-11-22","url":"https://support.microsoft.com/help/5020032","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/11/november-22-2022-kb5020032-os-build-20348-1311-preview","observations":[{"id":"servicing-odbc-sqlsrv32","fix":"KB5022291","terms":["sqlsrv32.dll"]}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5021249","build":"20348.1366","type":"B","channel":"LTSC","date":"2022-12-13","url":"https://support.microsoft.com/help/5021249","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/12/december-13-2022-kb5021249-os-build-20348-1366","observations":[{"id":"servicing-odbc-sqlsrv32","fix":"KB5022291","terms":["sqlsrv32.dll"]},{"id":"servicing-vmm-sdn-nic","fix":"KB5022553"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5022553","build":"20348.1368","type":"OOB","channel":"LTSC","date":"2022-12-20","url":"https://support.microsoft.com/help/5022553","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2022/12/december-20-2022-kb5022553-os-build-20348-1368-out-of-band","oobChecked":true,"observations":[{"id":"servicing-odbc-sqlsrv32","fix":"KB5022291","terms":["sqlsrv32.dll"]}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5022291","build":"20348.1487","type":"B","channel":"LTSC","date":"2023-01-10","url":"https://support.microsoft.com/help/5022291","state":"none stated","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2023/01/january-10-2023-kb5022291-os-build-20348-1487","evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5022842","build":"20348.1547","type":"B","channel":"LTSC","date":"2023-02-14","url":"https://support.microsoft.com/help/5022842","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2023/02/february-14-2023-kb5022842-os-build-20348-1547","observations":[{"id":"servicing-wsus-uup-types"},{"id":"servicing-esxi-secure-boot","fix":"KB5023705"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5023705","build":"20348.1607","type":"B","channel":"LTSC","date":"2023-03-14","url":"https://support.microsoft.com/help/5023705","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2023/03/march-14-2023-kb5023705-os-build-20348-1607","observations":[{"id":"servicing-wsus-uup-types"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5025230","build":"20348.1668","type":"B","channel":"LTSC","date":"2023-04-11","url":"https://support.microsoft.com/help/5025230","state":"none stated","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2023/04/april-11-2023-kb5025230-os-build-20348-1668","evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5026370","build":"20348.1726","type":"B","channel":"LTSC","date":"2023-05-09","url":"https://support.microsoft.com/help/5026370","state":"none stated","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2023/05/may-9-2023-kb5026370-os-build-20348-1726","evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5027225","build":"20348.1787","type":"B","channel":"LTSC","date":"2023-06-13","url":"https://support.microsoft.com/help/5027225","state":"none stated","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2023/06/june-13-2023-kb5027225-os-build-20348-1787","evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5028171","build":"20348.1850","type":"B","channel":"LTSC","date":"2023-07-11","url":"https://support.microsoft.com/help/5028171","state":"none stated","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2023/07/july-11-2023-kb5028171-os-build-20348-1850","evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5029250","build":"20348.1906","type":"B","channel":"LTSC","date":"2023-08-08","url":"https://support.microsoft.com/help/5029250","state":"none stated","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2023/08/august-8-2023-kb5029250-os-build-20348-1906","evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5030216","build":"20348.1970","type":"B","channel":"LTSC","date":"2023-09-12","url":"https://support.microsoft.com/help/5030216","state":"none stated","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2023/09/september-12-2023-kb5030216-os-build-20348-1970","evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5031364","build":"20348.2031","type":"B","channel":"LTSC","date":"2023-10-10","url":"https://support.microsoft.com/help/5031364","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2023/10/october-10-2023-kb5031364-os-build-20348-2031","observations":[{"id":"servicing-esxi-pnp-stop","fix":"KB5032198"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5032198","build":"20348.2113","type":"B","channel":"LTSC","date":"2023-11-14","url":"https://support.microsoft.com/help/5032198","state":"none stated","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2023/11/november-14-2023-kb5032198-os-build-20348-2113","evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5033118","build":"20348.2159","type":"B","channel":"LTSC","date":"2023-12-12","url":"https://support.microsoft.com/help/5033118","state":"none stated","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2023/12/december-12-2023-kb5033118-os-build-20348-2159","evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5034129","build":"20348.2227","type":"B","channel":"LTSC","date":"2024-01-09","url":"https://support.microsoft.com/help/5034129","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2024/01/january-9-2024-kb5034129-os-build-20348-2227","observations":[{"id":"servicing-chromium-white-screen","origin":"KB5034129","fix":"KB5034770","terms":["msedge.exe"]}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5034129","build":"20348.2227","type":"B","channel":"Baseline (Restart)","date":"2024-01-09","url":"https://support.microsoft.com/help/5034129","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2024/01/january-9-2024-kb5034129-os-build-20348-2227","observations":[{"id":"servicing-chromium-white-screen","origin":"KB5034129","fix":"KB5034770","terms":["msedge.exe"]}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5034860","build":"20348.2277","type":"B","channel":"Hotpatch","date":"2024-02-13","url":"https://support.microsoft.com/help/5034860","state":"missing section","source":"https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2022/2024/february-13-2024-hotpatch-kb5034860-os-build-20348-2277"},
+      {"version":2022,"kb":"KB5034770","build":"20348.2322","type":"B","channel":"LTSC","date":"2024-02-13","url":"https://support.microsoft.com/help/5034770","state":"none stated","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2024/02/february-13-2024-kb5034770-os-build-20348-2322","evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5035959","build":"20348.2333","type":"B","channel":"Hotpatch","date":"2024-03-12","url":"https://support.microsoft.com/help/5035959","state":"missing section","source":"https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2022/2024/march-12-2024-hotpatch-kb5035959-os-build-20348-2333"},
+      {"version":2022,"kb":"KB5035857","build":"20348.2340","type":"B","channel":"LTSC","date":"2024-03-12","url":"https://support.microsoft.com/help/5035857","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2024/03/march-12-2024-kb5035857-os-build-20348-2340","observations":[{"id":"servicing-lsass-leak-2024","fix":"KB5037422"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5037422","build":"20348.2342","type":"OOB","channel":"LTSC","date":"2024-03-22","url":"https://support.microsoft.com/help/5037422","state":"none stated","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2024/03/march-22-2024-kb5037422-os-build-20348-2342-out-of-band","oobChecked":true,"observations":[{"id":"servicing-lsass-leak-2024","kind":"explicit OOB fix","origin":"KB5035857","fix":"KB5037422"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5036909","build":"20348.2402","type":"B","channel":"LTSC","date":"2024-04-09","url":"https://support.microsoft.com/help/5036909","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2024/04/april-9-2024-kb5036909-os-build-20348-2402","observations":[{"id":"servicing-account-picture-change","terms":["0x80070520"]},{"id":"servicing-vpn-apr24","fix":"KB5037782"},{"id":"servicing-dc-ntlm-traffic","fix":"KB5037782"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5036909","build":"20348.2402","type":"B","channel":"Baseline (Restart)","date":"2024-04-09","url":"https://support.microsoft.com/help/5036909","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2024/04/april-9-2024-kb5036909-os-build-20348-2402","observations":[{"id":"servicing-account-picture-change","terms":["0x80070520"]},{"id":"servicing-vpn-apr24","fix":"KB5037782"},{"id":"servicing-dc-ntlm-traffic","fix":"KB5037782"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5037848","build":"20348.2458","type":"B","channel":"Hotpatch","date":"2024-05-14","url":"https://support.microsoft.com/help/5037848","state":"missing section","source":"https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2022/2024/may-14-2024-hotpatch-kb5037848-os-build-20348-2458"},
+      {"version":2022,"kb":"KB5037782","build":"20348.2461","type":"B","channel":"LTSC","date":"2024-05-14","url":"https://support.microsoft.com/help/5037782","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2024/05/may-14-2024-kb5037782-os-build-20348-2461","observations":[{"id":"servicing-account-picture-change","terms":["0x80070520"]}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5039330","build":"20348.2522","type":"B","channel":"Hotpatch","date":"2024-06-11","url":"https://support.microsoft.com/help/5039330","state":"missing section","source":"https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2022/2024/june-11-2024-hotpatch-kb5039330-os-build-20348-2522"},
+      {"version":2022,"kb":"KB5039227","build":"20348.2527","type":"B","channel":"LTSC","date":"2024-06-11","url":"https://support.microsoft.com/help/5039227","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2024/06/june-11-2024-kb5039227-os-build-20348-2527","observations":[{"id":"servicing-account-picture-change","terms":["0x80070520"]},{"id":"servicing-synapse-recovery","fix":"KB5041054"},{"id":"servicing-defender-ndr","fix":"KB5041160"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5041054","build":"20348.2529","type":"OOB","channel":"LTSC","date":"2024-06-20","url":"https://support.microsoft.com/help/5041054","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2024/06/june-20-2024-kb5041054-os-build-20348-2529-out-of-band","oobChecked":true,"observations":[{"id":"servicing-account-picture-change","terms":["0x80070520"]},{"id":"servicing-defender-ndr","fix":"KB5041160"},{"id":"servicing-bcrypt-null-padding","kind":"explicit OOB fix","fix":"KB5041054","terms":["STATUS_INVALID_PARAMETER"]}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5040437","build":"20348.2582","type":"B","channel":"LTSC","date":"2024-07-09","url":"https://support.microsoft.com/help/5040437","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2024/07/july-9-2024-kb5040437-os-build-20348-2582","observations":[{"id":"servicing-account-picture-change","terms":["0x80070520"]},{"id":"servicing-defender-ndr","fix":"KB5041160"},{"id":"servicing-bitlocker-jul24","fix":"KB5041160"},{"id":"servicing-rdg-rpc-http","fix":"KB5044281","terms":["0xc0000005"]},{"id":"servicing-kubernetes-pod-network","fix":"KB5044281"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5040437","build":"20348.2582","type":"B","channel":"Baseline (Restart)","date":"2024-07-09","url":"https://support.microsoft.com/help/5040437","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2024/07/july-9-2024-kb5040437-os-build-20348-2582","observations":[{"id":"servicing-account-picture-change","terms":["0x80070520"]},{"id":"servicing-defender-ndr","fix":"KB5041160"},{"id":"servicing-bitlocker-jul24","fix":"KB5041160"},{"id":"servicing-rdg-rpc-http","fix":"KB5044281","terms":["0xc0000005"]},{"id":"servicing-kubernetes-pod-network","fix":"KB5044281"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5041160","build":"20348.2655","type":"B","channel":"LTSC","date":"2024-08-13","url":"https://support.microsoft.com/help/5041160","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2024/08/august-13-2024-kb5041160-os-build-20348-2655","observations":[{"id":"servicing-account-picture-change","terms":["0x80070520"]},{"id":"servicing-rdg-rpc-http","fix":"KB5044281","terms":["0xc0000005"]},{"id":"servicing-sbat-linux","fix":"KB5042881"},{"id":"servicing-kubernetes-pod-network","fix":"KB5044281"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5041160","build":"20348.2655","type":"*","channel":"Baseline (Restart)","date":"2024-08-13","url":"https://support.microsoft.com/help/5041160","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2024/08/august-13-2024-kb5041160-os-build-20348-2655","observations":[{"id":"servicing-account-picture-change","terms":["0x80070520"]},{"id":"servicing-rdg-rpc-http","fix":"KB5044281","terms":["0xc0000005"]},{"id":"servicing-sbat-linux","fix":"KB5042881"},{"id":"servicing-kubernetes-pod-network","fix":"KB5044281"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5042880","build":"20348.2695","type":"B","channel":"Hotpatch","date":"2024-09-10","url":"https://support.microsoft.com/help/5042880","state":"missing section","source":"https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2022/2024/september-10-2024-hotpatch-kb5042880-os-build-20348-2695"},
+      {"version":2022,"kb":"KB5042881","build":"20348.2700","type":"B","channel":"LTSC","date":"2024-09-10","url":"https://support.microsoft.com/help/5042881","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2024/09/september-10-2024-kb5042881-os-build-20348-2700","observations":[{"id":"servicing-account-picture-change","terms":["0x80070520"]},{"id":"servicing-rdg-rpc-http","fix":"KB5044281","terms":["0xc0000005"]},{"id":"servicing-kubernetes-pod-network","fix":"KB5044281"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5044281","build":"20348.2762","type":"B","channel":"LTSC","date":"2024-10-08","url":"https://support.microsoft.com/help/5044281","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2024/10/october-8-2024-kb5044281-os-build-20348-2762","observations":[{"id":"servicing-openssh-service","fix":"KB5053603","terms":["sshd.exe"]}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5044281","build":"20348.2762","type":"B","channel":"Baseline (Restart)","date":"2024-10-08","url":"https://support.microsoft.com/help/5044281","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2024/10/october-8-2024-kb5044281-os-build-20348-2762","observations":[{"id":"servicing-openssh-service","fix":"KB5053603","terms":["sshd.exe"]}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5046698","build":"20348.2819","type":"B","channel":"Hotpatch","date":"2024-11-12","url":"https://support.microsoft.com/help/5046698","state":"missing section","source":"https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2022/2024/november-12-2024-hotpatch-kb5046698-os-build-20348-2819"},
+      {"version":2022,"kb":"KB5046616","build":"20348.2849","type":"B","channel":"LTSC","date":"2024-11-12","url":"https://support.microsoft.com/help/5046616","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2024/11/november-12-2024-kb5046616-os-build-20348-2849","observations":[{"id":"servicing-openssh-service","fix":"KB5053603","terms":["sshd.exe"]}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5048800","build":"20348.2908","type":"B","channel":"Hotpatch","date":"2024-12-10","url":"https://support.microsoft.com/help/5048800","state":"missing section","source":"https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2022/2024/december-10-2024-hotpatch-kb5048800-os-build-20348-2908"},
+      {"version":2022,"kb":"KB5048654","build":"20348.2966","type":"B","channel":"LTSC","date":"2024-12-10","url":"https://support.microsoft.com/help/5048654","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2024/12/december-10-2024-kb5048654-os-build-20348-2966","observations":[{"id":"servicing-openssh-service","fix":"KB5053603","terms":["sshd.exe"]}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5049983","build":"20348.3091","type":"B","channel":"LTSC","date":"2025-01-14","url":"https://support.microsoft.com/help/5049983","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2025/01/january-14-2025-kb5049983-os-build-20348-3091","observations":[{"id":"servicing-openssh-service","fix":"KB5053603","terms":["sshd.exe"]},{"id":"servicing-citrix-recording-agent"},{"id":"servicing-sgrm-event-7023","fix":"KB5055526","terms":["SgrmBroker.exe"]},{"id":"servicing-usb-dac-jan25","fix":"KB5051979"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5049983","build":"20348.3091","type":"B","channel":"Baseline (Restart)","date":"2025-01-14","url":"https://support.microsoft.com/help/5049983","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2025/01/january-14-2025-kb5049983-os-build-20348-3091","observations":[{"id":"servicing-openssh-service","fix":"KB5053603","terms":["sshd.exe"]},{"id":"servicing-citrix-recording-agent"},{"id":"servicing-sgrm-event-7023","fix":"KB5055526","terms":["SgrmBroker.exe"]},{"id":"servicing-usb-dac-jan25","fix":"KB5051979"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5052819","build":"20348.3095","type":"OOB","channel":"LTSC","date":"2025-01-18","url":"https://support.microsoft.com/help/5052819","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2025/01/january-18-2025-kb5052819-os-build-20348-3095-out-of-band","oobChecked":true,"observations":[{"id":"servicing-openssh-service","fix":"KB5053603","terms":["sshd.exe"]},{"id":"servicing-citrix-recording-agent"},{"id":"servicing-sgrm-event-7023","fix":"KB5055526","terms":["SgrmBroker.exe"]}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5052106","build":"20348.3148","type":"B","channel":"Hotpatch","date":"2025-02-11","url":"https://support.microsoft.com/help/5052106","state":"missing section","source":"https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2022/2025/february-11-2025-hotpatch-kb5052106-os-build-20348-3148"},
+      {"version":2022,"kb":"KB5051979","build":"20348.3207","type":"B","channel":"LTSC","date":"2025-02-11","url":"https://support.microsoft.com/help/5051979","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2025/02/february-11-2025-kb5051979-os-build-20348-3207","observations":[{"id":"servicing-openssh-service","fix":"KB5053603","terms":["sshd.exe"]},{"id":"servicing-citrix-recording-agent"},{"id":"servicing-sgrm-event-7023","fix":"KB5055526","terms":["SgrmBroker.exe"]}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5053638","build":"20348.3270","type":"B","channel":"Hotpatch","date":"2025-03-11","url":"https://support.microsoft.com/help/5053638","state":"missing section","source":"https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2022/2025/march-11-2025-hotpatch-kb5053638-os-build-20348-3270"},
+      {"version":2022,"kb":"KB5053603","build":"20348.3328","type":"B","channel":"LTSC","date":"2025-03-11","url":"https://support.microsoft.com/help/5053603","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2025/03/march-11-2025-kb5053603-os-build-20348-3328","observations":[{"id":"servicing-citrix-recording-agent"},{"id":"servicing-sgrm-event-7023","fix":"KB5055526","terms":["SgrmBroker.exe"]}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5055526","build":"20348.3453","type":"B","channel":"LTSC","date":"2025-04-08","url":"https://support.microsoft.com/help/5055526","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2025/04/april-8-2025-kb5055526-os-build-20348-3453","observations":[{"id":"servicing-citrix-recording-agent"},{"id":"servicing-sgrm-event-7023","fix":"KB5055526","terms":["SgrmBroker.exe"]},{"id":"servicing-audit-policy-display","fix":"KB5058920"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5055526","build":"20348.3453","type":"B","channel":"Baseline (Restart)","date":"2025-04-08","url":"https://support.microsoft.com/help/5055526","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2025/04/april-8-2025-kb5055526-os-build-20348-3453","observations":[{"id":"servicing-citrix-recording-agent"},{"id":"servicing-sgrm-event-7023","fix":"KB5055526","terms":["SgrmBroker.exe"]},{"id":"servicing-audit-policy-display","fix":"KB5058920"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5058920","build":"20348.3561","type":"OOB","channel":"LTSC","date":"2025-04-11","url":"https://support.microsoft.com/help/5058920","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2025/04/april-11-2025-kb5058920-os-build-20348-3561-out-of-band","oobChecked":true,"observations":[{"id":"servicing-citrix-recording-agent"},{"id":"servicing-sgrm-event-7023","fix":"KB5055526","terms":["SgrmBroker.exe"]},{"id":"servicing-audit-policy-display","kind":"explicit OOB fix","fix":"KB5058920"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5059092","build":"20348.3566","type":"OOB","channel":"LTSC","date":"2025-04-16","url":"https://support.microsoft.com/help/5059092","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2025/04/april-16-2025-kb5059092-os-build-20348-3566-out-of-band","oobChecked":true,"observations":[{"id":"servicing-citrix-recording-agent"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5058500","build":"20348.3630","type":"B","channel":"Hotpatch","date":"2025-05-13","url":"https://support.microsoft.com/help/5058500","state":"missing section","source":"https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2022/2025/may-13-2025-hotpatch-kb5058500-os-build-20348-3630"},
+      {"version":2022,"kb":"KB5058385","build":"20348.3692","type":"B","channel":"LTSC","date":"2025-05-13","url":"https://support.microsoft.com/help/5058385","state":"none stated","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2025/05/may-13-2025-kb5058385-os-build-20348-3692","evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5061906","build":"20348.3695","type":"OOB","channel":"LTSC","date":"2025-05-23","url":"https://support.microsoft.com/help/5061906","state":"none stated","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2025/05/may-23-2025-kb5061906-os-build-20348-3695-out-of-band","oobChecked":true,"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5060525","build":"20348.3745","type":"B","channel":"Hotpatch","date":"2025-06-10","url":"https://support.microsoft.com/help/5060525","state":"missing section","source":"https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2022/2025/june-10-2025-hotpatch-kb5060525-os-build-20348-3745"},
+      {"version":2022,"kb":"KB5060526","build":"20348.3807","type":"B","channel":"LTSC","date":"2025-06-10","url":"https://support.microsoft.com/help/5060526","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2025/06/june-10-2025-kb5060526-os-build-20348-3807","observations":[{"id":"servicing-dhcp-renewal","fix":"KB5062572"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5062572","build":"20348.3932","type":"B","channel":"LTSC","date":"2025-07-08","url":"https://support.microsoft.com/help/5062572","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2025/07/july-8-2025-kb5062572-os-build-20348-3932","observations":[{"id":"servicing-changjie-composition","fix":"KB5063880"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5062572","build":"20348.3932","type":"B","channel":"Baseline (Restart)","date":"2025-07-08","url":"https://support.microsoft.com/help/5062572","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2025/07/july-8-2025-kb5062572-os-build-20348-3932","observations":[{"id":"servicing-changjie-composition","fix":"KB5063880"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5063812","build":"20348.3989","type":"B","channel":"Hotpatch","date":"2025-08-12","url":"https://support.microsoft.com/help/5063812","state":"missing section","source":"https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2022/2025/august-12-2025-hotpatch-kb5063812-os-build-20348-3989"},
+      {"version":2022,"kb":"KB5063880","build":"20348.4052","type":"B","channel":"LTSC","date":"2025-08-12","url":"https://support.microsoft.com/help/5063880","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2025/08/august-12-2025-kb5063880-os-build-20348-4052","observations":[{"id":"servicing-msi-repair-uac","fix":"KB5065432"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5065306","build":"20348.4106","type":"B","channel":"Hotpatch","date":"2025-09-09","url":"https://support.microsoft.com/help/5065306","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2022/2025/september-9-2025-hotpatch-kb5065306-os-build-20348-4106","observations":[{"id":"servicing-psdirect-hotpatch","terms":["Event ID 4625"]}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5065432","build":"20348.4171","type":"B","channel":"LTSC","date":"2025-09-09","url":"https://support.microsoft.com/help/5065432","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2025/09/september-9-2025-kb5065432-os-build-20348-4171","observations":[{"id":"servicing-psdirect-hotpatch","fix":"KB5066359","externalFix":"https://support.microsoft.com/en-us/topic/e7476f72-c231-4014-bb45-bbbc97629be6","terms":["Event ID 4625"]},{"id":"servicing-smb1-netbt","fix":"KB5066782"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5066782","build":"20348.4294","type":"B","channel":"LTSC","date":"2025-10-14","url":"https://support.microsoft.com/help/5066782","state":"none stated","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2025/10/october-14-2025-kb5066782-os-build-20348-4294","evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5066782","build":"20348.4294","type":"B","channel":"Baseline (Restart)","date":"2025-10-14","url":"https://support.microsoft.com/help/5066782","state":"none stated","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2025/10/october-14-2025-kb5066782-os-build-20348-4294","evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5070884","build":"20348.4297","type":"OOB","channel":"LTSC","date":"2025-10-23","url":"https://support.microsoft.com/help/5070884","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2025/10/october-23-2025-kb5070884-os-build-20348-4297-out-of-band","oobChecked":true,"observations":[{"id":"wsus-sync-error-details","origin":"KB5070884"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5068840","build":"20348.4346","type":"B","channel":"Hotpatch","date":"2025-11-11","url":"https://support.microsoft.com/help/5068840","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2022/2025/november-11-2025-hotpatch-kb5068840-os-build-20348-4346","observations":[{"id":"wsus-sync-error-details"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5068787","build":"20348.4405","type":"B","channel":"LTSC","date":"2025-11-11","url":"https://support.microsoft.com/help/5068787","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2025/11/november-11-2025-kb5068787-os-build-20348-4405","observations":[{"id":"wsus-sync-error-details","origin":"KB5070884"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5071413","build":"20348.4467","type":"B","channel":"Hotpatch","date":"2025-12-09","url":"https://support.microsoft.com/help/5071413","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2022/2025/december-9-2025-hotpatch-kb5071413-os-build-20348-4467","observations":[{"id":"wsus-sync-error-details"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5071547","build":"20348.4529","type":"B","channel":"LTSC","date":"2025-12-09","url":"https://support.microsoft.com/help/5071547","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2025/12/december-9-2025-kb5071547-os-build-20348-4529","observations":[{"id":"wsus-sync-error-details","origin":"KB5070884"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5073457","build":"20348.4648","type":"B","channel":"LTSC","date":"2026-01-13","url":"https://support.microsoft.com/help/5073457","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/01/january-13-2026-kb5073457-os-build-20348-4648","observations":[{"id":"wsus-sync-error-details","origin":"KB5070884"},{"id":"windows-app-credentials","origin":"KB5073457","fix":"KB5077800"},{"id":"cloud-storage-app-hang","fix":"KB5078136"},{"id":"vsm-shutdown-restart","fix":"KB5075906"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5073457","build":"20348.4648","type":"B","channel":"Baseline (Restart)","date":"2026-01-13","url":"https://support.microsoft.com/topic/january-13-2026-baseline-1be577b2-9a83-4eb7-9840-289ce599f40e","state":"baseline referral","source":"https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2022/2025/january-13-2026-baseline-1","referral":"https://support.microsoft.com/en-us/topic/d4d057c8-29c3-48a5-8d98-ce86b77ee570"},
+      {"version":2022,"kb":"KB5077800","build":"20348.4650","type":"OOB","channel":"LTSC","date":"2026-01-17","url":"https://support.microsoft.com/help/5077800","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/01/january-17-2026-kb5077800-os-build-20348-4650-out-of-band","oobChecked":true,"observations":[{"id":"wsus-sync-error-details","origin":"KB5070884"},{"id":"cloud-storage-app-hang","fix":"KB5078136"},{"id":"vsm-shutdown-restart","fix":"KB5075906"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5078136","build":"20348.4651","type":"OOB","channel":"LTSC","date":"2026-01-24","url":"https://support.microsoft.com/help/5078136","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/01/january-24-2026-kb5078136-os-build-20348-4651-out-of-band","oobChecked":true,"observations":[{"id":"wsus-sync-error-details","origin":"KB5070884"},{"id":"vsm-shutdown-restart","fix":"KB5075906"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5075943","build":"20348.4711","type":"B","channel":"Hotpatch","date":"2026-02-10","url":"https://support.microsoft.com/help/5075943","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2022/2026/february-10-2026-hotpatch-kb5075943-os-build-20348-4711","observations":[{"id":"wsus-sync-error-details"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5075906","build":"20348.4773","type":"B","channel":"LTSC","date":"2026-02-10","url":"https://support.microsoft.com/help/5075906","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/02/february-10-2026-kb5075906-os-build-20348-4773","observations":[{"id":"wsus-sync-error-details","origin":"KB5070884"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5082314","build":"20348.4776","type":"OOB","channel":"LTSC","date":"2026-03-02","url":"https://support.microsoft.com/help/5082314","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/03/march-2-2026-kb5082314-os-build-20348-4776-out-of-band","oobChecked":true,"observations":[{"id":"wsus-sync-error-details","origin":"KB5070884"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5078737","build":"20348.4830","type":"B","channel":"Hotpatch","date":"2026-03-10","url":"https://support.microsoft.com/help/5078737","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2022/2026/march-10-2026-hotpatch-kb5078737-os-build-20348-4830","observations":[{"id":"wsus-sync-error-details"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5078766","build":"20348.4893","type":"B","channel":"LTSC","date":"2026-03-10","url":"https://support.microsoft.com/help/5078766","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/03/march-10-2026-kb5078766-os-build-20348-4893","observations":[{"id":"wsus-sync-error-details","origin":"KB5070884"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5082142","build":"20348.5020","type":"B","channel":"LTSC","date":"2026-04-14","url":"https://support.microsoft.com/help/5082142","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/04/april-14-2026-kb5082142-os-build-20348-5020","observations":[{"id":"pam-dc-restart","fix":"KB5091575"},{"id":"servicing-bitlocker-policy-recovery","terms":["msinfo32.exe"]},{"id":"wsus-sync-error-details","origin":"KB5070884"},{"id":"servicing-rdp-warning","fix":"KB5087545"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5082142","build":"20348.5020","type":"B","channel":"Baseline (Restart)","date":"2026-04-14","url":"https://support.microsoft.com/help/5082142","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/04/april-14-2026-kb5082142-os-build-20348-5020","observations":[{"id":"pam-dc-restart","fix":"KB5091575"},{"id":"servicing-bitlocker-policy-recovery","terms":["msinfo32.exe"]},{"id":"wsus-sync-error-details","origin":"KB5070884"},{"id":"servicing-rdp-warning","fix":"KB5087545"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5091575","build":"20348.5024","type":"OOB","channel":"LTSC","date":"2026-04-19","url":"https://support.microsoft.com/help/5091575","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/04/april-19-2026-kb5091575-os-build-20348-5024-out-of-band","oobChecked":true,"observations":[{"id":"servicing-bitlocker-policy-recovery","terms":["msinfo32.exe"]},{"id":"wsus-sync-error-details","origin":"KB5070884"},{"id":"servicing-rdp-warning","fix":"KB5087545"},{"id":"pam-dc-restart","kind":"explicit OOB fix","fix":"KB5091575"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5087424","build":"20348.5074","type":"B","channel":"Hotpatch","date":"2026-05-12","url":"https://support.microsoft.com/help/5087424","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2022/2026/may-12-2026-hotpatch-kb5087424-os-build-20348-5074","observations":[{"id":"wsus-sync-error-details"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5087545","build":"20348.5139","type":"B","channel":"LTSC","date":"2026-05-12","url":"https://support.microsoft.com/help/5087545","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/05/may-12-2026-kb5087545-os-build-20348-5139","observations":[{"id":"servicing-bitlocker-policy-recovery","terms":["msinfo32.exe"]},{"id":"wsus-sync-error-details","origin":"KB5070884"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5094128","build":"20348.5256","type":"B","channel":"LTSC","date":"2026-06-09","url":"https://support.microsoft.com/help/5094128","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/06/june-9-2026-kb5094128-os-build-20348-5256","observations":[{"id":"servicing-bitlocker-policy-recovery","terms":["msinfo32.exe"]},{"id":"wsus-sync-error-details","origin":"KB5070884"},{"id":"servicing-office-third-party-launch","fix":"KB5099540"},{"id":"recycle-bin-internal-name","fix":"KB5099540"},{"id":"servicing-onedrive-admin-shortcut","fix":"KB5099540"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5094128","build":"20348.5256","type":"B","channel":"Baseline (Restart)","date":"2026-06-09","url":"https://support.microsoft.com/help/5094128","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/06/june-9-2026-kb5094128-os-build-20348-5256","observations":[{"id":"servicing-bitlocker-policy-recovery","terms":["msinfo32.exe"]},{"id":"wsus-sync-error-details","origin":"KB5070884"},{"id":"servicing-office-third-party-launch","fix":"KB5099540"},{"id":"recycle-bin-internal-name","fix":"KB5099540"},{"id":"servicing-onedrive-admin-shortcut","fix":"KB5099540"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5099540","build":"20348.5386","type":"B","channel":"LTSC","date":"2026-07-14","url":"https://support.microsoft.com/help/5099540","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/07/july-14-2026-kb5099540-os-build-20348-5386","observations":[{"id":"servicing-bitlocker-policy-recovery","terms":["msinfo32.exe"]},{"id":"wsus-sync-error-details","origin":"KB5070884"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5099540","build":"20348.5386","type":"B","channel":"Baseline (Restart)","date":"2026-07-14","url":"https://support.microsoft.com/help/5099540","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/07/july-14-2026-kb5099540-os-build-20348-5386","observations":[{"id":"servicing-bitlocker-policy-recovery","terms":["msinfo32.exe"]},{"id":"wsus-sync-error-details","origin":"KB5070884"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5120229","build":"20348.5440","type":"B","channel":"Hotpatch","date":"2026-08-11","url":"https://support.microsoft.com/help/5120229","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/hotpatch/windows-server-2022/2026/kb5120229-windows-server-2022-security-update","observations":[{"id":"wsus-sync-error-details"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5120242","build":"20348.5499","type":"B","channel":"LTSC","date":"2026-08-11","url":"https://support.microsoft.com/help/5120242","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/08/kb5120242-windows-server-2022-security-update","observations":[{"id":"wsus-sync-error-details","origin":"KB5070884"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5122882","build":"20348.5622","type":"B","channel":"LTSC","date":"2026-09-08","url":"https://support.microsoft.com/help/5122882","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/09/kb5122882-windows-server-2022-security-update","observations":[{"id":"usb-audio-code-10","fix":"KB5126655","partialFix":"KB5129237","partialScope":"8-channel or 3D audio modes only"},{"id":"wsus-sync-error-details","origin":"KB5070884"},{"id":"rds-september-update","fix":"KB5129237"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5122882","build":"20348.5622","type":"B","channel":"Baseline (Restart)","date":"2026-09-08","url":"https://support.microsoft.com/help/5122882","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/09/kb5122882-windows-server-2022-security-update","observations":[{"id":"usb-audio-code-10","fix":"KB5126655","partialFix":"KB5129237","partialScope":"8-channel or 3D audio modes only"},{"id":"wsus-sync-error-details","origin":"KB5070884"},{"id":"rds-september-update","fix":"KB5129237"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5129237","build":"20348.5631","type":"OOB","channel":"LTSC","date":"2026-09-14","url":"https://support.microsoft.com/help/5129237","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/09/kb5129237-windows-server-2022-update","oobChecked":true,"observations":[{"id":"wsus-sync-error-details","origin":"KB5070884"},{"id":"usb-audio-code-10","fix":"KB5126655","partialFix":"KB5129237","partialScope":"8-channel or 3D audio modes only"},{"id":"rds-september-update","kind":"explicit OOB fix","origin":"KB5122882","fix":"KB5129237"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5126655","build":"20348.5761","type":"B","channel":"LTSC","date":"2026-10-13","url":"https://support.microsoft.com/help/5126655","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/10/kb5126655-windows-server-2022-security-update","observations":[{"id":"sql-linked-connections"},{"id":"exchange-owa-outbox","fix":"KB5131090","terms":["0x80004005","Event ID 1006"]},{"id":"wsus-sync-error-details","origin":"KB5070884"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5126655","build":"20348.5761","type":"B","channel":"Baseline (Restart)","date":"2026-10-13","url":"https://support.microsoft.com/help/5126655","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/10/kb5126655-windows-server-2022-security-update","observations":[{"id":"sql-linked-connections"},{"id":"exchange-owa-outbox","fix":"KB5131090","terms":["0x80004005","Event ID 1006"]},{"id":"wsus-sync-error-details","origin":"KB5070884"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5134140","build":"20348.5773","type":"OOB","channel":"LTSC","date":"2026-10-26","url":"https://support.microsoft.com/help/5134140","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/10/kb5134140-windows-server-2022-update","oobChecked":true,"observations":[{"id":"sql-linked-connections"},{"id":"exchange-owa-outbox","fix":"KB5131090","terms":["0x80004005","Event ID 1006"]},{"id":"wsus-sync-error-details","origin":"KB5070884"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5131090","build":"20348.5870","type":"B","channel":"LTSC","date":"2026-11-10","url":"https://support.microsoft.com/help/5131090","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/11/kb5131090-windows-server-2022-security-update","observations":[{"id":"sql-linked-connections"},{"id":"slmgr-invalid-parameter","fix":"KB5136487","terms":["0x80041008"]},{"id":"wsus-sync-error-details","origin":"KB5070884"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5131090","build":"20348.5870","type":"B","channel":"Baseline (Restart)","date":"2026-11-10","url":"https://support.microsoft.com/help/5131090","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/11/kb5131090-windows-server-2022-security-update","observations":[{"id":"sql-linked-connections"},{"id":"slmgr-invalid-parameter","fix":"KB5136487","terms":["0x80041008"]},{"id":"wsus-sync-error-details","origin":"KB5070884"}],"evidenceDate":"2026-12-05"},
+      {"version":2022,"kb":"KB5136487","build":"20348.5873","type":"OOB","channel":"LTSC","date":"2026-11-13","url":"https://support.microsoft.com/help/5136487","state":"listed","source":"https://support.microsoft.com/en-us/servicing/os/windows-server/2026/11/kb5136487-windows-server-2022-update","oobChecked":true,"observations":[{"id":"sql-linked-connections"},{"id":"wsus-sync-error-details","origin":"KB5070884"}],"evidenceDate":"2026-12-05"}
     ],
     "firstPass": {
       "checked": "2026-12-05",
