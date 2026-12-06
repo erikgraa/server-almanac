@@ -113,8 +113,13 @@ const pagerLink = (p, next = false) => `<a${next ? ' class="nx"' : ""} href="${p
 const SITE = [["index.html", "The Server Almanac · Windows Server 2019 → 2028", "Every Windows Server release since 2019: what's new, why it matters, how to enable it, and what was deprecated or removed.", home],
   ...PAGES.map((p, i) => [p.f, `${p.t} · The Server Almanac`, p.d,
     `<main class="page">\n${p.body()}\n${TABS.includes(p)?`<div class="wrap pager">${pagerLink(TABS[i-1] || {f:"index.html",ic:"home",nav:"Home"})}${i < TABS.length - 1 ? pagerLink(TABS[i + 1], true) : ""}</div>`:""}\n</main>`])];
-const bookIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#15243a" stroke="#64baff" stroke-width="2" stroke-linejoin="round" d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2Zm0 0v15"/></svg>`;
-const FAV = `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,${encodeURIComponent(bookIcon)}">`;
+const FAV = `
+<link rel="icon" type="image/svg+xml" href="icons/logo.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070b14">
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f5f7fb">`;
 
 const attr = s => esc(s).replace(/"/g, "&quot;");
 const ogMeta = (f, title, desc) => {
@@ -328,6 +333,19 @@ const w = (p, s) => { const f = path.join(OUT, p); fs.mkdirSync(path.dirname(f),
 const wj = (p, o) => w(p, JSON.stringify(o, null, 2) + "\n");
 for (const [f, t, d, m] of SITE) w(f, doc(f, t, d, m));
 fs.cpSync(path.join(SRC, "og"), path.join(OUT, "og"), { recursive: true });
+fs.cpSync(path.join(SRC, "icons", "app"), path.join(OUT, "icons"), { recursive: true });
+fs.copyFileSync(path.join(SRC, "icons", "logo.svg"), path.join(OUT, "icons", "logo.svg"));
+fs.copyFileSync(path.join(SRC, "icons", "app", "favicon.ico"), path.join(OUT, "favicon.ico"));
+w("manifest.webmanifest", JSON.stringify({
+  name: "The Server Almanac", short_name: "Almanac", description: "Windows Server, from shipped to vNext.",
+  start_url: "./", scope: "./", display: "standalone", background_color: "#070b14", theme_color: "#070b14",
+  icons: [
+    { src: "icons/logo.svg", sizes: "any", type: "image/svg+xml" },
+    { src: "icons/icon-192.png", sizes: "192x192", type: "image/png" },
+    { src: "icons/icon-512.png", sizes: "512x512", type: "image/png" },
+    { src: "icons/icon-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }
+  ]
+}, null, 2) + "\n");
 w("assets/almanac.css", CSS);
 w("assets/octicons-LICENSE.txt", rd("icons/octicons-LICENSE"));
 const host = new URL(BASE).hostname;
