@@ -28,7 +28,7 @@ nav .btn:hover{filter:none;border-color:var(--acc)}
 .pnav a:hover{background:none;color:var(--tx)}
 .pnav a.on{background:none;border:0;box-shadow:none;color:var(--tx)}
 .pnav a.on .pi{color:var(--acc)}
-.pnav a.on:after{content:"";position:absolute;left:8px;right:8px;bottom:-1px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
+.pnav a.on:after{content:"";position:absolute;left:8px;right:8px;bottom:0;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--acc),var(--acc2))}
 .nav-short{display:none}
 @media(max-width:1200px){.pnav a{padding:11px 7px}}
 @media(max-width:840px){.pnav a{padding:11px 5px;font-size:13px}}
@@ -164,3 +164,7 @@ footer .fver a{text-underline-offset:3px}
 .pager a .i{color:var(--ch,var(--acc))}
 nav .logo .mark{color:var(--tx);flex:none}
 nav .logo .mk-spine{stroke:var(--bg)}
+
+/* nav: never scroll vertically; hide icons where the labels need the room */
+.pnav .wrap{overflow-y:hidden}
+@media(min-width:701px) and (max-width:1200px){.pnav a .pi{display:none}}
