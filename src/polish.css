@@ -139,3 +139,18 @@ footer .fver a{text-underline-offset:3px}
 .fresh.stale{background:color-mix(in srgb,var(--warn) 10%,transparent)}.fresh.stale .fd{background:var(--warn)}.fresh.stale b{color:var(--warn)}
 .fver .fresh:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}
 @keyframes fpulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 0%,transparent)}}
+
+/* ---------- light mode: release palette, logo, depth ---------- */
+:root[data-theme=light]{--v2016:#7c8aa8;--v2019:#06b6d4;--v2022:#10b981;--v2025:#f59e0b;--v2028:#8b5cf6;
+  --t2016:#55637c;--t2019:#0e7490;--t2022:#047857;--t2025:#b45309;--t2028:#6d28d9;
+  --line:#dde3ec;--bg:#f6f8fb;--card2:#f8fafc;--sh:0 1px 2px rgba(16,24,40,.05),0 2px 6px -2px rgba(16,24,40,.06)}
+:root[data-theme=light] .logo .lg-t{fill:#fff;stroke:#cdd6e4}
+:root[data-theme=light] .logo .lg-d{fill:#fff}
+:root[data-theme=light] :is(.card,.rel>div,.tiles a,.gl,.gst,.supc,.supbox,.dykhero,.lincard,.pager a,.fstat,.supban>div,.support-links p,.gyseg,.lin){box-shadow:var(--sh)}
+:root[data-theme=light] :is(.tiles a,.card,.rel>div):hover{box-shadow:0 2px 4px rgba(16,24,40,.06),0 12px 24px -8px rgba(16,24,40,.14)}
+:root[data-theme=light] .rel .yr{color:var(--vt)}
+:root[data-theme=light] .pnav a{color:#4a5872}
+:root[data-theme=light] .pnav a:hover,:root[data-theme=light] .pnav a.on{color:var(--tx)}
+:root[data-theme=light] .i{stroke-width:1.9}
+:root[data-theme=light] .tiles .ti{background:color-mix(in srgb,var(--acc) 9%,#fff);border-color:color-mix(in srgb,var(--acc) 20%,var(--line))}
+:root[data-theme=light] .gl{background:rgba(255,255,255,.9)}
