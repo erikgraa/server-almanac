@@ -66,7 +66,7 @@ const dataCode = `const PV=${JSON.stringify(PVJ)};\nconst LC=${JSON.stringify(LC
 const P1 = rd("layout.html");
 const pick = re => { const m = P1.match(re); if (!m) throw new Error("layout.html: missing " + re); return m[0]; };
 const sec = id => pick(new RegExp(`<section id="${id}">[\\s\\S]*?</div></section>`));
-const CSS = rd("base.css") + P1.slice(0, P1.indexOf("</style>")) + rd("theme.css") + rd("polish.css") +
+const CSS = rd("base.css") + P1.slice(0, P1.indexOf("</style>")) + rd("theme.css") + rd("polish.css") + rd("pages.css") +
   `\n.srcl{padding-left:18px;columns:2;column-gap:30px;color:var(--mut);font-size:13.5px}.srcl li{margin:3px 0;break-inside:avoid;word-break:break-all}.srcl a{color:var(--mut)}\n@media(max-width:700px){.srcl{columns:1}}\n`;
 const p4 = rd("app.js");
 const JS = 'const ICO=(n,c="")=>\'<svg class="i\'+(c?" "+c:"")+\'" aria-hidden="true"><use href="#i-\'+n+\'"/></svg>\';\n' + `const BASE=${JSON.stringify(BASE)},VERSION=${JSON.stringify(VERSION)},KB=${JSON.stringify(kb)};\n` + dataCode + "\n" + rd("search.js") + "\n" + p4.slice(0, p4.lastIndexOf("</script>"));

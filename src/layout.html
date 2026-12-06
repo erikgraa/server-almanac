@@ -363,15 +363,23 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
 
 <section id="lineage"><div class="wrap">
   <h2>Feature lineage</h2>
-  <p class="sub">Read across a row to follow one capability. Baseline describes 2019; Introduced marks a capability's first release. Continues repeats the previous release. A dash means no notable change was documented, not that the capability was absent.</p>
+  <p class="sub">Follow one capability across releases. <b>Baseline</b> is where it stood in 2019, <b>Introduced</b> marks its first release, and <b>Continues</b> means nothing changed from the release before. A dash means no notable change was documented, not that the capability was missing.</p>
+  <div class="lintools"><div class="filters" id="linf" role="group" aria-label="Show capabilities"></div><input type="search" class="search" id="linq" aria-label="Find a capability" placeholder="Find a capability…"></div>
+  <ul class="linlegend" id="linlegend" aria-label="Key"></ul>
   <div class="linwrap" tabindex="0" role="region" aria-label="Capability comparison, scroll to see more releases and capabilities"><table class="lin" aria-label="Capability changes by release"><thead><tr><th>Capability</th><th class="vc-2019">2019</th><th class="vc-2022">2022</th><th class="vc-2025">2025</th><th class="vc-2028">2028 vNext <i class="pvb">preview</i></th></tr></thead><tbody id="lin"></tbody></table></div>
+  <div class="lincards" id="lincards"></div>
+  <p class="sub" id="linnone" hidden>No capabilities match.</p>
 </div></section>
 
 <section id="graveyard"><div class="wrap">
   <h2>Sunset &amp; Graveyard</h2>
   <p class="sub"><b>Deprecated</b> means active development has stopped, not that support has ended. While the feature ships in a supported release, it still receives security and quality updates under that release's lifecycle. <b>Removed</b> means the feature is gone from the named release. <b>Off by default</b> does not, by itself, mean deprecated.</p>
   <div class="note"><b>What about 2028 vNext?</b> A feature that ships as deprecated could remain available for the full LTSC lifecycle: 5 years of mainstream support plus 5 years of extended support. That's a support window for the release, not a guaranteed removal date for the feature. Windows Server 2028 is still in preview; plans can change. <a href="https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server#features-no-longer-in-development">Microsoft's deprecation guidance</a></div>
-  <form id="gyf" onsubmit="return false"><fieldset><legend>Latest status</legend><div class="gychoices" id="gystatus"></div></fieldset><fieldset><legend>Milestone release</legend><div class="gychoices" id="gyrelease"></div></fieldset><input type="search" class="search" id="gysearch" aria-label="Search roles, features or replacements" placeholder="Find a role or feature…"></form>
+  <form id="gyf" onsubmit="return false">
+    <fieldset class="gystats"><legend class="sr-only">Latest status</legend><div class="gychoices" id="gystatus"></div></fieldset>
+    <div class="gybar"><fieldset><legend>Milestone release</legend><div class="gychoices gyseg" id="gyrelease"></div></fieldset><input type="search" class="search" id="gysearch" aria-label="Search roles, features or replacements" placeholder="Find a role, feature or replacement…"></div>
+  </form>
+  <div class="gymeta"><p id="gycount" role="status"></p><ul class="gylegend" aria-label="Milestone key"><li><i class="mk mk-d"></i>Deprecated</li><li><i class="mk mk-o"></i>Off by default</li><li><i class="mk mk-f"></i>Moved to Feature on Demand</li><li><i class="mk mk-r"></i>Removed</li></ul></div>
   <div id="gy"></div>
 </div></section>
 
