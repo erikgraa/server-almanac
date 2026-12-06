@@ -124,3 +124,7 @@
 }
 
 #gy h3.gyh{flex-wrap:wrap}#gy h3.gyh small{white-space:nowrap;font-size:14px}
+.lin td.ls-none{opacity:1}
+.lgap{font-size:12.5px;font-style:italic;color:var(--mut);opacity:.85}
+.lin td.ls-pre{background:repeating-linear-gradient(135deg,transparent 0 7px,color-mix(in srgb,var(--line) 35%,transparent) 7px 8px)}
+.lin td.ls-pre .lgap{opacity:.7}

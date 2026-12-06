@@ -103,14 +103,15 @@ const LINX=LIN.map(([name,...cells])=>({name,text:(name+" "+cells.join(" ")).rep
   return {state,detail:state==="Introduced"?c.replace(/^Introduced(?: · )?\s*/,""):c};
 })}));
 const LINV=["2019","2022","2025","2028"],LINS=["Baseline","Introduced","Update","Continues","Removed"];
+for(const r of LINX){const intro=r.cells.findIndex(c=>c.state==="Introduced");r.cells.forEach((c,i)=>{if(c.state==="none")c.gap=intro>i?"Not yet available":i===LINV.length-1?"Nothing announced yet":"No change documented"})}
 let linF="all";
 function renderLin(){
   if(!document.getElementById("lin"))return;
   const q=$("#linq").value.trim().toLowerCase();
   const rows=LINX.filter(r=>(!q||r.text.includes(q))&&(linF==="all"||(linF==="2028"?["Introduced","Update","Removed"].includes(r.cells[3].state):r.cells.some(c=>c.state===linF))));
-  const cell=(c,i)=>c.state==="none"?`<td class="ls-none"><span aria-label="No documented change">—</span></td>`:`<td class="ls-${c.state.toLowerCase()}"><small class="linstate ${c.state.toLowerCase()}">${c.state}</small>${c.detail}</td>`;
+  const cell=(c,i)=>c.state==="none"?`<td class="ls-none${c.gap==="Not yet available"?" ls-pre":""}"><span class="lgap">${c.gap}</span></td>`:`<td class="ls-${c.state.toLowerCase()}"><small class="linstate ${c.state.toLowerCase()}">${c.state}</small>${c.detail}</td>`;
   $("#lin").innerHTML=rows.map(r=>`<tr><th scope="row">${r.name}</th>${r.cells.map(cell).join("")}</tr>`).join("");
-  $("#lincards").innerHTML=rows.map(r=>`<article class="lincard"><h3>${r.name}</h3><ol>${r.cells.map((c,i)=>`<li class="vc-${LINV[i]} ls-${c.state.toLowerCase()}"><span class="ly">${LINV[i]==="2028"?"2028 vNext":LINV[i]}</span><div>${c.state==="none"?`<span class="lnone">No documented change</span>`:`<small class="linstate ${c.state.toLowerCase()}">${c.state}</small>${c.detail}`}</div></li>`).join("")}</ol></article>`).join("");
+  $("#lincards").innerHTML=rows.map(r=>`<article class="lincard"><h3>${r.name}</h3><ol>${r.cells.map((c,i)=>`<li class="vc-${LINV[i]} ls-${c.state.toLowerCase()}"><span class="ly">${LINV[i]==="2028"?"2028 vNext":LINV[i]}</span><div>${c.state==="none"?`<span class="lnone">${c.gap}</span>`:`<small class="linstate ${c.state.toLowerCase()}">${c.state}</small>${c.detail}`}</div></li>`).join("")}</ol></article>`).join("");
   $("#linnone").hidden=rows.length>0;
   document.querySelector(".linwrap").hidden=!rows.length;
 }
