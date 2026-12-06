@@ -132,7 +132,24 @@ const QUIZ2=[
  ["Which version of Windows PowerShell does 2028 deprecate?",["2.0","3.0","5.1","7.4"],2,"Windows PowerShell 5.1 is deprecated now that PowerShell 7 ships in-box."],
  ["What file system can the 2028 boot volume use for the first time?",["exFAT","ReFS","FAT32","XFS"],1,"ReFS boot is chosen during Setup."],
  ["What is the WMIC replacement Microsoft recommends?",["wmic2.exe","PowerShell / CIM","VBScript","netsh"],1,"Use PowerShell or programmatic WMI queries. WMI itself stays."],
- ["Before 2028, how long had SMBv1 been not installed by default?",["Since 2012","Since 2016 (1709-era)","Since 2019 (version 1709 and later)","Since 2025"],2,"SMBv1 has not been installed by default since version 1709 and Windows Server 2019."]
+ ["Before 2028, how long had SMBv1 been not installed by default?",["Since 2012","Since 2016 (1709-era)","Since 2019 (version 1709 and later)","Since 2025"],2,"SMBv1 has not been installed by default since version 1709 and Windows Server 2019."],
+ ["A domain still replicates SYSVOL with FRS. What has to happen before Windows Server 2019 domain controllers can take over?",["Migrate SYSVOL to DFS Replication","Raise the forest level to 2019","Install the FRS feature from media","Nothing: 2019 still includes FRS"],0,"The File Replication Service was removed in 2019. Migrate SYSVOL to DFS Replication first."],
+ ["Internet Explorer 11 is removed in Windows Server 2025. What keeps old intranet sites working?",["IE mode in Microsoft Edge","Edge Legacy","An IE 11 Feature on Demand","Compatibility View in Notepad"],0,"Microsoft points to IE mode in Microsoft Edge."],
+ ["Which built-in app is removed in Windows Server 2025?",["Notepad","WordPad","Paint","Calculator"],1,"WordPad is removed in 2025, with Internet Explorer 11 and the SMTP Server feature."],
+ ["DirectAccess is removed in Windows Server 2028. What does Microsoft recommend instead?",["Always On VPN","PPTP","BranchCache","RRAS dial-up"],0,"Always On VPN replaces DirectAccess."],
+ ["Which remote access protocols does Windows Server 2028 remove?",["IKEv2 and SSTP","PPTP and L2TP","SSTP only","None"],1,"PPTP and L2TP go in 2028. Use IKEv2 or SSTP."],
+ ["at.exe and the AT service are removed in 2028. What schedules jobs instead?",["schtasks / Task Scheduler","cron","WMIC","Sconfig"],0,"Task Scheduler, scripted with schtasks or the ScheduledTasks PowerShell module, takes over."],
+ ["Network Load Balancing is deprecated in Windows Server 2025. What does Microsoft point to?",["SDN Software Load Balancer","WINS","DNS round robin only","Failover Cluster Sets"],0,"The SDN Software Load Balancer is the suggested replacement."],
+ ["Windows Server 2025 removes DES from Kerberos. Which other Kerberos cipher does it deprecate?",["AES-256","RC4","AES-128","SHA-256"],1,"RC4 is deprecated in 2025. Move accounts and services to AES."],
+ ["A Hyper-V switch sits on LBFO NIC teaming, deprecated in 2022. What replaces it?",["Switch Embedded Teaming (SET)","SR-IOV","Nested virtualization","NIC bonding in WSL"],0,"Switch Embedded Teaming builds the team into the Hyper-V virtual switch."],
+ ["Which AD schema version arrives with Windows Server 2025?",["88","89","91","92"],2,"2016 uses 87, 2019 and 2022 use 88, and 2025 moves to 91."],
+ ["What is the highest domain functional level a Windows Server 2022 domain controller supports?",["2012 R2","2016","2022","2025"],1,"No new levels arrived with 2019 or 2022. The next one is 2025."],
+ ["Which preview build was the first branded Windows Server 2028?",["29531","29683","29706","30000"],2,"Build 29706 arrived on 17 November 2026, the day 2028 was announced at Ignite. 29683 was the last build still branded 2025."],
+ ["RemoteFX vGPU was removed in 2019. What gives VMs GPU access instead?",["Discrete Device Assignment, and GPU partitioning in 2025","RemoteFX 2","Shielded VMs","Nested virtualization"],0,"Discrete Device Assignment passes a whole GPU through; 2025 adds GPU partitioning (GPU-P)."],
+ ["Windows Server 2016's extended support ends on 12 January 2027. Until when can paid Extended Security Updates continue?",["January 2028","January 2029","January 2030","They aren't offered"],2,"ESU for 2016 can run for up to three more years, to 8 January 2030."],
+ ["When did mainstream support for Windows Server 2022 end?",["January 2024","October 2026","January 2027","November 2029"],1,"Mainstream support ended on 13 October 2026. Extended support runs to 14 October 2031."],
+ ["In 2019, RD Connection Broker and RD Virtualization Host were removed from which installation option?",["Server with Desktop Experience","Server Core","Nano Server","Azure Edition"],1,"Install those roles on Server with Desktop Experience instead."],
+ ["Nano Server as a host installation was removed in 2019. Where does Nano Server live on?",["As a container base image","As a Hyper-V role","In Windows Admin Center","Nowhere"],0,"Nano Server survives as a container image; use Server Core for hosts."]
 ];
 /* Windows Server vNext (2028) Insider preview builds, oldest first. m=1 marks milestone builds.
    Features are matched to builds automatically from each 2028 feature's "build" field. */
@@ -159,7 +176,13 @@ const DYK2=[
  [2025,"<b>Windows Server 2025</b> shares build 26100 with Windows 11 version 24H2."],
  [2028,"<b>ReFS can boot</b>: Windows Server 2028 lets you choose ReFS for the system volume during Setup."],
  [2028,"<b>Windows PowerShell 5.1</b> is deprecated in 2028, now that PowerShell 7 ships in the box."],
- [2028,"<b>SMBv1</b> is finally gone in 2028, after nearly a decade of not being installed by default."]
+ [2028,"<b>SMBv1</b> is finally gone in 2028, after nearly a decade of not being installed by default."],
+ [2028,"<b>A name change mid-preview:</b> build 29683 was the last vNext preview still branded Windows Server 2025. The next one, 29706, was the first to say Windows Server 2028."],
+ [0,"<b>Levels on hold:</b> 2016 stayed the highest domain and forest functional level through Windows Server 2019 and 2022. The next new level arrived with 2025."],
+ [2019,"<b>FRS bowed out</b> in Windows Server 2019. Domains still replicating SYSVOL with it must move to DFS Replication first."],
+ [2025,"<b>WordPad, Internet Explorer 11 and the SMTP Server feature</b> are all removed in Windows Server 2025."],
+ [2028,"<b>at.exe retires</b> in 2028. The AT command predates Task Scheduler, which now takes over its jobs through schtasks."],
+ [2025,"<b>Kerberos clean-up:</b> 2025 removes DES and deprecates RC4, leaving AES as the way forward."]
 ];
 /* facts computed from the data, so they stay true when the data changes */
 function DYKC(){
@@ -176,5 +199,11 @@ function DYKC(){
   if(early.length)out.push([0,`<b>Ahead of schedule:</b> ${list(early.map(r=>`${r.v} shipped in ${r.ga.slice(0,4)}`))}. Each release reached general availability before its name year.`]);
   const b=REL.map(r=>[r.v,+r.build]),j=b.slice(1).map((x,i)=>[b[i][0],x[0],x[1]-b[i][1]]).sort((p,q)=>q[2]-p[2])[0];
   out.push([j[1],`<b>Build leap:</b> the jump from ${j[0]} to ${j[1]} is the biggest between releases: ${j[2].toLocaleString("en-US")} build numbers.`]);
+  const cats=Object.entries(GY.reduce((m,g)=>(m[g.c]=(m[g.c]||0)+1,m),{})).sort((p,q)=>q[1]-p[1]);
+  out.push([0,`<b>Hardest-hit area:</b> ${cats[0][0]} has more sunset and graveyard entries than any other area: ${cats[0][1]} of ${GY.length}.`]);
+  const quick=waits.filter(w=>w.k===1);
+  if(quick.length)out.push([0,`<b>Short notice:</b> ${list(quick.map(w=>`${w.n} (${w.d} → ${w.r})`))} ${quick.length>1?"were":"was"} removed just one release after being deprecated.`]);
+  const pd=PV.map(p=>p.d).filter(Boolean).sort();
+  if(pd.length>2){const wk=Math.round((new Date(pd.at(-1))-new Date(pd[0]))/864e5/7/(pd.length-1));out.push([2028,`<b>Preview rhythm:</b> ${pd.length} vNext builds shipped between ${new Date(pd[0]).toLocaleDateString("en-GB",{month:"long",year:"numeric"})} and ${new Date(pd.at(-1)).toLocaleDateString("en-GB",{month:"long",year:"numeric"})}, about one every ${wk} weeks.`]);}
   return out.map(x=>[...x,1]);
 }
