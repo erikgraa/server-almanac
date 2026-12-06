@@ -615,7 +615,7 @@ addEventListener("hashchange",deep);deep();
 (()=>{const f=document.getElementById("fresh");if(!f)return;
   const d=-dDays(f.dataset.checked),ok=d<=7,when=d<=0?"today":d===1?"yesterday":`${d} days ago`;
   f.classList.add(ok?"ok":"stale");
-  f.querySelector("b").textContent=ok?"Up to date":"Check overdue";
+  f.querySelector("b").textContent=ok?"Up to date":"Not checked lately";
   f.querySelector("span").textContent=ok?`Pipeline checked sources ${when}`:`Last pipeline check ${when}`;
   f.title=(ok?"The weekly pipeline ran within the last 7 days. ":"The weekly pipeline hasn't run for more than 7 days, so recent Microsoft changes may be missing. ")+"It checks Microsoft Learn, Windows Server Insider announcements, lifecycle dates and servicing information. Last run: "+fmtD(f.dataset.checked)+".";
 })();
