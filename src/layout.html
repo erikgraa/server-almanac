@@ -297,17 +297,22 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
   <div class="links">
     <a href="#releases">Releases</a><a href="#features">Features</a><a href="#lineage">Lineage</a><a href="#graveyard">Sunset &amp; Graveyard</a><a href="#quiz">Quiz</a><a href="#api">API &amp; Feeds</a><a href="#sources">Sources</a>
   </div>
-  <button class="btn" onclick="openShow(0)" title="Slideshow">▶<span class="bt"> Slideshow</span></button>
+  <button class="btn" onclick="openShow(0)" title="Slideshow (s)" aria-label="Start the slideshow"><svg class="i" aria-hidden="true"><use href="#i-play"/></svg><span class="bt">Slideshow</span></button>
 </div></nav>
 
-<header class="hero"><div class="wrap">
-  <h1>The <span class="grad">Server Almanac</span></h1>
-  <p class="lead">Explore <a href="features.html#all"><span id="feature-count"></span>Windows Server features</a> from 2019 onward: how to use them and what to test in the next release.</p>
+<header class="hero"><div class="wrap hero-grid">
+  <div>
+    <p class="kicker">Windows Server field reference · 2019 → 2028 vNext</p>
+    <h1>The <span class="grad">Server Almanac</span></h1>
+    <p class="lead">What changed in each Windows Server release, how long it's supported, and what to test before you upgrade. <a href="features.html#all"><span id="feature-count"></span>features</a>, every support date, and known issues by symptom.</p>
+    <div class="hero-cta"><a class="btn" href="features.html">Browse features</a><a class="btn ghost" href="kb.html">Search known issues</a></div>
+  </div>
+  <aside class="glance" id="glance" aria-label="At a glance"></aside>
 </div></header>
 
 <section id="releases"><div class="wrap">
-  <h2>Four releases, one lineage</h2>
-  <p class="sub">Select a release to explore its features, or <a href="support.html#lifecycle-chart">compare support timelines</a>.</p>
+  <h2>Four releases in the catalog</h2>
+  <p class="sub">The feature catalog runs from 2019 to the 2028 preview. Select a release to open its features. Support dates for 2016 and earlier are on <a href="support.html#lifecycle-chart">Support &amp; lifecycle</a>.</p>
   <div class="rel" id="rel"></div>
 </div></section>
 
@@ -321,7 +326,7 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
 </div></section>
 
 <section id="vnext"><div class="wrap">
-  <h2>🧪 vNext build log</h2>
+  <h2>vNext build log</h2>
   <p class="sub"><b>vNext</b> means the next Windows Server release in development. It isn't a version number. This log currently follows <b>Windows Server 2028</b> through its Insider previews. Once 2028 reaches general availability (GA), its preview history still belongs to 2028. A public preview of its successor need not start on GA day.</p>
   <p>To try a preview build in a lab rather than in production, follow <a href="https://www.microsoft.com/windowsinsider/for-business-getting-started-server">Microsoft's Windows Server Insider Program guide</a>.</p>
   <p>Evaluating 2028 for on-premises AI? The <a href="features.html#f-ai">inference tools and accelerator support</a> have separate early-access and hardware requirements; they aren't included in the general Insider preview.</p>
@@ -351,7 +356,7 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
   </aside>
   <div class="pvstrip" id="pvstrip"></div>
   <div class="pvlog" id="pvlog"></div>
-  <h2 style="margin-top:50px;font-size:24px">🗄️ Data snapshots</h2>
+  <h2 style="margin-top:50px;font-size:24px">Data snapshots</h2>
   <p class="sub">Each time the Almanac is rebuilt with new vNext data, it saves a full snapshot of the 2028 features and Graveyard entries. Snapshots are never overwritten. Differences between them appear above as "Tracked data changes", and the raw snapshots are in the API.</p>
   <div class="pvch" id="pvsnap"></div>
 </div></section>
@@ -363,21 +368,21 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
 </div></section>
 
 <section id="graveyard"><div class="wrap">
-  <h2>🌅 Sunset &amp; 🪦 Graveyard</h2>
+  <h2>Sunset &amp; Graveyard</h2>
   <p class="sub"><b>Deprecated</b> means active development has stopped, not that support has ended. While the feature ships in a supported release, it still receives security and quality updates under that release's lifecycle. <b>Removed</b> means the feature is gone from the named release. <b>Off by default</b> does not, by itself, mean deprecated.</p>
   <div class="note"><b>What about 2028 vNext?</b> A feature that ships as deprecated could remain available for the full LTSC lifecycle: 5 years of mainstream support plus 5 years of extended support. That's a support window for the release, not a guaranteed removal date for the feature. Windows Server 2028 is still in preview; plans can change. <a href="https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server#features-no-longer-in-development">Microsoft's deprecation guidance</a></div>
-  <form id="gyf" onsubmit="return false"><fieldset><legend><span aria-hidden="true">🚦</span> Latest status</legend><div class="gychoices" id="gystatus"></div></fieldset><fieldset><legend><span aria-hidden="true">📦</span> Milestone release</legend><div class="gychoices" id="gyrelease"></div></fieldset><input type="search" class="search" id="gysearch" aria-label="Search roles, features or replacements" placeholder="Find a role or feature…"></form>
+  <form id="gyf" onsubmit="return false"><fieldset><legend>Latest status</legend><div class="gychoices" id="gystatus"></div></fieldset><fieldset><legend>Milestone release</legend><div class="gychoices" id="gyrelease"></div></fieldset><input type="search" class="search" id="gysearch" aria-label="Search roles, features or replacements" placeholder="Find a role or feature…"></form>
   <div id="gy"></div>
 </div></section>
 
 <section id="quiz"><div class="wrap">
-  <h2>🧠 Trivia</h2>
+  <h2>Trivia</h2>
   <p class="sub">Questions span every release, plus the Graveyard.</p>
   <div class="quiz" id="qz"></div>
 </div></section>
 
 <section id="didyouknow"><div class="wrap dykx" id="did-you-know">
-  <h2>💡 Did you know?</h2>
+  <h2>Did you know?</h2>
   <div class="dykhero" id="dykhero"></div>
   <div class="dykall" id="dykall">
     <div class="filters" id="dykf"></div>
@@ -387,7 +392,7 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
 </div></section>
 
 <section id="timeline"><div class="wrap">
-  <h2>🗓️ Timeline</h2>
+  <h2>Timeline</h2>
   <p class="sub">Every Windows Server release, support milestone, vNext preview build, feature wave and Graveyard entry in date order, from 2008 to the 2028 preview. Upcoming events have dashed outlines. Click an event to open it.</p>
   <div class="tlbar"><div class="filters" id="tlf" style="margin:0"></div><span class="sp"></span><button class="chip" id="tlo" onclick="tlFlip()"></button></div>
   <p id="tlcount" role="status"></p>
@@ -425,7 +430,7 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
 </div></section>
 
 <section id="kb"><div class="wrap">
-  <a href="support.html">← Support</a>
+  <a class="crumb" href="support.html">← Support</a>
   <h2>Known Issues &amp; Fixes</h2>
   <p class="sub kb-intro">Search by symptom, error code, KB or OS build. Choose your server release to find a fix or diagnostic guide.</p>
   <div class="filters" id="kb-views" role="group" aria-label="Search collection">
@@ -452,37 +457,37 @@ kbd{font:600 11px/1 ui-monospace,Consolas,monospace;padding:3px 6px;border-radiu
   <dialog id="kb-detail" aria-labelledby="kb-detail-title"><header><h2 id="kb-detail-title"></h2><button class="chip" type="button" autofocus>Close</button></header><div id="kb-detail-body"></div></dialog>
 </div></section>
 <section id="support"><div class="wrap">
-  <h2>🛟 Support &amp; lifecycle</h2>
+  <h2>Support &amp; lifecycle</h2>
   <p class="sub">Which Windows Server releases still get updates, and for how long. Dates come from Microsoft Lifecycle and the latest updates from Windows Server release information. A pipeline checks both every week, and each release's status is calculated for today's date.</p>
   <div class="support-links">
-    <p id="ad-reference"><span aria-hidden="true">ⓘ</span><span>Looking for schema versions or functional levels? <a href="active-directory.html">Compare Active Directory releases →</a></span></p>
-    <p><span aria-hidden="true">ⓘ</span><span>Investigating an error after an update? <a href="kb.html">Known Issues &amp; Fixes →</a></span></p>
+    <p id="ad-reference"><span>Looking for schema versions or functional levels? <a href="active-directory.html">Compare Active Directory releases →</a></span></p>
+    <p><span>Investigating an error after an update? <a href="kb.html">Known Issues &amp; Fixes →</a></span></p>
   </div>
   <div class="supban" id="supban"></div>
   <div class="supcards" id="supcards"></div>
   <button type="button" class="chip" id="all-support" aria-expanded="false" aria-controls="supban supcards supgantt patch-history bex">Show all releases</button>
-  <h3 class="h3s" id="lifecycle-chart" style="scroll-margin-top:115px">📅 Lifecycle at a glance</h3>
+  <h3 class="h3s" id="lifecycle-chart" style="scroll-margin-top:115px">Lifecycle at a glance</h3>
   <div class="gantt" style="margin-top:14px"><div class="gi" id="supgantt"></div>
     <div class="glegend"><span><i style="background:var(--acc)"></i>Mainstream</span><span><i style="background:#26406b"></i>Extended</span><span><i style="background:repeating-linear-gradient(45deg,#ff8a5c 0 3px,transparent 3px 6px)"></i>Extended Security Updates (paid)</span><span><i style="background:repeating-linear-gradient(45deg,#ff8a5c 0 3px,transparent 3px 6px);opacity:.5"></i>ESU on Azure only</span><span><i style="background:repeating-linear-gradient(45deg,#a48bff 0 4px,transparent 4px 8px)"></i>Preview</span><span><i style="background:var(--bad)"></i>Today</span></div>
   </div>
   <!-- Patch timeline preview -->
   <div class="supgrid">
-    <div class="supbox"><h3>🔎 Check your build</h3><p>Enter a build number such as <code>20348.2340</code>. Find it with <code>winver</code>, <code>ver</code> or the command in “Check with PowerShell”.</p><input id="bq" placeholder="e.g. 17763.6893" autocomplete="off" spellcheck="false" inputmode="decimal"><div class="bex" id="bex"></div><div class="bres" id="bres"></div></div>
-    <div class="supbox"><h3>🐚 Check with PowerShell</h3><p>Reads the build from the registry, then looks it up in the Almanac's support API.</p><div id="supps"></div></div>
+    <div class="supbox"><h3>Check your build</h3><p>Enter a build number such as <code>20348.2340</code>. Find it with <code>winver</code>, <code>ver</code> or the command in “Check with PowerShell”.</p><input id="bq" placeholder="e.g. 17763.6893" autocomplete="off" spellcheck="false" inputmode="decimal"><div class="bex" id="bex"></div><div class="bres" id="bres"></div></div>
+    <div class="supbox"><h3>Check with PowerShell</h3><p>Reads the build from the registry, then looks it up in the Almanac's support API.</p><div id="supps"></div></div>
   </div>
-  <h3 class="h3s">📖 How Windows Server support works</h3>
+  <h3 class="h3s">How Windows Server support works</h3>
   <div class="suppol">
-    <div><b>🟢 Mainstream support</b>At least 5 years from release under the Fixed Lifecycle Policy. Security fixes, non-security fixes and occasional new features.</div>
-    <div><b>🟡 Extended support</b>Another 5 years. Security updates only, plus paid support. New features stop.</div>
-    <div><b>🟠 Extended Security Updates</b>A paid program for up to 3 more years of critical and important security updates after extended support ends. Free for workloads running in Azure.</div>
-    <div><b>⚫ End of support</b>No more security updates, fixes or technical support. Plan to upgrade or migrate before this date.</div>
+    <div><b><i class="sdot ms"></i>Mainstream support</b>At least 5 years from release under the Fixed Lifecycle Policy. Security fixes, non-security fixes and occasional new features.</div>
+    <div><b><i class="sdot es"></i>Extended support</b>Another 5 years. Security updates only, plus paid support. New features stop.</div>
+    <div><b><i class="sdot esu"></i>Extended Security Updates</b>A paid program for up to 3 more years of critical and important security updates after extended support ends. Free for workloads running in Azure.</div>
+    <div><b><i class="sdot eos"></i>End of support</b>No more security updates, fixes or technical support. Plan to upgrade or migrate before this date.</div>
   </div>
-  <h3 class="h3s">📜 Lifecycle data changes</h3>
+  <h3 class="h3s">Lifecycle data changes</h3>
   <p class="sub" style="margin-bottom:0">Every change the weekly pipeline finds in Microsoft's lifecycle data is recorded here and in the <a href="api/v1/support.json">support API</a>.</p>
   <ul class="suplog" id="suplog"></ul>
 </div></section>
 <section id="api"><div class="wrap">
-  <h2>📡 API &amp; Feeds</h2>
+  <h2>API &amp; Feeds</h2>
   <p class="sub">Everything on this page is also published as static, read-only JSON and as feeds. No key and no rate limit, and it is cached by the CDN. Fields ending in <code>_html</code> contain HTML; every other field is plain text. The schema is versioned under <code>/api/v1/</code>.</p>
   <div class="feeds" id="feeds"></div>
   <div class="tblw"><table class="tbl api"><thead><tr><th>Endpoint</th><th>Returns</th></tr></thead><tbody id="apil"></tbody></table></div>
