@@ -96,48 +96,76 @@ function openModal(id){const f=ALL.find(x=>x.id===id);$("#mbox").innerHTML=`<but
 function closeModal(){$("#modal").classList.remove("open");document.body.style.overflow=""}
 
 /* lineage */
-$("#lin").innerHTML=LIN.map(([name,...cells])=>`<tr><th scope="row">${name}</th>${cells.map((c,i)=>{
-  if(c==="–")return `<td class="quiet"><span aria-label="No documented change">—</span></td>`;
+const LINX=LIN.map(([name,...cells])=>({name,text:(name+" "+cells.join(" ")).replace(/<[^>]+>/g,"").toLowerCase(),cells:cells.map((c,i)=>{
+  if(c==="–")return {state:"none",detail:""};
   const state=c===cells[i-1]?"Continues":c.startsWith("Introduced")?"Introduced":
     ["Removed","Role removed","Shielded VMs removed → Trusted Launch VMs"].includes(c)?"Removed":i===0?"Baseline":"Update";
-  const detail=state==="Introduced"?c.replace(/^Introduced(?: · )?\s*/,""):c;
-  return `<td><small class="linstate ${state.toLowerCase()}">${state}</small>${detail}</td>`;
-}).join("")}</tr>`).join("");
+  return {state,detail:state==="Introduced"?c.replace(/^Introduced(?: · )?\s*/,""):c};
+})}));
+const LINV=["2019","2022","2025","2028"],LINS=["Baseline","Introduced","Update","Continues","Removed"];
+for(const r of LINX){const intro=r.cells.findIndex(c=>c.state==="Introduced");r.cells.forEach((c,i)=>{if(c.state==="none")c.gap=intro>i?"Not yet available":i===LINV.length-1?"Nothing announced yet":"No change documented"})}
+let linF="all";
+function renderLin(){
+  if(!document.getElementById("lin"))return;
+  const q=$("#linq").value.trim().toLowerCase();
+  const rows=LINX.filter(r=>(!q||r.text.includes(q))&&(linF==="all"||(linF==="2028"?["Introduced","Update","Removed"].includes(r.cells[3].state):r.cells.some(c=>c.state===linF))));
+  const cell=(c,i)=>c.state==="none"?`<td class="ls-none${c.gap==="Not yet available"?" ls-pre":""}"><span class="lgap">${c.gap}</span></td>`:`<td class="ls-${c.state.toLowerCase()}"><small class="linstate ${c.state.toLowerCase()}">${c.state}</small>${c.detail}</td>`;
+  $("#lin").innerHTML=rows.map(r=>`<tr><th scope="row">${r.name}</th>${r.cells.map(cell).join("")}</tr>`).join("");
+  $("#lincards").innerHTML=rows.map(r=>`<article class="lincard"><h3>${r.name}</h3><ol>${r.cells.map((c,i)=>`<li class="vc-${LINV[i]} ls-${c.state.toLowerCase()}"><span class="ly">${LINV[i]==="2028"?"2028 vNext":LINV[i]}</span><div>${c.state==="none"?`<span class="lnone">${c.gap}</span>`:`<small class="linstate ${c.state.toLowerCase()}">${c.state}</small>${c.detail}`}</div></li>`).join("")}</ol></article>`).join("");
+  $("#linnone").hidden=rows.length>0;
+  document.querySelector(".linwrap").hidden=!rows.length;
+}
+if(document.getElementById("lin")){
+  const n=k=>LINX.reduce((a,r)=>a+r.cells.filter(c=>c.state===k).length,0);
+  $("#linlegend").innerHTML=LINS.map(k=>`<li><i class="linstate-dot ${k.toLowerCase()}"></i>${k} <small>${n(k)}</small></li>`).join("");
+  const opts=[["all",`All ${LIN.length}`],["2028","Changed in 2028 vNext"],["Introduced","Has an introduction"],["Removed","Has a removal"]];
+  $("#linf").innerHTML=opts.map(([v,l])=>`<button type="button" class="chip${v===linF?" on":""}" data-v="${v}" aria-pressed="${v===linF}">${l}</button>`).join("");
+  $("#linf").addEventListener("click",e=>{const b=e.target.closest("[data-v]");if(!b)return;linF=b.dataset.v;$("#linf").querySelectorAll(".chip").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b)});renderLin()});
+  $("#linq").addEventListener("input",renderLin);
+  renderLin();
+}
 
 /* graveyard */
 const has=(g,t)=>Object.values(g.e).some(x=>x.includes(t));
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const gyGroups=[["alive",`<span aria-hidden="true">${SUN()}</span> Still shipping (deprecated)`],["optional",'<span aria-hidden="true">🧩</span> Still shipping (optional)'],["r",`<span aria-hidden="true">${RIP()}</span> Removed`]];
+const gyGroups=[["alive","Still shipping, deprecated","sunset"],["optional","Still shipping, optional","toggle"],["r","Removed","graveyard"]];
 const gyGroup=g=>has(g,"r")?"r":has(g,"d")?"alive":"optional";
 const gyChoices=(name,choices)=>choices.map(([v,label,cls=""])=>`<label class="${cls}"><input type="radio" name="${name}" value="${v}" ${v===""?"checked":""}><span>${label}</span></label>`).join("");
-$("#gyrelease").innerHTML=gyChoices("release",[["","All"],...GYV.map(v=>{
-  const tag=LS?.v===+v?"Latest release":lcOf(v)?.published===false?"Preview":"";
-  return [v,`${v}${tag?` <small>${tag}</small>`:""}`,`vc-${v}`];
+$("#gyrelease").innerHTML=gyChoices("release",[["","All releases"],...GYV.map(v=>{
+  const tag=LS?.v===+v?"Latest":lcOf(v)?.published===false?"Preview":"";
+  return [String(v),`<span class="gyv">${v}${tag?` <small>${tag}</small>`:""}</span><em data-n="${v}"></em>`,`vc-${v}`];
 })]);
-$("#gystatus").innerHTML=gyChoices("status",[["","All"],...gyGroups]);
+$("#gystatus").innerHTML=gyChoices("status",[["",`<span class="gst"><i class="gsi">${ICO("chart")}</i><b data-n="">0</b><span>All entries</span></span>`],...gyGroups.map(([k,l,ic])=>["".concat(k),`<span class="gst"><i class="gsi">${ICO(ic)}</i><b data-n="${k}">0</b><span>${l}</span></span>`,"gs-"+k])]);
 if(document.getElementById("gyf"))$("#gyf").elements.release.value=defaultRelease;
 $("#gyf").addEventListener("input",renderGY);
+const gyTrack=g=>{
+  const idx=Object.keys(g.e).map(v=>GYV.indexOf(+v)),a=Math.min(...idx),b=gyGroup(g)==="r"?Math.max(...idx):GYV.length-1;
+  return `<span class="gytrack gt-${gyGroup(g)}" role="img" aria-label="${Object.entries(g.e).map(([v,ts])=>ts.split(",").map(t=>EV[t]).join(" and ")+" in "+(v==="2028"?"2028 preview":v)).join("; ")}"><span class="life" style="grid-column:${a+1}/${b+2};margin-left:calc(50% / ${b-a+1});margin-right:${gyGroup(g)==="r"?`calc(50% / ${b-a+1})`:"0"}"></span>${GYV.map((v,i)=>`<span class="gc" style="grid-column:${i+1}" data-y="${v===2028?"2028":"’"+String(v).slice(2)}">${(g.e[v]||"").split(",").filter(Boolean).map(t=>`<i class="mk mk-${t}" title="${EV[t]} · ${v===2028?"2028 preview":v}"></i>`).join("")}</span>`).join("")}</span>`;
+};
 function renderGY(){
   if(!document.getElementById("gy"))return;
   const {release,status}=$("#gyf").elements,q=$("#gysearch").value.trim().toLowerCase();
   const first=g=>Math.min(...Object.keys(g.e).map(Number));
-  const list=GY.filter(g=>(!release.value||g.e[release.value])&&(!status.value||gyGroup(g)===status.value)&&[g.n,g.c,g.x,g.rep].join(" ").toLowerCase().includes(q))
-    .sort((a,b)=>first(a)-first(b)||a.n.localeCompare(b.n));
-  $("#gy").innerHTML=gyGroups.map(([k,label])=>{
+  const byQ=g=>[g.n,g.c,g.x,g.rep].join(" ").toLowerCase().includes(q),byR=(g,r=release.value)=>!r||g.e[r],byS=g=>!status.value||gyGroup(g)===status.value;
+  document.querySelectorAll("#gystatus [data-n]").forEach(b=>b.textContent=GY.filter(g=>byQ(g)&&byR(g)&&(!b.dataset.n||gyGroup(g)===b.dataset.n)).length);
+  document.querySelectorAll("#gyrelease [data-n]").forEach(b=>b.textContent=GY.filter(g=>byQ(g)&&byS(g)&&g.e[b.dataset.n]).length);
+  const list=GY.filter(g=>byR(g)&&byS(g)&&byQ(g)).sort((a,b)=>first(a)-first(b)||a.n.localeCompare(b.n));
+  const rl=release.value?(release.value==="2028"?"2028 preview":release.value):"";
+  $("#gycount").innerHTML=`Showing <b>${list.length}</b> of ${GY.length} roles and features${rl?` with a milestone in <b>${rl}</b>`:""}.${release.value||status.value||q?` <button type="button" class="linkbtn" id="gyall">Show everything</button>`:""}`;
+  document.getElementById("gyall")?.addEventListener("click",()=>{$("#gyf").reset();$("#gyf").elements.release.value="";renderGY()});
+  $("#gy").innerHTML=gyGroups.map(([k,label,ic])=>{
     const items=list.filter(g=>gyGroup(g)===k);
     if(!items.length)return "";
-    return `<h3>${label} <small>${items.length} ${items.length===1?"entry":"entries"}</small></h3><div class="gyhead" aria-hidden="true"><span>Role or feature</span><span>Milestones</span><b>Replacement / next step</b></div>`+items.map(g=>{
-      const milestones=Object.entries(g.e).map(([v,ts])=>[v==="2028"?"2028 preview":v,ts.split(",")]);
-      const events=milestones.flatMap(([release,ts])=>ts.map(t=>`<span class="ev ${t}">${EV[t]} · ${release}</span>`)).join(" ");
+    return `<h3 class="gyh gh-${k}">${ICO(ic)}${label} <small>${items.length} ${items.length===1?"entry":"entries"}</small></h3><div class="gyhead" aria-hidden="true"><span>Role or feature</span><span class="gyyears">${GYV.map(v=>`<span class="vc-${v}">${v===2028?"2028<small>preview</small>":v}</span>`).join("")}</span><span>Replacement or next step</span></div>`+items.map(g=>{
       const missing=g.rep==="–"||g.rep==="None";
       const guidance=g.rep==="–"?"Not documented":g.rep==="None"?"No replacement":g.rep;
-      const detail=`<span aria-hidden="true">${g.securitySource?"🛡️":"💡"}</span><div><b>${g.securitySource?"Security context":"Field note"}</b> · ${g.c}<br>${g.x}${g.securitySource?` <a href="${g.securitySource}">Source</a>`:""}</div>`;
+      const detail=`${ICO(g.securitySource?"shield":"note")}<div><b>${g.securitySource?"Security context":"Field note"}</b> · ${g.c}<br>${g.x}${g.securitySource?` <a href="${g.securitySource}">Source</a>`:""}</div>`;
       const m=g.migration;
-      const recommendations=m?.recommendations?`<h4><span aria-hidden="true">☑️</span> Microsoft recommends</h4><ol class="gyoptions">${m.recommendations.map((text,i)=>`<li><span aria-hidden="true">${i+1}</span><div>${text}</div></li>`).join("")}</ol><a href="${m.recommendationSource}">Microsoft’s WSUS deprecation guidance</a>`:"";
-      const plan=m?`<div class="gyplan">${recommendations}<h4>Plan your migration</h4><ol>${m.steps.map(step=>`<li>${step}</li>`).join("")}</ol>${m.preview?`<p class="gypreview"><b><span aria-hidden="true">🧪</span> In development: disconnected patching</b><br>${m.preview}</p>`:""}<a href="${m.guide}">${m.label}</a></div>`:"";
-      return `<details class="gyentry" id="gy-${slug(g.n)}"><summary><strong>${g.n}</strong><span>${events}</span><span class="gyrep${missing?" missing":""}"><span class="gyreplabel">Next step: </span>${guidance}</span></summary>${plan}<div class="gynote">${detail}</div></details>`;
+      const recommendations=m?.recommendations?`<h4>Microsoft recommends</h4><ol class="gyoptions">${m.recommendations.map((text,i)=>`<li><span aria-hidden="true">${i+1}</span><div>${text}</div></li>`).join("")}</ol><a href="${m.recommendationSource}">Microsoft’s WSUS deprecation guidance</a>`:"";
+      const plan=m?`<div class="gyplan">${recommendations}<h4>Plan your migration</h4><ol>${m.steps.map(step=>`<li>${step}</li>`).join("")}</ol>${m.preview?`<p class="gypreview"><b>In development: disconnected patching</b><br>${m.preview}</p>`:""}<a href="${m.guide}">${m.label}</a></div>`:"";
+      return `<details class="gyentry" id="gy-${slug(g.n)}"><summary><span class="gyname"><strong>${g.n}</strong><small>${g.c}${m?` · <span class="gymig">Migration plan</span>`:""}</small></span>${gyTrack(g)}<span class="gyrep${missing?" missing":""}"><span class="gyreplabel">Next step: </span>${guidance}</span></summary>${plan}<div class="gynote">${detail}</div></details>`;
     }).join("");
-  }).join("")||`<p>No matches. Try another release, status or search term.</p>`;
+  }).join("")||`<p class="sub">No matches. Try another release, status or search term.</p>`;
 }
 renderGY();
 
