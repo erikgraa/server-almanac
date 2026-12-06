@@ -163,3 +163,4 @@ footer .fver a{text-underline-offset:3px}
 .pnav a.on:after{background:var(--ch,var(--acc))}
 .pager a .i{color:var(--ch,var(--acc))}
 nav .logo .mark{color:var(--tx);flex:none}
+nav .logo .mk-spine{stroke:var(--bg)}
