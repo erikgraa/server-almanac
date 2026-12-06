@@ -189,6 +189,7 @@ if (!DRY) {
   if(newObservations)fs.writeFileSync(kbObserved,JSON.stringify(kbWatch.records,null,2)+"\n");
   if (kbWatch.changes.length) fs.writeFileSync(kbState,JSON.stringify(kbWatch.records,null,2)+"\n");
   fs.writeFileSync(BUILDS, JSON.stringify(builds, null, 2) + "\n");
+  state.lastRun = new Date().toISOString(); // shown as the "Up to date" badge in the site footer
   fs.writeFileSync(STATE, JSON.stringify(state, null, 2) + "\n");
   if (lifecycle) {
     fs.writeFileSync(LC_FILE, JSON.stringify(lifecycle, null, 2) + "\n");

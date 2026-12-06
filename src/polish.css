@@ -125,3 +125,17 @@ footer .fver a{text-underline-offset:3px}
 .lsb-i{color:var(--ok);width:18px;height:18px}
 @media(max-width:560px){.kicker{font-size:11px;letter-spacing:.09em}.hero-cta .btn{flex:1;text-align:center}}
 @media(max-width:700px){.lsb .lsb-i{display:none}}
+
+/* footer status: boxed version + pipeline freshness */
+.fstat{display:inline-flex;align-items:stretch;border:1px solid var(--line);border-radius:10px;background:var(--card);overflow:hidden}
+.fver .fstat .version-badge{display:flex;flex-direction:column;justify-content:center;gap:1px;padding:6px 14px;border:0;border-radius:0;background:none;color:var(--tx);text-decoration:none;font:inherit}
+.fstat .version-badge small{font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.fstat .version-badge b{font:700 15px/1.2 var(--mono);color:var(--acc)}
+.fver .fstat .version-badge:hover{text-decoration:none;background:var(--card2)}
+.fver .fresh{display:grid;grid-template-columns:auto 1fr;column-gap:8px;align-items:center;padding:6px 14px;border-left:1px solid var(--line);text-decoration:none;color:var(--mut)}
+.fresh .fd{grid-row:span 2;width:9px;height:9px;border-radius:50%;background:var(--mut)}
+.fresh b{font-size:13px;color:var(--tx);line-height:1.3}.fresh span{font-size:12px;line-height:1.3}
+.fresh.ok{background:color-mix(in srgb,var(--ok) 9%,transparent)}.fresh.ok .fd{background:var(--ok);box-shadow:0 0 0 3px color-mix(in srgb,var(--ok) 25%,transparent);animation:fpulse 2.4s ease-in-out infinite}.fresh.ok b{color:var(--ok)}
+.fresh.stale{background:color-mix(in srgb,var(--warn) 10%,transparent)}.fresh.stale .fd{background:var(--warn)}.fresh.stale b{color:var(--warn)}
+.fver .fresh:hover{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+@keyframes fpulse{50%{box-shadow:0 0 0 6px color-mix(in srgb,var(--ok) 0%,transparent)}}
