@@ -8,7 +8,7 @@ A field reference for Windows Server admins: compare releases, check what a buil
 
 <a href="https://almanac.graa.dev/"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/screenshots/home-dark.webp">
-  <img src="docs/screenshots/home-light.webp" alt="Almanac home showing a Windows Server fact and four release cards.">
+  <img src="docs/screenshots/home-light.webp" alt="Almanac home showing the hero, an at-a-glance panel with support and preview status, and a Windows Server fact.">
 </picture></a>
 
 ## Find what you need
