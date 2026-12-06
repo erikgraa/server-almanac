@@ -545,7 +545,7 @@ renderTL();
 
 /* home tiles */
 $("#tiles").innerHTML=[["features.html","features","Features",`${ALL.length} features across ${VERS.length} releases, each with before and after, caveats and PowerShell`],["vnext.html","vnext","vNext log",`${PV.length} Windows Server 2028 preview builds, with what changed in each`],["timeline.html","timeline","Timeline",`${TLE.length} releases, support milestones, builds and removals in date order`],["support.html","support","Support",`${LS?LS.name+" is the latest supported release. ":""}End-of-support dates and latest updates for ${LC.filter(l=>l.published).length} releases`],["kb.html","kb","Known Issues &amp; Fixes","Find a reported symptom, affected build or fixing update"],["active-directory.html","ad","Active Directory","Schema versions, domain and forest functional levels, and what they enable"],["graveyard.html","graveyard","Sunset &amp; Graveyard",`${GY.length} roles and features that were deprecated or removed, 2016 → 2028`],["lineage.html","lineage","Lineage",`${LIN.length} capabilities traced release by release`],["trivia.html","trivia","Trivia",`${QUIZ2.length} questions across every release, plus the Graveyard`]]
- .map(([h,i,t,d])=>`<a href="${h}"><span class="ti">${ICO(i)}</span><b>${t}</b><small>${d}</small><span class="go">Open ${ICO("arrow")}</span></a>`).join("");
+ .map(([h,i,t,d])=>`<a class="ch-${i}" href="${h}"><span class="ti">${ICO(i)}</span><b>${t}</b><small>${d}</small><span class="go">Open ${ICO("arrow")}</span></a>`).join("");
 
 /* home: at a glance */
 if(document.getElementById("glance")){
