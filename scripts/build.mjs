@@ -66,33 +66,35 @@ const dataCode = `const PV=${JSON.stringify(PVJ)};\nconst LC=${JSON.stringify(LC
 const P1 = rd("layout.html");
 const pick = re => { const m = P1.match(re); if (!m) throw new Error("layout.html: missing " + re); return m[0]; };
 const sec = id => pick(new RegExp(`<section id="${id}">[\\s\\S]*?</div></section>`));
-const CSS = rd("base.css") + P1.slice(0, P1.indexOf("</style>")) + rd("theme.css") +
+const CSS = rd("base.css") + P1.slice(0, P1.indexOf("</style>")) + rd("theme.css") + rd("polish.css") +
   `\n.srcl{padding-left:18px;columns:2;column-gap:30px;color:var(--mut);font-size:13.5px}.srcl li{margin:3px 0;break-inside:avoid;word-break:break-all}.srcl a{color:var(--mut)}\n@media(max-width:700px){.srcl{columns:1}}\n`;
 const p4 = rd("app.js");
-const JS = `const BASE=${JSON.stringify(BASE)},VERSION=${JSON.stringify(VERSION)},KB=${JSON.stringify(kb)};\n` + dataCode + "\n" + rd("search.js") + "\n" + p4.slice(0, p4.lastIndexOf("</script>"));
+const JS = 'const ICO=(n,c="")=>\'<svg class="i\'+(c?" "+c:"")+\'" aria-hidden="true"><use href="#i-\'+n+\'"/></svg>\';\n' + `const BASE=${JSON.stringify(BASE)},VERSION=${JSON.stringify(VERSION)},KB=${JSON.stringify(kb)};\n` + dataCode + "\n" + rd("search.js") + "\n" + p4.slice(0, p4.lastIndexOf("</script>"));
 const headTop = rd("head.html");
 const adRows = Object.entries(adLevels).map(([year, ad]) =>
   `<tr class="vc-${year}"><th scope="row">${year}${year === "2028" ? ' vNext <i class="pvb">Preview</i>' : ""}</th>${[ad.schema_version, ad.highest_domain_level, ad.highest_forest_level].map(v => `<td>${v ?? "Not verified"}</td>`).join("")}</tr>`).join("\n");
 const PAGES = [
-  { f: "features.html", ic: "🧩", nav: "Features", t: "Features", d: "What's new in Windows Server 2019, 2022, 2025 and 2028 vNext (preview), with before and after, caveats and PowerShell.", body: () => sec("features") },
-  { f: "vnext.html", ic: "🧪", nav: "vNext", t: "vNext build log", d: "Every Windows Server 2028 vNext preview build, what it brought, and how the data changed between builds.", body: () => sec("vnext") },
-  { f: "timeline.html", ic: "🗓️", nav: "Timeline", t: "Timeline", d: "Every Windows Server release, support milestone, preview build, feature wave and removal on one timeline, 2008 to 2028 vNext (preview).", body: () => sec("timeline") },
-  { f: "support.html", ic: "🛟", nav: "Support", t: "Support & lifecycle", d: "Which Windows Server releases are still supported, when mainstream, extended and ESU support end, and the latest cumulative update for each.", body: () => sec("support").replace("<!-- Patch timeline preview -->", () => rd("patch-history.html")) },
-  { f: "kb.html", ic: "🩺", nav: "Known Issues &amp; Fixes", t: "Known Issues & Fixes", d: "Search Windows Server symptoms, errors, known issues and fixing updates.", body: () => sec("kb") },
-  { f: "active-directory.html", ic: "🌐", nav: "Active Directory", t: "Active Directory", d: "Compare AD schema versions, domain and forest functional levels, and the features those levels enable.", body: () => sec("active-directory").replace("<!-- AD release rows -->", adRows) },
-  { f: "graveyard.html", ic: "🪦", nav: "Sunset &amp; Graveyard", t: "Sunset & Graveyard", d: "Every deprecated (sunsetting) and removed Windows Server role and feature, 2016 to 2028 vNext (preview).", body: () => sec("graveyard") },
-  { f: "lineage.html", ic: "🌳", nav: "Lineage", t: "Lineage", d: "How Windows Server capabilities evolved from 2019 to 2028 vNext (preview).", body: () => sec("lineage") },
-  { f: "trivia.html", ic: "🎲", nav: "Trivia", t: "Trivia", d: "Test your Windows Server knowledge and browse the full collection of facts.", body: () => sec("quiz") + sec("didyouknow") },
-  { f: "api.html", ic: "🔌", nav: "API &amp; data", t: "API & data", d: "JSON API, RSS and JSON Feed for The Server Almanac, plus sources.", body: () => sec("api") +
+  { f: "features.html", ic: "features", short: "Features", nav: "Features", t: "Features", d: "What's new in Windows Server 2019, 2022, 2025 and 2028 vNext (preview), with before and after, caveats and PowerShell.", body: () => sec("features") },
+  { f: "vnext.html", ic: "vnext", short: "vNext", nav: "vNext", t: "vNext build log", d: "Every Windows Server 2028 vNext preview build, what it brought, and how the data changed between builds.", body: () => sec("vnext") },
+  { f: "timeline.html", ic: "timeline", short: "Timeline", nav: "Timeline", t: "Timeline", d: "Every Windows Server release, support milestone, preview build, feature wave and removal on one timeline, 2008 to 2028 vNext (preview).", body: () => sec("timeline") },
+  { f: "support.html", ic: "support", short: "Support", nav: "Support", t: "Support & lifecycle", d: "Which Windows Server releases are still supported, when mainstream, extended and ESU support end, and the latest cumulative update for each.", body: () => sec("support").replace("<!-- Patch timeline preview -->", () => rd("patch-history.html")) },
+  { f: "kb.html", ic: "kb", short: "Issues", nav: "Known Issues &amp; Fixes", t: "Known Issues & Fixes", d: "Search Windows Server symptoms, errors, known issues and fixing updates.", body: () => sec("kb") },
+  { f: "active-directory.html", ic: "ad", short: "AD", nav: "Active Directory", t: "Active Directory", d: "Compare AD schema versions, domain and forest functional levels, and the features those levels enable.", body: () => sec("active-directory").replace("<!-- AD release rows -->", adRows) },
+  { f: "graveyard.html", ic: "graveyard", short: "Sunset", nav: "Sunset &amp; Graveyard", t: "Sunset & Graveyard", d: "Every deprecated (sunsetting) and removed Windows Server role and feature, 2016 to 2028 vNext (preview).", body: () => sec("graveyard") },
+  { f: "lineage.html", ic: "lineage", short: "Lineage", nav: "Lineage", t: "Lineage", d: "How Windows Server capabilities evolved from 2019 to 2028 vNext (preview).", body: () => sec("lineage") },
+  { f: "trivia.html", ic: "trivia", short: "Trivia", nav: "Trivia", t: "Trivia", d: "Test your Windows Server knowledge and browse the full collection of facts.", body: () => sec("quiz") + sec("didyouknow") },
+  { f: "api.html", ic: "api", short: "API", nav: "API &amp; data", t: "API & data", d: "JSON API, RSS and JSON Feed for The Server Almanac, plus sources.", body: () => sec("api") +
     `<section id="sources"><div class="wrap"><h2>Sources</h2><p class="sub">Facts come from Microsoft Learn, Microsoft Tech Community and Microsoft Support. Windows Server 2028 is in preview and details can change.</p><ol class="srcl" id="src"></ol></div></section>` },
 ];
+const ICO = (n, c = "") => `<svg class="i${c ? " " + c : ""}" aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const SPRITE = rd("icons.svg");
 const TABS = PAGES.filter(p => p.f !== "api.html");
-const navHtml = cur => `<nav><div class="wrap">${pick(/<div class="logo">[\s\S]*?<\/div>/).replace(/^<div class="logo">([\s\S]*)<\/div>$/, '<a class="logo" href="index.html">$1</a>')}<span class="tagline">Windows Server, from shipped to vNext.</span><span class="nsp"></span><button class="sbtn" onclick="openSearch()" title="Search (/ or Ctrl+K)" aria-label="Search">🔍<kbd>/</kbd></button><button class="sbtn tbtn" onclick="toggleTheme()" title="Light or dark theme (t)" aria-label="Toggle light or dark theme"><span class="t-dk">🌙</span><span class="t-lt">☀️</span></button>${pick(/<button class="btn" onclick="openShow[\s\S]*?<\/button>/)}</div><div class="pnav"><div class="wrap" role="navigation" aria-label="Pages">${TABS.map(p => `<a href="${p.f}" title="${p.nav}"${p.f === cur ? ` class="on" aria-current="page"` : ""}><span class="pi" aria-hidden="true">${p.ic}</span><span class="nav-label">${p.nav}</span></a>`).join("")}</div></div></nav>`;
+const navHtml = cur => `<nav><div class="wrap">${pick(/<div class="logo">[\s\S]*?<\/div>/).replace(/^<div class="logo">([\s\S]*)<\/div>$/, '<a class="logo" href="index.html">$1</a>')}<span class="tagline">Windows Server, from shipped to vNext.</span><span class="nsp"></span><button class="sbtn" onclick="openSearch()" title="Search (/ or Ctrl+K)" aria-label="Search">${ICO("search")}<span class="sl">Search</span><kbd>/</kbd></button><button class="sbtn tbtn" onclick="toggleTheme()" title="Light or dark theme (t)" aria-label="Toggle light or dark theme"><span class="t-dk">${ICO("moon")}</span><span class="t-lt">${ICO("sun")}</span></button>${pick(/<button class="btn" onclick="openShow[\s\S]*?<\/button>/)}</div><div class="pnav"><div class="wrap" role="navigation" aria-label="Pages">${TABS.map(p => `<a href="${p.f}" title="${p.nav}"${p.f === cur ? ` class="on" aria-current="page"` : ""}><span class="pi">${ICO(p.ic)}</span><span class="nav-label">${p.nav}</span><span class="nav-short" aria-hidden="true">${p.short}</span></a>`).join("")}</div></div></nav>`;
 const kbUpdated = [kb.reviewed, previewKb.reviewed, servicingKb.reviewed].sort().at(-1);
 const footer = f => `<footer><div class="wrap">${f === "kb.html" ? `<p class="kb-update">KB index updated <time datetime="${kbUpdated}">${new Date(kbUpdated).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"})}</time></p>` : ""}<p>The Server Almanac is an independent community project. It is not affiliated with or endorsed by Microsoft. Facts come from Microsoft Learn, Tech Community and Support (see <a href="api.html#sources">sources</a>). Windows Server 2028 is in preview and details can change.</p>
 <p class="fver"><a class="version-badge" href="${REPO}/blob/main/CHANGELOG.md" title="View changelog" aria-label="Version ${VERSION}: view changelog">v${VERSION}</a>
 <a class="repo-link" href="${REPO}"><span aria-hidden="true">${rd("icons/mark-github.svg")}</span>${REPO.replace("https://","")}</a>
-<a href="https://blog.graa.dev">Erik’s blog</a><span><span aria-hidden="true">🔌</span> <a href="api.html">API &amp; data</a></span><a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a><a href="#" onclick="openKeys();return false">⌨️ Shortcuts</a></p></div></footer>`;
+<a href="https://blog.graa.dev">Erik’s blog</a><a href="api.html">API &amp; data</a><a href="feed.xml">RSS</a><a href="feed.json">JSON Feed</a><a href="#" onclick="openKeys();return false">Shortcuts <kbd>?</kbd></a></p></div></footer>`;
 const tail = P1.slice(P1.indexOf('<div class="modal"'));
 const doc = (f, title, desc, main) => headTop.replace(/<title>[\s\S]*?<\/title>/, `<title>${esc(title)}</title>
 <script>try{document.documentElement.dataset.theme=localStorage.getItem("almanac-theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}</script>
@@ -102,15 +104,15 @@ const doc = (f, title, desc, main) => headTop.replace(/<title>[\s\S]*?<\/title>/
 <link rel="alternate" type="application/rss+xml" title="The Server Almanac (RSS)" href="feed.xml">
 <link rel="alternate" type="application/feed+json" title="The Server Almanac (JSON Feed)" href="feed.json">
 <link rel="alternate" type="application/json" title="The Server Almanac API" href="api/v1/index.json">`) +
-  `</head>\n<body>\n${navHtml(f)}\n${main}\n${footer(f)}\n${tail}\n<script src="assets/${f === "kb.html" ? "kb-updates" : "kb-update-search"}.js"></script>\n<script src="assets/almanac.js"></script>\n</body>\n</html>\n`;
+  `</head>\n<body>\n${SPRITE}\n${navHtml(f)}\n${main}\n${footer(f)}\n${tail}\n<script src="assets/${f === "kb.html" ? "kb-updates" : "kb-update-search"}.js"></script>\n<script src="assets/almanac.js"></script>\n</body>\n</html>\n`;
 const home = pick(/<header class="hero">[\s\S]*?<\/header>/) +
   "\n" + sec("didyouknow") +
   "\n" + sec("releases") +
-  `\n<section id="explore"><div class="wrap"><h2>Explore the Almanac</h2><p class="sub">Pick a chapter, or press ▶ Slideshow for the guided tour.</p><div class="tiles" id="tiles"></div></div></section>`;
-const pagerLink = (p, next = false) => `<a${next ? ' class="nx"' : ""} href="${p.f}"><small>${next ? "Next →" : "← Previous"}</small><span aria-hidden="true">${p.ic}</span> ${p.nav}</a>`;
+  `\n<section id="explore"><div class="wrap"><h2>Explore the Almanac</h2><p class="sub">Nine chapters, one reference. Or press <kbd>s</kbd> for the guided slideshow.</p><div class="tiles" id="tiles"></div></div></section>`;
+const pagerLink = (p, next = false) => `<a${next ? ' class="nx"' : ""} href="${p.f}"><small>${next ? "Next →" : "← Previous"}</small>${ICO(p.ic)} ${p.nav}</a>`;
 const SITE = [["index.html", "The Server Almanac · Windows Server 2019 → 2028", "Every Windows Server release since 2019: what's new, why it matters, how to enable it, and what was deprecated or removed.", home],
   ...PAGES.map((p, i) => [p.f, `${p.t} · The Server Almanac`, p.d,
-    `<main class="page">\n${p.body()}\n${TABS.includes(p)?`<div class="wrap pager">${pagerLink(TABS[i-1] || {f:"index.html",ic:"🏠",nav:"Home"})}${i < TABS.length - 1 ? pagerLink(TABS[i + 1], true) : ""}</div>`:""}\n</main>`])];
+    `<main class="page">\n${p.body()}\n${TABS.includes(p)?`<div class="wrap pager">${pagerLink(TABS[i-1] || {f:"index.html",ic:"home",nav:"Home"})}${i < TABS.length - 1 ? pagerLink(TABS[i + 1], true) : ""}</div>`:""}\n</main>`])];
 const bookIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path fill="#15243a" stroke="#64baff" stroke-width="2" stroke-linejoin="round" d="M12 6Q7 3 2 4v15q5-1 10 2 5-3 10-2V4q-5-1-10 2Zm0 0v15"/></svg>`;
 const FAV = `<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,${encodeURIComponent(bookIcon)}">`;
 
