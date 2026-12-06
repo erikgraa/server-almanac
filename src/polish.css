@@ -144,8 +144,6 @@ footer .fver a{text-underline-offset:3px}
 :root[data-theme=light]{--v2016:#7c8aa8;--v2019:#06b6d4;--v2022:#10b981;--v2025:#f59e0b;--v2028:#8b5cf6;
   --t2016:#55637c;--t2019:#0e7490;--t2022:#047857;--t2025:#b45309;--t2028:#6d28d9;
   --line:#dde3ec;--bg:#f6f8fb;--card2:#f8fafc;--sh:0 1px 2px rgba(16,24,40,.05),0 2px 6px -2px rgba(16,24,40,.06)}
-:root[data-theme=light] .logo .lg-t{fill:#fff;stroke:#cdd6e4}
-:root[data-theme=light] .logo .lg-d{fill:#fff}
 :root[data-theme=light] :is(.card,.rel>div,.tiles a,.gl,.gst,.supc,.supbox,.dykhero,.lincard,.pager a,.fstat,.supban>div,.support-links p,.gyseg,.lin){box-shadow:var(--sh)}
 :root[data-theme=light] :is(.tiles a,.card,.rel>div):hover{box-shadow:0 2px 4px rgba(16,24,40,.06),0 12px 24px -8px rgba(16,24,40,.14)}
 :root[data-theme=light] .rel .yr{color:var(--vt)}
@@ -164,3 +162,4 @@ footer .fver a{text-underline-offset:3px}
 .pnav a.on .pi,.pnav a:hover .pi{color:var(--ch,var(--acc))}
 .pnav a.on:after{background:var(--ch,var(--acc))}
 .pager a .i{color:var(--ch,var(--acc))}
+nav .logo .mark{color:var(--tx);flex:none}
