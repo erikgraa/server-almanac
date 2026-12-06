@@ -4,14 +4,31 @@ All notable changes to The Server Almanac. The format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+## [0.9.4] - 2026-12-06
+
 ### Added
 
 - Known Issues & Fixes, linked from Support: look up selected Microsoft known issues and diagnostic guides by symptom, KB, error code or OS build, with release-specific fixes.
 - Patch Tuesday timeline preview on Support: compare monthly KBs, builds and out-of-band follow-ups for June–November 2026.
+- A footer status box with the version and a pipeline freshness badge: "Up to date" when the weekly data pipeline ran within the last 7 days, "Not checked lately" otherwise.
+- An "At a glance" panel on Home with the latest supported release, the next end of support and the latest preview build.
+- Seventeen trivia questions and nine "Did you know?" facts, three of them computed from the data.
+- Web app manifest, PNG and ICO favicons, and home-screen icons.
 
 ### Changed
 
 - Dated standalone Windows Admin Center to April 2018 in the 2019-era catalog and added facts about Project Honolulu and Viridian.
+- New logo: an open book with a bookmark in the four release colours. It replaces the book-and-grid mark in the header, favicon, app icons and social cards.
+- Line icons replace emoji in the navigation, page headings, buttons and filters, and each chapter has its own colour.
+- Sunset & Graveyard shows each entry on a 2016 → 2028 release track, with count tiles, per-release counts and a "Show everything" shortcut.
+- Lineage shows the whole table with colour-coded changes, filters and search, explains empty releases, and becomes timeline cards on narrow screens.
+- Light mode has its own release palette, so release colours stay vivid and readable.
+- The navigation marks the current page with an underline and has short labels on mobile; Known Issues filters are more compact.
+- The footer links blog.graa.dev directly.
+
+### Fixed
+
+- The previous/next links at the bottom of each page no longer overflow the content width.
 
 ## [0.9.3] - 2026-12-04
 
@@ -115,7 +132,8 @@ First public release.
 - 🔌 Static JSON API, RSS and JSON Feed.
 - 🧪 vNext build log with snapshots for each build and tracked changes between preview builds.
 
-[Unreleased]: https://github.com/erikgraa/server-almanac/compare/v0.9.3...HEAD
+[Unreleased]: https://github.com/erikgraa/server-almanac/compare/v0.9.4...HEAD
+[0.9.4]: https://github.com/erikgraa/server-almanac/compare/v0.9.3...v0.9.4
 [0.9.3]: https://github.com/erikgraa/server-almanac/compare/v0.9.2...v0.9.3
 [0.9.2]: https://github.com/erikgraa/server-almanac/compare/v0.9.1...v0.9.2
 [0.9.1]: https://github.com/erikgraa/server-almanac/compare/v0.9.0...v0.9.1
