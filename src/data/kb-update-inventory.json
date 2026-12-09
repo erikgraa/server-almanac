@@ -1,1 +1,47 @@
-[]
+[
+  {
+    "version": 2019,
+    "date": "2026-12-08",
+    "build": "17763.9623",
+    "kb": "KB5134640",
+    "type": "B",
+    "channel": "LTSC",
+    "url": "https://support.microsoft.com/help/5134640"
+  },
+  {
+    "version": 2022,
+    "date": "2026-12-08",
+    "build": "20348.6016",
+    "kb": "KB5133464",
+    "type": "B",
+    "channel": "Baseline (Restart)",
+    "url": "https://support.microsoft.com/help/5133464"
+  },
+  {
+    "version": 2022,
+    "date": "2026-12-08",
+    "build": "20348.6016",
+    "kb": "KB5133464",
+    "type": "B",
+    "channel": "LTSC",
+    "url": "https://support.microsoft.com/help/5133464"
+  },
+  {
+    "version": 2025,
+    "date": "2026-12-08",
+    "build": "26100.33917",
+    "kb": "KB5134633",
+    "type": "B",
+    "channel": "Hotpatch",
+    "url": "https://support.microsoft.com/help/5134633"
+  },
+  {
+    "version": 2025,
+    "date": "2026-12-08",
+    "build": "26100.34029",
+    "kb": "KB5134635",
+    "type": "B",
+    "channel": "LTSC",
+    "url": "https://support.microsoft.com/help/5134635"
+  }
+]
