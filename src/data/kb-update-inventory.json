@@ -43,5 +43,32 @@
     "type": "B",
     "channel": "LTSC",
     "url": "https://support.microsoft.com/help/5134635"
+  },
+  {
+    "version": 2019,
+    "date": "2026-12-10",
+    "build": "17763.9625",
+    "kb": "KB5143582",
+    "type": "OOB",
+    "channel": "LTSC",
+    "url": "https://support.microsoft.com/help/5143582"
+  },
+  {
+    "version": 2022,
+    "date": "2026-12-10",
+    "build": "20348.6019",
+    "kb": "KB5143584",
+    "type": "OOB",
+    "channel": "LTSC",
+    "url": "https://support.microsoft.com/help/5143584"
+  },
+  {
+    "version": 2025,
+    "date": "2026-12-10",
+    "build": "26100.34034",
+    "kb": "KB5143580",
+    "type": "OOB",
+    "channel": "LTSC",
+    "url": "https://support.microsoft.com/help/5143580"
   }
 ]
