@@ -92,5 +92,16 @@
       "ignite",
       "hardened"
     ]
+  },
+  {
+    "b": "29716",
+    "d": "2026-12-07",
+    "h": [
+      "<b>[New] Windows Server 2028 preview resources</b>: Check back frequently as these resources will be regularly updated as feature updates occur."
+    ],
+    "src": [
+      "https://techcommunity.microsoft.com/t5/windows-server-insiders/announcing-windows-server-2028-vnext-preview-build-29716/m-p/4580034"
+    ],
+    "ai": true
   }
 ]
