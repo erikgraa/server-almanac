@@ -1,0 +1,789 @@
+{
+  "status/3721msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-server-2025#3721msgdesc",
+    "hash": "34c33f839e28747a3489",
+    "titles": [
+      "SQL Server linked server connections might remain open"
+    ],
+    "references": [
+      "26100.33650",
+      "KB5126646",
+      "KB5134635"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "status/5047msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-server-2025#5047msgdesc",
+    "hash": "c88c2afa86bb3ed9706d",
+    "titles": [
+      "Users might be unable to sign in to OWA or send emails on Exchange Server"
+    ],
+    "references": [
+      "26100.33650",
+      "KB5126646",
+      "KB5131080"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "status/4984msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-server-2025#4984msgdesc",
+    "hash": "1a91bc65eb45c22a5c13",
+    "titles": [
+      "USB audio devices might fail to start or produce no sound"
+    ],
+    "references": [
+      "26100.33438",
+      "KB5122871",
+      "KB5131080"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "resolved-issues/3721msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#3721msgdesc",
+    "hash": "6004ef1ee9367440069c",
+    "titles": [
+      "SQL Server linked server connections might remain open"
+    ],
+    "references": [
+      "26100.33650",
+      "KB5126646",
+      "KB5134635"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "resolved-issues/5047msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#5047msgdesc",
+    "hash": "de60b5ce77b1959ca318",
+    "titles": [
+      "Users might be unable to sign in to OWA or send emails on Exchange Server"
+    ],
+    "references": [
+      "26100.33650",
+      "KB5126646",
+      "KB5131080"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "resolved-issues/4984msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#4984msgdesc",
+    "hash": "fead0d4bb8c433931bd9",
+    "titles": [
+      "USB audio devices might fail to start or produce no sound"
+    ],
+    "references": [
+      "26100.33438",
+      "KB5122871",
+      "KB5131080"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "resolved-issues/4956msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#4956msgdesc",
+    "hash": "907558d2487cf96c1bd3",
+    "titles": [
+      "Incorrect notifications that \"Microsoft Defender Antivirus is turned off\""
+    ],
+    "references": [],
+    "observedOn": "2026-12-12"
+  },
+  "resolved-issues/4981msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#4981msgdesc",
+    "hash": "747f11227e2ab2bb3df5",
+    "titles": [
+      "Remote Desktop Services might stop responding after Sept. 2026 security update"
+    ],
+    "references": [
+      "26100.33438",
+      "KB5122871",
+      "KB5129235"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "resolved-issues/4891msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#4891msgdesc",
+    "hash": "9b6e8f65e517d640ee99",
+    "titles": [
+      "GIF functionality in the Windows Emoji Panel might become unavailable"
+    ],
+    "references": [
+      "KB5120233"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "resolved-issues/3549msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#3549msgdesc",
+    "hash": "9b746a01b853f10333ec",
+    "titles": [
+      "Windows Server Update Services sync operations might have issues or time out"
+    ],
+    "references": [],
+    "observedOn": "2026-12-12"
+  },
+  "resolved-issues/4875msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#4875msgdesc",
+    "hash": "5e4a2f5604c3de109f37",
+    "titles": [
+      "Deleting a file from the Recycle Bin displays an internal filename in the dialog"
+    ],
+    "references": [
+      "26100.32995",
+      "KB5094125",
+      "KB5099536"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "resolved-issues/3630msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#3630msgdesc",
+    "hash": "6ecb752d14f88849d1f3",
+    "titles": [
+      "Updates installed via WUSA might fail if installed from a shared folder"
+    ],
+    "references": [
+      "26100.4349",
+      "KB5060842",
+      "KB5094125"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "resolved-issues/4833msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#4833msgdesc",
+    "hash": "1dbfeed065e97d85c243",
+    "titles": [
+      "Domain controllers may restart repeatedly after installing April security update"
+    ],
+    "references": [
+      "26100.32690",
+      "KB5082063",
+      "KB5091157"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "resolved-issues/3404msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#3404msgdesc",
+    "hash": "be6e83a5087d2957eac8",
+    "titles": [
+      "Windows Server 2022 and Server 2019 unexpectedly upgraded to Windows Server 2025"
+    ],
+    "references": [
+      "KB5082063"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "resolved-issues/2738msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#2738msgdesc",
+    "hash": "1d80bfbd0cedb2cacc4e",
+    "titles": [
+      "Apps might become unresponsive when saving files to cloud-backed storage"
+    ],
+    "references": [
+      "26100.32230",
+      "KB5073379",
+      "KB5078135"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "resolved-issues/3760msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#3760msgdesc",
+    "hash": "fdde6e55be4d55950666",
+    "titles": [
+      "Connection and authentication failures in Azure Virtual Desktop and Windows 365"
+    ],
+    "references": [
+      "26100.32230",
+      "KB5073379",
+      "KB5077793"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "resolved-issues/3592msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#3592msgdesc",
+    "hash": "c2a1d8bea7b775d2d21c",
+    "titles": [
+      "IIS websites might fail to load"
+    ],
+    "references": [
+      "26100.6899",
+      "KB5066835",
+      "KB5068861"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "resolved-issues/3692msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2025#3692msgdesc",
+    "hash": "e256a3b43cb1bf266355",
+    "titles": [
+      "Directory synchronization fails for AD groups exceeding 10,000 members"
+    ],
+    "references": [
+      "26100.6584",
+      "KB5065426",
+      "KB5068861"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2022/status/3721msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-server-2022#3721msgdesc",
+    "hash": "6f068b45082e5722fca2",
+    "titles": [
+      "SQL Server linked server connections might remain open"
+    ],
+    "references": [
+      "20348.5761",
+      "KB5126655",
+      "KB5133464"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2022/status/5047msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-server-2022#5047msgdesc",
+    "hash": "4e23e22e49dc6780d5ec",
+    "titles": [
+      "Users might be unable to sign in to OWA or send emails on Exchange Server"
+    ],
+    "references": [
+      "20348.5761",
+      "KB5126655",
+      "KB5131090"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2022/resolved-issues/3721msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#3721msgdesc",
+    "hash": "b8cfb1fd7e4b18aaa641",
+    "titles": [
+      "SQL Server linked server connections might remain open"
+    ],
+    "references": [
+      "20348.5761",
+      "KB5126655",
+      "KB5133464"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2022/resolved-issues/5047msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#5047msgdesc",
+    "hash": "ab934a2d0bc0ba92eee1",
+    "titles": [
+      "Users might be unable to sign in to OWA or send emails on Exchange Server"
+    ],
+    "references": [
+      "20348.5761",
+      "KB5126655",
+      "KB5131090"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2022/resolved-issues/4984msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#4984msgdesc",
+    "hash": "6835c963b5d4b21a2366",
+    "titles": [
+      "USB audio devices might fail to start or produce no sound"
+    ],
+    "references": [
+      "20348.5622",
+      "KB5122882",
+      "KB5129237"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2022/resolved-issues/4956msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#4956msgdesc",
+    "hash": "907558d2487cf96c1bd3",
+    "titles": [
+      "Incorrect notifications that \"Microsoft Defender Antivirus is turned off\""
+    ],
+    "references": [],
+    "observedOn": "2026-12-12"
+  },
+  "2022/resolved-issues/4981msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#4981msgdesc",
+    "hash": "487aba9fdf38255839e8",
+    "titles": [
+      "Remote Desktop Services might stop responding after Sept. 2026 security update"
+    ],
+    "references": [
+      "20348.5622",
+      "KB5122882",
+      "KB5129237"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2022/resolved-issues/3549msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#3549msgdesc",
+    "hash": "9b746a01b853f10333ec",
+    "titles": [
+      "Windows Server Update Services sync operations might have issues or time out"
+    ],
+    "references": [],
+    "observedOn": "2026-12-12"
+  },
+  "2022/resolved-issues/4875msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#4875msgdesc",
+    "hash": "33af2b78ff78011324b2",
+    "titles": [
+      "Deleting a file from the Recycle Bin displays an internal filename in the dialog"
+    ],
+    "references": [
+      "20348.5256",
+      "KB5094128",
+      "KB5099540"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2022/resolved-issues/4833msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#4833msgdesc",
+    "hash": "54cdacfdc0e4a2dc681f",
+    "titles": [
+      "Domain controllers may restart repeatedly after installing April security update"
+    ],
+    "references": [
+      "20348.5020",
+      "KB5082142",
+      "KB5091575"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2022/resolved-issues/3404msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#3404msgdesc",
+    "hash": "c246cbe8a564a151d642",
+    "titles": [
+      "Windows Server 2022 and Server 2019 unexpectedly upgraded to Windows Server 2025"
+    ],
+    "references": [
+      "KB5082142"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2022/resolved-issues/3764msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#3764msgdesc",
+    "hash": "8374b28300e4b3648219",
+    "titles": [
+      "Some devices might fail to shut down or hibernate"
+    ],
+    "references": [
+      "20348.4648",
+      "KB5073457",
+      "KB5075906"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2022/resolved-issues/2738msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#2738msgdesc",
+    "hash": "b932df46c499b7976751",
+    "titles": [
+      "Apps might become unresponsive when saving files to cloud-backed storage"
+    ],
+    "references": [
+      "20348.4648",
+      "KB5073457",
+      "KB5078136"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2022/resolved-issues/3760msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-server-2022#3760msgdesc",
+    "hash": "8d9a6f9c70325c405d55",
+    "titles": [
+      "Connection and authentication failures in Azure Virtual Desktop and Windows 365"
+    ],
+    "references": [
+      "20348.4648",
+      "KB5073457",
+      "KB5077800"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2019/status/3721msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-10-1809-and-windows-server-2019#3721msgdesc",
+    "hash": "405ca8f6d65b8911d453",
+    "titles": [
+      "SQL Server linked server connections might remain open"
+    ],
+    "references": [
+      "17763.9376",
+      "KB5126651",
+      "KB5134640"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2019/status/5047msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-10-1809-and-windows-server-2019#5047msgdesc",
+    "hash": "ba7c3280ffbfae7beed0",
+    "titles": [
+      "Users might be unable to sign in to OWA or send emails on Exchange Server"
+    ],
+    "references": [
+      "17763.9376",
+      "KB5126651",
+      "KB5131085"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2019/status/4984msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/status-windows-10-1809-and-windows-server-2019#4984msgdesc",
+    "hash": "20d78cdf7a79d78c733c",
+    "titles": [
+      "USB audio devices might fail to start or produce no sound"
+    ],
+    "references": [
+      "17763.9245",
+      "KB5122876",
+      "KB5131085"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2019/resolved-issues/3721msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-10-1809-and-windows-server-2019#3721msgdesc",
+    "hash": "8e45cc7984133f28ce86",
+    "titles": [
+      "SQL Server linked server connections might remain open"
+    ],
+    "references": [
+      "17763.9376",
+      "KB5126651",
+      "KB5134640"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2019/resolved-issues/5047msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-10-1809-and-windows-server-2019#5047msgdesc",
+    "hash": "f830f048ed6c5c97caa1",
+    "titles": [
+      "Users might be unable to sign in to OWA or send emails on Exchange Server"
+    ],
+    "references": [
+      "17763.9376",
+      "KB5126651",
+      "KB5131085"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2019/resolved-issues/4984msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-10-1809-and-windows-server-2019#4984msgdesc",
+    "hash": "7e4fd362a95654d9171d",
+    "titles": [
+      "USB audio devices might fail to start or produce no sound"
+    ],
+    "references": [
+      "17763.9245",
+      "KB5122876",
+      "KB5131085"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2019/resolved-issues/4956msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-10-1809-and-windows-server-2019#4956msgdesc",
+    "hash": "907558d2487cf96c1bd3",
+    "titles": [
+      "Incorrect notifications that \"Microsoft Defender Antivirus is turned off\""
+    ],
+    "references": [],
+    "observedOn": "2026-12-12"
+  },
+  "2019/resolved-issues/4981msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-10-1809-and-windows-server-2019#4981msgdesc",
+    "hash": "90c40c87742661afcfff",
+    "titles": [
+      "Remote Desktop Services might stop responding after Sept. 2026 security update"
+    ],
+    "references": [
+      "17763.9245",
+      "KB5122876",
+      "KB5129238"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2019/resolved-issues/3549msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-10-1809-and-windows-server-2019#3549msgdesc",
+    "hash": "9b746a01b853f10333ec",
+    "titles": [
+      "Windows Server Update Services sync operations might have issues or time out"
+    ],
+    "references": [],
+    "observedOn": "2026-12-12"
+  },
+  "2019/resolved-issues/4875msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-10-1809-and-windows-server-2019#4875msgdesc",
+    "hash": "db3055f8115a3a1d8c9e",
+    "titles": [
+      "Deleting a file from the Recycle Bin displays an internal filename in the dialog"
+    ],
+    "references": [
+      "17763.8880",
+      "KB5094123",
+      "KB5099538"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2019/resolved-issues/4833msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-10-1809-and-windows-server-2019#4833msgdesc",
+    "hash": "10cb57a0e62a4e4e19db",
+    "titles": [
+      "Domain controllers may restart repeatedly after installing April security update"
+    ],
+    "references": [
+      "17763.8644",
+      "KB5082123",
+      "KB5091573"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2019/resolved-issues/3404msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-10-1809-and-windows-server-2019#3404msgdesc",
+    "hash": "b47c402fb34135bb4d9a",
+    "titles": [
+      "Windows Server 2022 and Server 2019 unexpectedly upgraded to Windows Server 2025"
+    ],
+    "references": [
+      "KB5082123"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2019/resolved-issues/3764msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-10-1809-and-windows-server-2019#3764msgdesc",
+    "hash": "fd76f2f9f76aeef525ca",
+    "titles": [
+      "Some devices might fail to shut down or hibernate"
+    ],
+    "references": [
+      "17763.8276",
+      "KB5073723",
+      "KB5075904"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2019/resolved-issues/2738msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-10-1809-and-windows-server-2019#2738msgdesc",
+    "hash": "eec668e5c7df739b54db",
+    "titles": [
+      "Apps might become unresponsive when saving files to cloud-backed storage"
+    ],
+    "references": [
+      "17763.8276",
+      "KB5073723",
+      "KB5078131"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2019/resolved-issues/3760msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-10-1809-and-windows-server-2019#3760msgdesc",
+    "hash": "260a1a5d21f8efdb84e1",
+    "titles": [
+      "Connection and authentication failures in Azure Virtual Desktop and Windows 365"
+    ],
+    "references": [
+      "17763.8276",
+      "KB5073723",
+      "KB5077795"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "2019/resolved-issues/3751msgdesc": {
+    "url": "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-10-1809-and-windows-server-2019#3751msgdesc",
+    "hash": "c2505438616e58c83cb0",
+    "titles": [
+      "Message Queuing (MSMQ) might fail with the December 2025 Windows security update"
+    ],
+    "references": [
+      "17763.8146",
+      "KB5071544",
+      "KB5074975"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "KB5143580": {
+    "url": "https://support.microsoft.com/help/5143580",
+    "kb": "KB5143580",
+    "date": "2026-12-10",
+    "build": "26100.34034",
+    "channel": "2026-12 OOB",
+    "hash": "1b5f810c5df32d6da5ce",
+    "titles": [
+      "Windows Server Update Services (WSUS) does not display error details"
+    ],
+    "references": [
+      "KB5070881"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "KB5134635": {
+    "url": "https://support.microsoft.com/help/5134635",
+    "kb": "KB5134635",
+    "date": "2026-12-08",
+    "build": "26100.34029",
+    "channel": "2026-12 B",
+    "hash": "1b5f810c5df32d6da5ce",
+    "titles": [
+      "Windows Server Update Services (WSUS) does not display error details"
+    ],
+    "references": [
+      "KB5070881"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "KB5136489": {
+    "url": "https://support.microsoft.com/help/5136489",
+    "kb": "KB5136489",
+    "date": "2026-11-13",
+    "build": "26100.33828",
+    "channel": "2026-11 OOB",
+    "hash": "9b2f7c3d8bb84b95d6c0",
+    "titles": [
+      "SQL Server linked server connections might remain open",
+      "Windows Server Update Services (WSUS) does not display error details"
+    ],
+    "references": [
+      "KB5134635",
+      "KB5070881"
+    ],
+    "articleUpdatedOn": "2026-11-17",
+    "observedOn": "2026-12-12"
+  },
+  "KB5131080": {
+    "url": "https://support.microsoft.com/help/5131080",
+    "kb": "KB5131080",
+    "date": "2026-11-10",
+    "build": "26100.33822",
+    "channel": "2026-11 B",
+    "hash": "da0d393a48ae02294929",
+    "titles": [
+      "SQL Server linked server connections might remain open",
+      "Windows activation and licensing commands might fail with error 0x80041008",
+      "Windows Server Update Services (WSUS) does not display error details"
+    ],
+    "references": [
+      "KB5134635",
+      "0x80041008",
+      "KB5136489",
+      "KB5070881"
+    ],
+    "articleUpdatedOn": "2026-11-20",
+    "observedOn": "2026-12-12"
+  },
+  "KB5143584": {
+    "url": "https://support.microsoft.com/help/5143584",
+    "kb": "KB5143584",
+    "date": "2026-12-10",
+    "build": "20348.6019",
+    "channel": "2026-12 OOB",
+    "hash": "6d207297cae16e041d9f",
+    "titles": [
+      "Windows Server Update Services (WSUS) does not display error details"
+    ],
+    "references": [
+      "KB5070884"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "KB5133464": {
+    "url": "https://support.microsoft.com/help/5133464",
+    "kb": "KB5133464",
+    "date": "2026-12-08",
+    "build": "20348.6016",
+    "channel": "2026-12 B",
+    "hash": "6d207297cae16e041d9f",
+    "titles": [
+      "Windows Server Update Services (WSUS) does not display error details"
+    ],
+    "references": [
+      "KB5070884"
+    ],
+    "observedOn": "2026-12-12"
+  },
+  "KB5136487": {
+    "url": "https://support.microsoft.com/help/5136487",
+    "kb": "KB5136487",
+    "date": "2026-11-13",
+    "build": "20348.5873",
+    "channel": "2026-11 OOB",
+    "hash": "64a3e0aec8171f021c26",
+    "titles": [
+      "SQL Server linked server connections might remain open",
+      "Windows Server Update Services (WSUS) does not display error details"
+    ],
+    "references": [
+      "KB5133464",
+      "KB5070884"
+    ],
+    "articleUpdatedOn": "2026-11-17",
+    "observedOn": "2026-12-12"
+  },
+  "KB5131090": {
+    "url": "https://support.microsoft.com/help/5131090",
+    "kb": "KB5131090",
+    "date": "2026-11-10",
+    "build": "20348.5870",
+    "channel": "2026-11 B",
+    "hash": "83fba101f8ac63827fa1",
+    "titles": [
+      "SQL Server linked server connections might remain open",
+      "Windows activation and licensing commands might fail with error 0x80041008",
+      "Windows Server Update Services (WSUS) does not display error details"
+    ],
+    "references": [
+      "KB5133464",
+      "0x80041008",
+      "KB5136487",
+      "KB5070884"
+    ],
+    "articleUpdatedOn": "2026-11-17",
+    "observedOn": "2026-12-12"
+  },
+  "KB5143582": {
+    "url": "https://support.microsoft.com/help/5143582",
+    "kb": "KB5143582",
+    "date": "2026-12-10",
+    "build": "17763.9625",
+    "channel": "2026-12 OOB",
+    "hash": "3a1c41e98ec7c8ba737c",
+    "titles": [],
+    "references": [],
+    "observedOn": "2026-12-12"
+  },
+  "KB5134640": {
+    "url": "https://support.microsoft.com/help/5134640",
+    "kb": "KB5134640",
+    "date": "2026-12-08",
+    "build": "17763.9623",
+    "channel": "2026-12 B",
+    "hash": "3a1c41e98ec7c8ba737c",
+    "titles": [],
+    "references": [],
+    "observedOn": "2026-12-12"
+  },
+  "KB5136490": {
+    "url": "https://support.microsoft.com/help/5136490",
+    "kb": "KB5136490",
+    "date": "2026-11-13",
+    "build": "17763.9488",
+    "channel": "2026-11 OOB",
+    "hash": "c99899fb06ab19270624",
+    "titles": [
+      "SQL Server linked server connections might remain open"
+    ],
+    "references": [
+      "KB5134640"
+    ],
+    "articleUpdatedOn": "2026-11-17",
+    "observedOn": "2026-12-12"
+  },
+  "KB5131085": {
+    "url": "https://support.microsoft.com/help/5131085",
+    "kb": "KB5131085",
+    "date": "2026-11-10",
+    "build": "17763.9487",
+    "channel": "2026-11 B",
+    "hash": "00b586387c8012748ccd",
+    "titles": [
+      "SQL Server linked server connections might remain open",
+      "Windows activation and licensing commands might fail with error 0x80041008"
+    ],
+    "references": [
+      "KB5134640",
+      "0x80041008",
+      "KB5136490"
+    ],
+    "articleUpdatedOn": "2026-11-20",
+    "observedOn": "2026-12-12"
+  }
+}

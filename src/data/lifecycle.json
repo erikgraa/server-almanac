@@ -69,10 +69,10 @@
       "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016",
       "channel": "Long-Term Servicing Branch (LTSB)",
       "editions": "Datacenter, Essentials, Standard",
-      "latest_update": "2026-11 B",
-      "latest_update_url": "https://support.microsoft.com/help/5131291",
-      "latest_update_date": "2026-11-10",
-      "latest_build": "14393.9688",
+      "latest_update": "2026-12 OOB",
+      "latest_update_url": "https://support.microsoft.com/help/5143581",
+      "latest_update_date": "2026-12-10",
+      "latest_build": "14393.9784",
       "release_info": "https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info"
     },
     {
@@ -87,10 +87,10 @@
       "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2019",
       "channel": "Long-Term Servicing Channel (LTSC)",
       "editions": "Datacenter, Standard",
-      "latest_update": "2026-11 OOB",
-      "latest_update_url": "https://support.microsoft.com/help/5136490",
-      "latest_update_date": "2026-11-13",
-      "latest_build": "17763.9488",
+      "latest_update": "2026-12 OOB",
+      "latest_update_url": "https://support.microsoft.com/help/5143582",
+      "latest_update_date": "2026-12-10",
+      "latest_build": "17763.9625",
       "release_info": "https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info"
     },
     {
@@ -105,10 +105,10 @@
       "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2022",
       "channel": "Long-Term Servicing Channel (LTSC)",
       "editions": "Datacenter, Standard",
-      "latest_update": "2026-11 OOB",
-      "latest_update_url": "https://support.microsoft.com/help/5136487",
-      "latest_update_date": "2026-11-13",
-      "latest_build": "20348.5873",
+      "latest_update": "2026-12 OOB",
+      "latest_update_url": "https://support.microsoft.com/help/5143584",
+      "latest_update_date": "2026-12-10",
+      "latest_build": "20348.6019",
       "release_info": "https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info"
     },
     {
@@ -123,10 +123,10 @@
       "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2025",
       "channel": "Long-Term Servicing Channel (LTSC)",
       "editions": "Datacenter, Standard",
-      "latest_update": "2026-11 OOB",
-      "latest_update_url": "https://support.microsoft.com/help/5136489",
-      "latest_update_date": "2026-11-13",
-      "latest_build": "26100.33828",
+      "latest_update": "2026-12 OOB",
+      "latest_update_url": "https://support.microsoft.com/help/5143580",
+      "latest_update_date": "2026-12-10",
+      "latest_build": "26100.34034",
       "release_info": "https://learn.microsoft.com/en-us/windows/release-health/windows-server-release-info"
     },
     {

@@ -4,7 +4,7 @@
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/removed-deprecated-features-windows-server",
       "updated": "2026-11-20T18:43:00Z",
       "hash": "4451486478712e9c",
-      "checked": "2026-12-03",
+      "checked": "2026-12-12",
       "lines": [
         "Table of contents",
         "Exit editor mode",
@@ -266,7 +266,7 @@
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/whats-new-windows-server-2028",
       "updated": "2026-11-19T23:35:00Z",
       "hash": "39e49aa8900746c9",
-      "checked": "2026-12-03",
+      "checked": "2026-12-12",
       "lines": [
         "Table of contents",
         "Exit editor mode",
@@ -367,7 +367,7 @@
       "url": "https://learn.microsoft.com/en-us/windows-server/get-started/whats-new-windows-server-2025",
       "updated": "2026-02-16T18:34:00Z",
       "hash": "8517daee9f5b6ca0",
-      "checked": "2026-12-03",
+      "checked": "2026-12-12",
       "lines": [
         "Table of contents",
         "Exit editor mode",
@@ -663,5 +663,6 @@
       ]
     }
   },
-  "seen_posts": []
+  "seen_posts": [],
+  "lastRun": "2026-12-12T08:20:24.567Z"
 }

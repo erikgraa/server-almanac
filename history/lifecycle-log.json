@@ -1,0 +1,71 @@
+[
+  {
+    "date": "2026-12-12",
+    "changes": [
+      {
+        "v": 2016,
+        "name": "Windows Server 2016",
+        "field": "latest_update",
+        "from": "2026-11 B",
+        "to": "2026-12 OOB",
+        "detail": "Windows Server 2016: latest update 2026-11 B → 2026-12 OOB"
+      },
+      {
+        "v": 2016,
+        "name": "Windows Server 2016",
+        "field": "latest_build",
+        "from": "14393.9688",
+        "to": "14393.9784",
+        "detail": "Windows Server 2016: latest build 14393.9688 → 14393.9784"
+      },
+      {
+        "v": 2019,
+        "name": "Windows Server 2019",
+        "field": "latest_update",
+        "from": "2026-11 OOB",
+        "to": "2026-12 OOB",
+        "detail": "Windows Server 2019: latest update 2026-11 OOB → 2026-12 OOB"
+      },
+      {
+        "v": 2019,
+        "name": "Windows Server 2019",
+        "field": "latest_build",
+        "from": "17763.9488",
+        "to": "17763.9625",
+        "detail": "Windows Server 2019: latest build 17763.9488 → 17763.9625"
+      },
+      {
+        "v": 2022,
+        "name": "Windows Server 2022",
+        "field": "latest_update",
+        "from": "2026-11 OOB",
+        "to": "2026-12 OOB",
+        "detail": "Windows Server 2022: latest update 2026-11 OOB → 2026-12 OOB"
+      },
+      {
+        "v": 2022,
+        "name": "Windows Server 2022",
+        "field": "latest_build",
+        "from": "20348.5873",
+        "to": "20348.6019",
+        "detail": "Windows Server 2022: latest build 20348.5873 → 20348.6019"
+      },
+      {
+        "v": 2025,
+        "name": "Windows Server 2025",
+        "field": "latest_update",
+        "from": "2026-11 OOB",
+        "to": "2026-12 OOB",
+        "detail": "Windows Server 2025: latest update 2026-11 OOB → 2026-12 OOB"
+      },
+      {
+        "v": 2025,
+        "name": "Windows Server 2025",
+        "field": "latest_build",
+        "from": "26100.33828",
+        "to": "26100.34034",
+        "detail": "Windows Server 2025: latest build 26100.33828 → 26100.34034"
+      }
+    ]
+  }
+]
