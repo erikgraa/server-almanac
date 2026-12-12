@@ -4,6 +4,10 @@ All notable changes to The Server Almanac. The format follows [Keep a Changelog]
 
 ## [Unreleased]
 
+### Data
+
+- 🧪 vNext preview build 29716 (2026-12-07) added to the build log.
+
 ## [0.9.4] - 2026-12-06
 
 ### Added
