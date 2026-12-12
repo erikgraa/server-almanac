@@ -38,7 +38,7 @@ async function get(url) {
   }
 }
 
-function serverTabs(html,version) {
+export function serverTabs(html,version) {
   // A KB can have separate tab groups for the overview and the actual notes.
   // Keep shared material and the Server tabs, not the neighboring Windows client tabs.
   return version?html.replace(/<section\b[^>]*\bdata-tab="(windows-(?:10|11)(?:-[^"]*)?|windows-server-\d{4})"[^>]*>[\s\S]*?<\/section>/gi,
