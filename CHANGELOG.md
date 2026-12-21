@@ -6,6 +6,9 @@ All notable changes to The Server Almanac. The format follows [Keep a Changelog]
 
 ### Data
 
+- 📘 Microsoft Learn `removed-deprecated` changed; see the update PR for proposals.
+- 📘 Microsoft Learn `whats-new-2028` changed; see the update PR for proposals.
+- 📘 Microsoft Learn `whats-new-2025` changed; see the update PR for proposals.
 - 🧪 vNext preview build 29716 (2026-12-07) added to the build log.
 
 ## [0.9.4] - 2026-12-06
